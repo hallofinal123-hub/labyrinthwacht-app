@@ -1,0 +1,7 @@
+fassung=202612232138
+huelle=1
+paket=paket-202612232138.bin
+groesse=697871
+sha256=a77e4c1eab97ef21c805704138a639f453a2a6f6a4442f68de58f0c09a84b9e4
+was=Helden verfolgen Gegner, Patrouille, 27 neue Gegenstände, leichtere Edelsteine, neue Kopfleiste
+unterschrift=MEUCIAVR71R/S2PH78/2xAG/9CioLuJ1W1H2WWVvd9GYTFZSAiEA81ph6gagOTB1H55CEwP992My7Ox3J1oUOtSTU0XPEoI=
