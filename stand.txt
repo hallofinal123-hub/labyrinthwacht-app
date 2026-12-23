@@ -1,7 +1,7 @@
-fassung=202612232138
+fassung=202612232200
 huelle=1
-paket=paket-202612232138.bin
-groesse=697871
-sha256=a77e4c1eab97ef21c805704138a639f453a2a6f6a4442f68de58f0c09a84b9e4
-was=Helden verfolgen Gegner, Patrouille, 27 neue Gegenstände, leichtere Edelsteine, neue Kopfleiste
-unterschrift=MEUCIAVR71R/S2PH78/2xAG/9CioLuJ1W1H2WWVvd9GYTFZSAiEA81ph6gagOTB1H55CEwP992My7Ox3J1oUOtSTU0XPEoI=
+paket=paket-202612232200.bin
+groesse=699965
+sha256=7361c272edd722541c11a81b1b5eb03e4eff7157234a2ec3624a5742af530cc9
+was=Startmenü und Versionsanzeige
+unterschrift=MEUCIQCZG+Yg5IOeMQlwXj3rdP4xLFbZlflsOY8K6ml6zgaefQIgTGbSm/h4ezZxLm5jXOI3PVzNh2jVJHLMUTdfnKkc0MU=
