@@ -1,7 +1,7 @@
-fassung=202612232358
+fassung=202612240843
 huelle=1
-paket=paket-202612232358.bin
-groesse=758939
-sha256=338a00b3ab74ab842d4976a52d91e290dfd16e5d02c4274d94bb6289b0ed969a
-was=Wechselnde Wege und Eingänge, drei größere Karten, lebendigere Landschaften, fremde Fähigkeiten für deinen Helden
-unterschrift=MEUCIQC/+MgKtZwugh+tHVfdPTGM+H5+TCLPQCvJ83WarUfccwIgWJP01NteqEq/PbDXTR0LpaF5Ymbazd6x+CySX10Iq/M=
+paket=paket-202612240843.bin
+groesse=788697
+sha256=e82fd6d6162f877fe3bd41893c90cc11ba1fe12e6060a52b23a3e5e0e5b6d8a2
+was=Prozentschaden, zwei Bosstürme, Herstellen und gleich Anlegen, Wischen, Rangliste, Fenstermodus und Weiterspielen auf Handy und PC
+unterschrift=MEQCICm3YBGav3r8XYsEEo3Gk8EnusU+wTbJ2Utkwsihqo1MAiBjC5+3bewMZEyZjrRTkk6+z+RqAcu0WF8XlabS7ssNFQ==
