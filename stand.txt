@@ -1,7 +1,7 @@
-fassung=202612241855
+fassung=202612241955
 huelle=1
-paket=paket-202612241855.bin
-groesse=6947550
-sha256=876811f052f7a154d7f3a1d05bc38f346e6ab3144c72632895631a0becd2e95b
-was=Brok, Ishan, Melia, Kara, Rurik, Quill, Ilka, Hilda, Juno und Mirelle sehen jetzt aus wie in deinen Vorlagen. Damit sind alle 21 Helden neu.
-unterschrift=MEUCIECtQ9bK4fwIDRFOIUsaH1Hxp4fiKtXrIxTX1WYoGtzNAiEAzRrOYrzDWCU40UE14Jgq42zT7xL65GENQv3MvlBF1Ro=
+paket=paket-202612241955.bin
+groesse=10009159
+sha256=52b7d6e893695590d303f24cfb03c7603a92315c09f05a1742d50c0c4cc9422c
+was=Alle neun Karten sehen neu aus: gemalter Boden, neue Bäume, Felsen und Bauwerke
+unterschrift=MEYCIQCPKc/9sxfWAh6F4rEnbp3V94S0gQTHzU8JtY/cb1bCCgIhAPh18r1rc+cpgX8tHTRk2HwVSCEBVMOMyQGg6uZjMtLF
