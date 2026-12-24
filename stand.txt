@@ -1,7 +1,7 @@
-fassung=202612241437
+fassung=202612241457
 huelle=1
-paket=paket-202612241437.bin
-groesse=799796
-sha256=fddf07afd94d09e52c434457057bdaddba6c00494c2a2ea2f6d58d63a586acb1
-was=Version 1.7.2: „Zurück“ führt aus jedem Menü einen Schritt zurück. Am Handy liegt der Knopf dafür jetzt unten beim Daumen.
-unterschrift=MEUCIQCvROje1B3R1HOOB8nAwWPIpOBaBqGU4UfUWgfLSuadLQIgYgljw6E8g6JWLA0zbH2erhv4ePT/ClxRIkY6Re6jyro=
+paket=paket-202612241457.bin
+groesse=801846
+sha256=19e95a536cf8b1e958739a4fb7f96d84f300e7b42ca6a0e818c349c703cc7593
+was=Version 1.7.3: Ein schwebender Knopf wechselt mit einem Tipp zwischen Karte und Tasche. Du kannst ihn frei verschieben.
+unterschrift=MEQCICMDxYLTBk/Ovcftks4u8UeIRWv+luii/N1swg3eAvknAiBeaJDoFXqFI0NU5PnmFeMFecs6ddKz5nJF0BQ1bqLqog==
