@@ -1,7 +1,7 @@
-fassung=202612240910
+fassung=202612241424
 huelle=1
-paket=paket-202612240910.bin
-groesse=795883
-sha256=d0300a9197ef7fb79503e44b4da5e5cdfcc72082f1fcabc27556767c08e4fa79
-was=Version 1.7.0: beide Helden im Vergleich, Spielstil, klügerer zweiter Held, schnellere Fenster, leuchtende Ausrüstung und klarere Treffer. Gegen zwei Helden haben Gegner 15 % mehr Leben.
-unterschrift=MEYCIQDav/inh4lS2Dq82fOV7bsKDv/aVsQsbnCGse4dM96EVAIhAKOjzhp8BL0G0McbptmBP6Vkk7Vmr2uzALge6iPFQiP/
+paket=paket-202612241424.bin
+groesse=797931
+sha256=f08205ea3bf609654d3a87b083c11e6502e381a19b6820017a7ce937d04c0bc1
+was=Version 1.7.1: Funde erscheinen als kleine Karten mit Bild, Namen und Werten. Der riesige dunkle Kasten ist behoben.
+unterschrift=MEUCIEK/ruGBObk+Ydor8U1mz35Yyu0xUUeG5xO7eWZa8wQOAiEA4bYNvZIl1vVYd01Y6T642r+GdeMW9Ea7JPaoFG6QCDo=
