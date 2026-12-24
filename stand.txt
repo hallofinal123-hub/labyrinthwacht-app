@@ -1,7 +1,7 @@
-fassung=202612241539
+fassung=202612241604
 huelle=1
-paket=paket-202612241539.bin
-groesse=802106
-sha256=4bf2112aae57027e22b289e60679de3eb5b0af65f0d53981f6be3beda752688a
-was=Balance: Schwer und die Gezeitenwerft sind leichter, Syra, Orlan, Vex und Varg stärker
-unterschrift=MEUCIQD9Kle/qQyr0vMFDnNMHSXGF8VHqzYDfsHzHfzuojly8wIgWsW7MLXvscmjgvQzeOXJ/P5rV0DClqqegG7/OQIDTmg=
+paket=paket-202612241604.bin
+groesse=831488
+sha256=052323baf0aa54e3ca8311d14d58387a1beeae683302cbd054aec190cf2e78f0
+was=Fünf neue Helden: Ilka, Hilda, Juno, Halvar und Mirelle, jeder mit fünf eigenen Fähigkeiten und zwei Gebäuden.
+unterschrift=MEQCIFUdAiWNn8XXgsQZIQvs3BBIofbOsk6X8PwLB27xG4gsAiAblI7pW8Sp3bm0A3G6+lT/8fcN0skS9iMa0DolSJFzCw==
