@@ -1,7 +1,7 @@
-fassung=202612232241
+fassung=202612232358
 huelle=1
-paket=paket-202612232241.bin
-groesse=735351
-sha256=7f5840ba32bfe1b8ff65694e0078a76aee84a1398774f9864b90c8387d5ac618
-was=Sechs neue Helden und fünf Spielstände
-unterschrift=MEQCIFpWnyyKa9W7gdNBEeRofhThjbmWXQBEUdgx1np/tTMVAiB/p3zpJpzMLI2IvHGOlKBpZ3L5JDAUkSg/MhHt1pshaA==
+paket=paket-202612232358.bin
+groesse=758939
+sha256=338a00b3ab74ab842d4976a52d91e290dfd16e5d02c4274d94bb6289b0ed969a
+was=Wechselnde Wege und Eingänge, drei größere Karten, lebendigere Landschaften, fremde Fähigkeiten für deinen Helden
+unterschrift=MEUCIQC/+MgKtZwugh+tHVfdPTGM+H5+TCLPQCvJ83WarUfccwIgWJP01NteqEq/PbDXTR0LpaF5Ymbazd6x+CySX10Iq/M=
