@@ -1,7 +1,7 @@
-fassung=202612241734
+fassung=202612241814
 huelle=1
-paket=paket-202612241734.bin
-groesse=831634
-sha256=9c8169c72eac1252845eeac452d6a70046be0fe426b92930e855156a99d34d02
-was=Jeder Held hat jetzt seine eigene Größe: Zwerge sind klein, Hünen groß.
-unterschrift=MEUCIEhAFSJh933LI5ibYUqZGDFfm09DSel8DgYCS0l/vbx4AiEAnQJwlnE2HMNDX6zfMv+T/kjODsoh8BYgduXh7s3EGXM=
+paket=paket-202612241814.bin
+groesse=1427940
+sha256=c02efcfd8c4377e4162b84afc033c517718eb457edb7207730293a2831fc860d
+was=Halvar ist nach der neuen Vorlage gebaut
+unterschrift=MEYCIQDHFyJSK/EPFKDQrjIZepUfu9ZyQe0d+CEnW3MzBCDRiwIhALti081R9i/+4HEt7WWe9Hi8bdHBFxHB1wRP+ZNDEY9z
