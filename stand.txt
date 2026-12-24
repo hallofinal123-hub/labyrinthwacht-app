@@ -1,7 +1,7 @@
-fassung=202612241516
+fassung=202612241539
 huelle=1
-paket=paket-202612241516.bin
-groesse=802108
-sha256=c8a2feba77b5975bf370db655fe1ee35a7bb6c03a2840cc61cac7a3de12b3143
-was=Ausrüstung, Runen und Zusätze geben Schaden jetzt in Prozent, wie beim Angriffstempo. Rune der Kraft: +10, +18 oder +30 % Schaden.
-unterschrift=MEQCIEVe/EvGdkvOzzJxDekq8MJydb+GIR/NBSh8q4YdwBXaAiA1EmqYMkNDjokwmgL/riqWOVfawX+b/QN3Qo37DUpRFQ==
+paket=paket-202612241539.bin
+groesse=802106
+sha256=4bf2112aae57027e22b289e60679de3eb5b0af65f0d53981f6be3beda752688a
+was=Balance: Schwer und die Gezeitenwerft sind leichter, Syra, Orlan, Vex und Varg stärker
+unterschrift=MEUCIQD9Kle/qQyr0vMFDnNMHSXGF8VHqzYDfsHzHfzuojly8wIgWsW7MLXvscmjgvQzeOXJ/P5rV0DClqqegG7/OQIDTmg=
