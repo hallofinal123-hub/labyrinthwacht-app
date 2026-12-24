@@ -1,7 +1,7 @@
-fassung=202612241424
+fassung=202612241437
 huelle=1
-paket=paket-202612241424.bin
-groesse=797931
-sha256=f08205ea3bf609654d3a87b083c11e6502e381a19b6820017a7ce937d04c0bc1
-was=Version 1.7.1: Funde erscheinen als kleine Karten mit Bild, Namen und Werten. Der riesige dunkle Kasten ist behoben.
-unterschrift=MEUCIEK/ruGBObk+Ydor8U1mz35Yyu0xUUeG5xO7eWZa8wQOAiEA4bYNvZIl1vVYd01Y6T642r+GdeMW9Ea7JPaoFG6QCDo=
+paket=paket-202612241437.bin
+groesse=799796
+sha256=fddf07afd94d09e52c434457057bdaddba6c00494c2a2ea2f6d58d63a586acb1
+was=Version 1.7.2: „Zurück“ führt aus jedem Menü einen Schritt zurück. Am Handy liegt der Knopf dafür jetzt unten beim Daumen.
+unterschrift=MEUCIQCvROje1B3R1HOOB8nAwWPIpOBaBqGU4UfUWgfLSuadLQIgYgljw6E8g6JWLA0zbH2erhv4ePT/ClxRIkY6Re6jyro=
