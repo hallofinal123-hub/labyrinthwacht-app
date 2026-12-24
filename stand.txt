@@ -1,7 +1,7 @@
-fassung=202612241604
+fassung=202612241734
 huelle=1
-paket=paket-202612241604.bin
-groesse=831488
-sha256=052323baf0aa54e3ca8311d14d58387a1beeae683302cbd054aec190cf2e78f0
-was=Fünf neue Helden: Ilka, Hilda, Juno, Halvar und Mirelle, jeder mit fünf eigenen Fähigkeiten und zwei Gebäuden.
-unterschrift=MEQCIFUdAiWNn8XXgsQZIQvs3BBIofbOsk6X8PwLB27xG4gsAiAblI7pW8Sp3bm0A3G6+lT/8fcN0skS9iMa0DolSJFzCw==
+paket=paket-202612241734.bin
+groesse=831634
+sha256=9c8169c72eac1252845eeac452d6a70046be0fe426b92930e855156a99d34d02
+was=Jeder Held hat jetzt seine eigene Größe: Zwerge sind klein, Hünen groß.
+unterschrift=MEUCIEhAFSJh933LI5ibYUqZGDFfm09DSel8DgYCS0l/vbx4AiEAnQJwlnE2HMNDX6zfMv+T/kjODsoh8BYgduXh7s3EGXM=
