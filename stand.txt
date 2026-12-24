@@ -1,7 +1,7 @@
-fassung=202612241833
+fassung=202612241855
 huelle=1
-paket=paket-202612241833.bin
-groesse=4216790
-sha256=78fdd6e4956e601604cf9e501fb1cb967fe96f16eab1f64a271e3b0b7dcbb5a5
-was=Zehn Helden im neuen Aussehen nach deinen Vorlagen
-unterschrift=MEUCIQCkvEbHB49rpniHVyaRcNyUPrrgm0i+3Ro9nNfi6ruRngIgWYroacGEOGZOKZ/22A6WnIA6N334gehry7b55GhhIVA=
+paket=paket-202612241855.bin
+groesse=6947550
+sha256=876811f052f7a154d7f3a1d05bc38f346e6ab3144c72632895631a0becd2e95b
+was=Brok, Ishan, Melia, Kara, Rurik, Quill, Ilka, Hilda, Juno und Mirelle sehen jetzt aus wie in deinen Vorlagen. Damit sind alle 21 Helden neu.
+unterschrift=MEUCIECtQ9bK4fwIDRFOIUsaH1Hxp4fiKtXrIxTX1WYoGtzNAiEAzRrOYrzDWCU40UE14Jgq42zT7xL65GENQv3MvlBF1Ro=
