@@ -1,7 +1,7 @@
-fassung=202612241814
+fassung=202612241833
 huelle=1
-paket=paket-202612241814.bin
-groesse=1427940
-sha256=c02efcfd8c4377e4162b84afc033c517718eb457edb7207730293a2831fc860d
-was=Halvar ist nach der neuen Vorlage gebaut
-unterschrift=MEYCIQDHFyJSK/EPFKDQrjIZepUfu9ZyQe0d+CEnW3MzBCDRiwIhALti081R9i/+4HEt7WWe9Hi8bdHBFxHB1wRP+ZNDEY9z
+paket=paket-202612241833.bin
+groesse=4216790
+sha256=78fdd6e4956e601604cf9e501fb1cb967fe96f16eab1f64a271e3b0b7dcbb5a5
+was=Zehn Helden im neuen Aussehen nach deinen Vorlagen
+unterschrift=MEUCIQCkvEbHB49rpniHVyaRcNyUPrrgm0i+3Ro9nNfi6ruRngIgWYroacGEOGZOKZ/22A6WnIA6N334gehry7b55GhhIVA=
