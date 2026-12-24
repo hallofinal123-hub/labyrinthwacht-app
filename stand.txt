@@ -1,7 +1,7 @@
-fassung=202612241955
+fassung=202612242153
 huelle=1
-paket=paket-202612241955.bin
-groesse=10009159
-sha256=52b7d6e893695590d303f24cfb03c7603a92315c09f05a1742d50c0c4cc9422c
-was=Alle neun Karten sehen neu aus: gemalter Boden, neue Bäume, Felsen und Bauwerke
-unterschrift=MEYCIQCPKc/9sxfWAh6F4rEnbp3V94S0gQTHzU8JtY/cb1bCCgIhAPh18r1rc+cpgX8tHTRk2HwVSCEBVMOMyQGg6uZjMtLF
+paket=paket-202612242153.bin
+groesse=10009785
+sha256=7f41cb7e2611bcb6a2f4e31a3e00dc063eba57fd5de9cb8e417cafdb6706c7e8
+was=Abstände am Handy: Knöpfe verdecken keinen Text mehr
+unterschrift=MEUCIFDjTvcONNyJTdq/b1lp26273XPr+Cqh+qI5qpRBNOp+AiEA3W20FT/pOe6DA8O5yokgU/cyXahQTNXZy+DfvMUqEIE=
