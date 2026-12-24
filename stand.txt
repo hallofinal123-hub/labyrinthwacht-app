@@ -1,7 +1,7 @@
-fassung=202612240843
+fassung=202612240910
 huelle=1
-paket=paket-202612240843.bin
-groesse=788697
-sha256=e82fd6d6162f877fe3bd41893c90cc11ba1fe12e6060a52b23a3e5e0e5b6d8a2
-was=Prozentschaden, zwei Bosstürme, Herstellen und gleich Anlegen, Wischen, Rangliste, Fenstermodus und Weiterspielen auf Handy und PC
-unterschrift=MEQCICm3YBGav3r8XYsEEo3Gk8EnusU+wTbJ2Utkwsihqo1MAiBjC5+3bewMZEyZjrRTkk6+z+RqAcu0WF8XlabS7ssNFQ==
+paket=paket-202612240910.bin
+groesse=795883
+sha256=d0300a9197ef7fb79503e44b4da5e5cdfcc72082f1fcabc27556767c08e4fa79
+was=Version 1.7.0: beide Helden im Vergleich, Spielstil, klügerer zweiter Held, schnellere Fenster, leuchtende Ausrüstung und klarere Treffer. Gegen zwei Helden haben Gegner 15 % mehr Leben.
+unterschrift=MEYCIQDav/inh4lS2Dq82fOV7bsKDv/aVsQsbnCGse4dM96EVAIhAKOjzhp8BL0G0McbptmBP6Vkk7Vmr2uzALge6iPFQiP/
