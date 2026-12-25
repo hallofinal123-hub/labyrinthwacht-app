@@ -1,7 +1,7 @@
-fassung=202612250002
+fassung=202612250003
 huelle=1
-paket=paket-202612250002.bin
-groesse=10015684
-sha256=da1f5f4c79de6d551429f852b41355e078a0e9a5f567e5149e53a691491b192d
+paket=paket-202612250003.bin
+groesse=10020407
+sha256=50664adf2c5bb1644a93be08815df65d1fd111604db24049eab5cbafa512dc3c
 was=Neue Menüs: Startbild mit deinem Helden, Heldenwahl in drei Schritten, Schalter, größere Schrift
-unterschrift=MEUCIFkFWwvuklMVzwQjLBNidJV8ZWmZW9siOVMOH+d6dNKDAiEAnWyLceLBhMezCtHfgvPFnRE8FdXuMZ+7sBYay6dGAok=
+unterschrift=MEUCIQDk3Jz6fwGytOll2UGS/QL7koERhJrs7gSkmyAZw+FuhQIgNLS1V6V4/E497Bw3MqiA2IpniF6D1PcLXk96dOdIS2E=
