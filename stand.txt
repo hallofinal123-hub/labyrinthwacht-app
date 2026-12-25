@@ -1,7 +1,7 @@
-fassung=202612252004
+fassung=202612252124
 huelle=1
-paket=paket-202612252004.bin
-groesse=13667109
-sha256=77a25ed43b9ab8f37baed2d2c1f36c496800a574fede75215047ae1d1e2d4ce3
-was=Die Befehle der Wacht haben eine eigene Zeile über den Türmen. Unter jedem Turm steht jetzt sein Name.
-unterschrift=MEQCIBf3XoMVNadWGpYvgGpYwkCO7Ja6iCC+LYUxptC2dJNOAiB96/on4M9jyCcck/JabtCkg7gKzN7wZR5CVUJIDqk02w==
+paket=paket-202612252124.bin
+groesse=13710770
+sha256=96e92e5f24c90a0dcca3e702da5ec4ccbefb19c744f06426147a246ae58b64be
+was=Meisterschmiede: 84 neue Stücke, 108 Schmiedewege, 24 Kräfte. Türme und Helden zielen klüger.
+unterschrift=MEYCIQD0v2UpYrj3Bcf18fKKTBBImmI72pg4+Zm6z2mgoRrOZwIhAJDxPT78mb7Nhtve8xQWmiubTrVvInVVBloVNX7+EpG3
