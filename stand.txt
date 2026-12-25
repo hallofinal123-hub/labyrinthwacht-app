@@ -1,7 +1,7 @@
-fassung=202612251534
+fassung=202612251618
 huelle=1
-paket=paket-202612251534.bin
-groesse=13609971
-sha256=59d977e9b388eea5cf54449240cc5be0b53f97e245e71d9ed7238039bfe00cb5
-was=Balance bis Welle 30: Meuchler, Krähen und Lindwurm entschärft, Warnung zwei Wellen vorher, Türme und Helden angeglichen
-unterschrift=MEYCIQCNJr8R6yuJVm5E5S7ima3FUvH/lbALrB5qjkTa+DZacgIhAL8zvgFIholrbgtPVYS+hxIK5LHMYKj3X1CYw919ZTF7
+paket=paket-202612251618.bin
+groesse=13611053
+sha256=aad838f88429afb87ad1e17f92191630916c3ff160f39b152ef126d31c1cb697
+was=Die Tasche zeigt wieder deinen Helden mit allen Plätzen ringsum, jetzt in voller Größe. Automatische Beute, Neu, Besser und Fundkiste bleiben.
+unterschrift=MEYCIQDqKwWwpPmP4hEIvcWv6gSuwTib0/HeP++SyH1tBs436wIhAOfAIOWz2CJmQxFq+J253Ck2c8tzqdNrVfWauK+h3zl3
