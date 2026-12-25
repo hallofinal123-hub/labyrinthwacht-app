@@ -1,7 +1,7 @@
-fassung=202612251302
+fassung=202612251534
 huelle=1
-paket=paket-202612251302.bin
-groesse=13608770
-sha256=3ec802e42249dd1a40f9c8d1d6622372c8389170f98fac1ffcc592ca24ee0be3
-was=Schnelltasche auf kleinen Handys flacher, eine Reihe zum Wischen
-unterschrift=MEQCIDsdjKPQmMdRGXwqm+JDLEZWQM4hSPQVMzn86b5W/Gw5AiAxA2xg8hFeZ19yzxDM2QScbIPjmdIArAcoEmQ56M/wfg==
+paket=paket-202612251534.bin
+groesse=13609971
+sha256=59d977e9b388eea5cf54449240cc5be0b53f97e245e71d9ed7238039bfe00cb5
+was=Balance bis Welle 30: Meuchler, Krähen und Lindwurm entschärft, Warnung zwei Wellen vorher, Türme und Helden angeglichen
+unterschrift=MEYCIQCNJr8R6yuJVm5E5S7ima3FUvH/lbALrB5qjkTa+DZacgIhAL8zvgFIholrbgtPVYS+hxIK5LHMYKj3X1CYw919ZTF7
