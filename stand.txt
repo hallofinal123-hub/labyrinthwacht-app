@@ -1,7 +1,7 @@
-fassung=202612251819
+fassung=202612252004
 huelle=1
-paket=paket-202612251819.bin
-groesse=13666972
-sha256=3ce0c2508f028a588ed882128f533b9ffeaeef3885408693f9d1fb521bee6892
-was=Neu: drei Befehle der Wacht im Kampf, Talente für alle Helden und zwei Umbauten für jede stärkste Fähigkeit. Deine Spielstände bleiben.
-unterschrift=MEYCIQC9iUFdOmXTlNKk8oOUVjwOD/N6iDW2LG487YsKSLkQGwIhAPEKiOaV8+kh4T+MK52X442XoIvKYD3nuSRdnbNPRHWC
+paket=paket-202612252004.bin
+groesse=13667109
+sha256=77a25ed43b9ab8f37baed2d2c1f36c496800a574fede75215047ae1d1e2d4ce3
+was=Die Befehle der Wacht haben eine eigene Zeile über den Türmen. Unter jedem Turm steht jetzt sein Name.
+unterschrift=MEQCIBf3XoMVNadWGpYvgGpYwkCO7Ja6iCC+LYUxptC2dJNOAiB96/on4M9jyCcck/JabtCkg7gKzN7wZR5CVUJIDqk02w==
