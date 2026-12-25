@@ -1,7 +1,7 @@
-fassung=202612250032
+fassung=202612251211
 huelle=1
-paket=paket-202612250032.bin
-groesse=13599504
-sha256=84c19f943a1a431f1c4d6571dce26c8a576521aa7a0d93f5d486008c3cfd0201
-was=Alle Türme neu gebaut: echtes Mauerwerk, Holz und Metall. Bäume stehen nie mehr auf Türmen.
-unterschrift=MEQCIHKmUM8ZplkA9DgYVed/tPPO7HFaVC+nB5W33LAfDdAgAiB8RyDJ9REUzP55uCvrFmO7fRE5/IaQrVWR9lIDCQXEUw==
+paket=paket-202612251211.bin
+groesse=13608638
+sha256=d48a8f33e0d2f7eace37d757c58fa30b435c5283a95943438161d5cd98897b5a
+was=Beute kommt von allein, Fundkiste, Schnelltasche und neu geordnete Tasche
+unterschrift=MEQCIEOtbB79rPHp+ko+e5Abkr54EgZPat1d6hvx7a3ZCqkJAiALnwB1c/qqZp2bM0G/LWghd5W8MT/nTFz/mph+DFQ5Sg==
