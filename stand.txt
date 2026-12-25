@@ -1,7 +1,7 @@
-fassung=202612250003
+fassung=202612250032
 huelle=1
-paket=paket-202612250003.bin
-groesse=10020407
-sha256=50664adf2c5bb1644a93be08815df65d1fd111604db24049eab5cbafa512dc3c
-was=Neue Menüs: Startbild mit deinem Helden, Heldenwahl in drei Schritten, Schalter, größere Schrift
-unterschrift=MEUCIQDk3Jz6fwGytOll2UGS/QL7koERhJrs7gSkmyAZw+FuhQIgNLS1V6V4/E497Bw3MqiA2IpniF6D1PcLXk96dOdIS2E=
+paket=paket-202612250032.bin
+groesse=13599504
+sha256=84c19f943a1a431f1c4d6571dce26c8a576521aa7a0d93f5d486008c3cfd0201
+was=Alle Türme neu gebaut: echtes Mauerwerk, Holz und Metall. Bäume stehen nie mehr auf Türmen.
+unterschrift=MEQCIHKmUM8ZplkA9DgYVed/tPPO7HFaVC+nB5W33LAfDdAgAiB8RyDJ9REUzP55uCvrFmO7fRE5/IaQrVWR9lIDCQXEUw==
