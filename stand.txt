@@ -1,7 +1,7 @@
-fassung=202612242153
+fassung=202612250002
 huelle=1
-paket=paket-202612242153.bin
-groesse=10009785
-sha256=7f41cb7e2611bcb6a2f4e31a3e00dc063eba57fd5de9cb8e417cafdb6706c7e8
-was=Abstände am Handy: Knöpfe verdecken keinen Text mehr
-unterschrift=MEUCIFDjTvcONNyJTdq/b1lp26273XPr+Cqh+qI5qpRBNOp+AiEA3W20FT/pOe6DA8O5yokgU/cyXahQTNXZy+DfvMUqEIE=
+paket=paket-202612250002.bin
+groesse=10015684
+sha256=da1f5f4c79de6d551429f852b41355e078a0e9a5f567e5149e53a691491b192d
+was=Neue Menüs: Startbild mit deinem Helden, Heldenwahl in drei Schritten, Schalter, größere Schrift
+unterschrift=MEUCIFkFWwvuklMVzwQjLBNidJV8ZWmZW9siOVMOH+d6dNKDAiEAnWyLceLBhMezCtHfgvPFnRE8FdXuMZ+7sBYay6dGAok=
