@@ -1,7 +1,7 @@
-fassung=202612262237
+fassung=202612262315
 huelle=1
-paket=paket-202612262237.bin
-groesse=18968627
-sha256=a63ae886d182d07c7e9cac14fa1150d8f575946e5c2430caecc4e69caa162e78
-was=Enna, Ove, Svala, Tamo, Neris, Falk, Yrsa und Silas sind neu gestaltet und bewegen sich natürlicher
-unterschrift=MEYCIQCmJTvZJh6cH+HmB8cIQs0oigStsl4vPgtMtnw5MnCTkQIhAJuIsv/H2svUI55zFnQaRiHZKrbQjHq+Wta5F+VNv8YP
+paket=paket-202612262315.bin
+groesse=18980188
+sha256=ab4b51e754c6a43c2844557eb126a57832f8169cf53853002dd1ef30a2640209
+was=Eigene Gesichter für Enna, Svala, Neris und Yrsa (1.26.0)
+unterschrift=MEUCIAa00uX4hs5yySxJK5xWTI1RHb1z1P4WeAr6GgK8PGIHAiEAvUpK/yquaOxQRRzNwtIglm3eLIjHCFG9SEqM2O1cBR8=
