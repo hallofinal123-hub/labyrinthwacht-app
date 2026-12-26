@@ -1,7 +1,7 @@
-fassung=202612261244
+fassung=202612261442
 huelle=1
-paket=paket-202612261244.bin
-groesse=15989211
-sha256=de92664af781d5e4fb91f1739b4d2d0e47222cd09c554e1dcf1d6d8875110016
-was=Standbild und Ruckler behoben (1.22.1)
-unterschrift=MEQCIFS8yWdMYLFUur4TTu/mGbR1FQeXduk0RLCqvVeREuhjAiBirOQltYOJMAZcb9HqTZ58x+588VHSg6tgW9K87vBfTg==
+paket=paket-202612261442.bin
+groesse=15990025
+sha256=bd03e7829248f065c7ff21b9ffba11383acd5537473029087d7a3691c757fcd4
+was=Restliche Ruckler behoben (1.22.2)
+unterschrift=MEUCIBt8NowL9FOJ9VdBgsCsGIcSO5zeGwTi0Ehg564MosxkAiEAxKq2ZUx7KmDP4AZfsrpnpX2wg1y58ePDp1w+iLpLrSo=
