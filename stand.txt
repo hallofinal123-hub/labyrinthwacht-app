@@ -1,7 +1,7 @@
-fassung=202612252250
+fassung=202612252343
 huelle=1
-paket=paket-202612252250.bin
-groesse=15974464
-sha256=80ecb758581d440c925b3153ec94d4bbf1f483d0418d42b077dbf4f41e6055d1
-was=Neue Gegner und Bosse: 17 Gegner neu gestaltet, sechs neue Arten, Morgran und Skara, Gegnerbuch und Boss-Übung
-unterschrift=MEQCIFGWUBwD8cIhKsTCjTgyeyOgGJiZDtOKkC7gPy1b872lAiB6askTwPHZ5RGCK9EUwZRwEc3mX7+8ToHjfUEmi6YtNQ==
+paket=paket-202612252343.bin
+groesse=15985236
+sha256=bf9aac9dfbea0dd80e44d6359e92027d23a2c55336131acda6e60198cafae860
+was=Helden und Türme bewegen sich natürlicher (1.21.0)
+unterschrift=MEUCIQCC3eJTLoztMiCDDi7ZgusodFZfbu/AFXwXlBdDVbneqAIgVayxbzwRKUXuUd1q5eLZmshbfXT62NdTzfyXle3KUPU=
