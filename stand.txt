@@ -1,7 +1,7 @@
-fassung=202612261442
+fassung=202612261611
 huelle=1
-paket=paket-202612261442.bin
-groesse=15990025
-sha256=bd03e7829248f065c7ff21b9ffba11383acd5537473029087d7a3691c757fcd4
-was=Restliche Ruckler behoben (1.22.2)
-unterschrift=MEUCIBt8NowL9FOJ9VdBgsCsGIcSO5zeGwTi0Ehg564MosxkAiEAxKq2ZUx7KmDP4AZfsrpnpX2wg1y58ePDp1w+iLpLrSo=
+paket=paket-202612261611.bin
+groesse=15990604
+sha256=936b8206cd326b7b08f7289c86fc681722142cc5fc6bba53e6c2fbcc230b3b42
+was=Mehr Gold und mehr Splitter. Nach jeder Welle siehst du, was du bekommen hast. Kein Ruckler am Wellenende.
+unterschrift=MEYCIQDDbUqGZH7FSr2qL9VwnNCep0oIM8OdA84OiLoKBz63MwIhALvCGic77nTo5yHZPpaklQW4um+AG4Onuj9bM7lMAUeU
