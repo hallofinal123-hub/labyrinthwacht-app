@@ -1,7 +1,7 @@
-fassung=202612252343
+fassung=202612260758
 huelle=1
-paket=paket-202612252343.bin
-groesse=15985236
-sha256=bf9aac9dfbea0dd80e44d6359e92027d23a2c55336131acda6e60198cafae860
-was=Helden und Türme bewegen sich natürlicher (1.21.0)
-unterschrift=MEUCIQCC3eJTLoztMiCDDi7ZgusodFZfbu/AFXwXlBdDVbneqAIgVayxbzwRKUXuUd1q5eLZmshbfXT62NdTzfyXle3KUPU=
+paket=paket-202612260758.bin
+groesse=15987610
+sha256=ba7d2c1da1f3fc098bbefa94866e5c9b9cf1e000d38fd3d10d21112c8beaf593
+was=Neue kleine Tiere, Harpune hält niemanden mehr endlos fest (1.22.0)
+unterschrift=MEQCIA3Bd/TuwL9S/or4DVsgs9fFqJdd57GbNCgo4CrrF9h5AiBQZZIr89Z/hsn2YALsk7gkS4bicihXXRwj0OsI4F3qtw==
