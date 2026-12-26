@@ -1,7 +1,7 @@
-fassung=202612260758
+fassung=202612261244
 huelle=1
-paket=paket-202612260758.bin
-groesse=15987610
-sha256=ba7d2c1da1f3fc098bbefa94866e5c9b9cf1e000d38fd3d10d21112c8beaf593
-was=Neue kleine Tiere, Harpune hält niemanden mehr endlos fest (1.22.0)
-unterschrift=MEQCIA3Bd/TuwL9S/or4DVsgs9fFqJdd57GbNCgo4CrrF9h5AiBQZZIr89Z/hsn2YALsk7gkS4bicihXXRwj0OsI4F3qtw==
+paket=paket-202612261244.bin
+groesse=15989211
+sha256=de92664af781d5e4fb91f1739b4d2d0e47222cd09c554e1dcf1d6d8875110016
+was=Standbild und Ruckler behoben (1.22.1)
+unterschrift=MEQCIFS8yWdMYLFUur4TTu/mGbR1FQeXduk0RLCqvVeREuhjAiBirOQltYOJMAZcb9HqTZ58x+588VHSg6tgW9K87vBfTg==
