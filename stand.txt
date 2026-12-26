@@ -1,7 +1,7 @@
-fassung=202612262122
+fassung=202612262237
 huelle=1
-paket=paket-202612262122.bin
-groesse=16098311
-sha256=69d8c5cbf99be261f59724f6608735511467086bb890b1f6aa2a00815ff17295
-was=Die Goldene Wacht: Ausblick, Turmstufen bis IX, acht neue Helden, dritter Held (1.24.0)
-unterschrift=MEQCIFm2A+0k1CswjPoUlrWK1CB5irIRXMg/3qAovWPPQ+NeAiA5ebN4qnAEE1GaWgmplKBprCUfQnSLzw95m9dXzcN/jQ==
+paket=paket-202612262237.bin
+groesse=18968627
+sha256=a63ae886d182d07c7e9cac14fa1150d8f575946e5c2430caecc4e69caa162e78
+was=Enna, Ove, Svala, Tamo, Neris, Falk, Yrsa und Silas sind neu gestaltet und bewegen sich natürlicher
+unterschrift=MEYCIQCmJTvZJh6cH+HmB8cIQs0oigStsl4vPgtMtnw5MnCTkQIhAJuIsv/H2svUI55zFnQaRiHZKrbQjHq+Wta5F+VNv8YP
