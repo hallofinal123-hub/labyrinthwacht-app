@@ -1,7 +1,7 @@
-fassung=202612262315
+fassung=202612271417
 huelle=1
-paket=paket-202612262315.bin
-groesse=18980188
-sha256=ab4b51e754c6a43c2844557eb126a57832f8169cf53853002dd1ef30a2640209
-was=Eigene Gesichter für Enna, Svala, Neris und Yrsa (1.26.0)
-unterschrift=MEUCIAa00uX4hs5yySxJK5xWTI1RHb1z1P4WeAr6GgK8PGIHAiEAvUpK/yquaOxQRRzNwtIglm3eLIjHCFG9SEqM2O1cBR8=
+paket=paket-202612271417.bin
+groesse=18983842
+sha256=863aca0db45f1c173682930f79fb4c6b0a48ea05b6f55dbe158aee053e7c6fd3
+was=Kleines Bild: Spiel läuft nebenbei weiter, auch im Browser am PC (1.27.0)
+unterschrift=MEUCIQCxwCqFa46Hky2aUrOTKaFsm3NeSro7hAB3m/NKHzNRoAIgP8k1cbXjB7fwris8XUOFm40EOnfjeQN75xN2LcMJ1TE=
