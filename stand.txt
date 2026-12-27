@@ -1,7 +1,7 @@
-fassung=202612271417
+fassung=202612271620
 huelle=1
-paket=paket-202612271417.bin
-groesse=18983842
-sha256=863aca0db45f1c173682930f79fb4c6b0a48ea05b6f55dbe158aee053e7c6fd3
-was=Kleines Bild: Spiel läuft nebenbei weiter, auch im Browser am PC (1.27.0)
-unterschrift=MEUCIQCxwCqFa46Hky2aUrOTKaFsm3NeSro7hAB3m/NKHzNRoAIgP8k1cbXjB7fwris8XUOFm40EOnfjeQN75xN2LcMJ1TE=
+paket=paket-202612271620.bin
+groesse=19034576
+sha256=6f544abfd3eaa7717e9962b6b575041f33e6890ab80fbb833faa9be75d90cff1
+was=Mehr Übersicht, neue Talente, bessere Balance und ein erster Wachtauftrag (1.30.0)
+unterschrift=MEUCIQD2th8RNiS9/lT7a9axpFsAWXvnKBcon3EkY2no1HJQXgIgQfeUmZj9X3WnwdINc/1rfeEdI60NY/fVufETjX2Lx4M=
