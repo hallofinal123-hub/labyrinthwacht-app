@@ -1,7 +1,7 @@
-fassung=202612272241
+fassung=202612280704
 huelle=1
-paket=paket-202612272241.bin
-groesse=19279396
-sha256=a7c502d5b9af4473d44b8cc4a094f0c0f1f8f498c00f3381cb33eaf166f59a95
-was=Neue Grafik, Nachtwache mit Abendstimmung und Klang, App per QR-Code weitergeben (1.34.0)
-unterschrift=MEYCIQDZ1sKm5tIql4Kjvzxz7gHHMk9z3t/+11YytTVs7v9XhgIhAIgD37OZJ4IUJh0gaKXbotdgoVQVXklQv2DC7I8NeFLe
+paket=paket-202612280704.bin
+groesse=19965666
+sha256=650cfb548a31ee229ff4d9ab9e9d9682e3463ce1481846daa40016e83772bf56
+was=Neue Wege auf allen Karten, schönere Helden mit Glanz (1.35.0)
+unterschrift=MEUCIQC590v1M1ql53RNSK37eaBvf4JOqb7MvYJqpSZyP4AlsgIgNqzjz5u8JzaPWrufHybrU40aKS+/x3nmvQe6PKAkdMM=
