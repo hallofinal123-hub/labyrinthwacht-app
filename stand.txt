@@ -1,7 +1,7 @@
-fassung=202612281619
+fassung=202612282041
 huelle=1
-paket=paket-202612281619.bin
-groesse=19965959
-sha256=715e411a9a22f748e0b1755600f37a5da46ef7bfc025843c7d01ba429dfb5471
-was=Der vierte Held ab Welle 65 (1.36.0)
-unterschrift=MEUCIQC7cnnBx435/SeyT4LEVV2nO/DDKbfN5J6meHOosLVH0wIgIXPUwKzL8lkYPRawPCyPCzrwAs/Y9AGDn1fj4MunrvI=
+paket=paket-202612282041.bin
+groesse=22116624
+sha256=76ef2e4923f32837871eac5d630107ef8cc02358a50d520bdf941493daa6fe1d
+was=Sechs neue Helden mit Wucht, elf ältere stärker, 14 Helden neu gestaltet (1.37.0)
+unterschrift=MEYCIQDMSLG0+MONrfxrimaMa98/m20uTGplpRTUDNYq1jIthAIhAMfBTL7GbMkRkF1CIozwGtyYu2DVkPGhRkNUNe943lKo
