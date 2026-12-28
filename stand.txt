@@ -1,7 +1,7 @@
-fassung=202612271952
+fassung=202612272241
 huelle=1
-paket=paket-202612271952.bin
-groesse=19039779
-sha256=2b87805f8aa2c4d9e7260b71f62cff71cd19b393476e15d8dad5da764ddd86cb
-was=Neuer Turm Himmelsfeuer nur gegen Flieger, sechs Relikte zugleich, Anzeigen berichtigt (1.31.0)
-unterschrift=MEQCIA9LfA1ygkW+yNn1Wf1ZBCKzahRptp3Dj7AroWm2vPBBAiAxuCjoNRI0excoQzjKYD5Ik3+rfeb7vVKi7aAE0jMbgg==
+paket=paket-202612272241.bin
+groesse=19279396
+sha256=a7c502d5b9af4473d44b8cc4a094f0c0f1f8f498c00f3381cb33eaf166f59a95
+was=Neue Grafik, Nachtwache mit Abendstimmung und Klang, App per QR-Code weitergeben (1.34.0)
+unterschrift=MEYCIQDZ1sKm5tIql4Kjvzxz7gHHMk9z3t/+11YytTVs7v9XhgIhAIgD37OZJ4IUJh0gaKXbotdgoVQVXklQv2DC7I8NeFLe
