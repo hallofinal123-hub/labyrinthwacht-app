@@ -1,7 +1,7 @@
-fassung=202612280704
+fassung=202612281619
 huelle=1
-paket=paket-202612280704.bin
-groesse=19965666
-sha256=650cfb548a31ee229ff4d9ab9e9d9682e3463ce1481846daa40016e83772bf56
-was=Neue Wege auf allen Karten, schönere Helden mit Glanz (1.35.0)
-unterschrift=MEUCIQC590v1M1ql53RNSK37eaBvf4JOqb7MvYJqpSZyP4AlsgIgNqzjz5u8JzaPWrufHybrU40aKS+/x3nmvQe6PKAkdMM=
+paket=paket-202612281619.bin
+groesse=19965959
+sha256=715e411a9a22f748e0b1755600f37a5da46ef7bfc025843c7d01ba429dfb5471
+was=Der vierte Held ab Welle 65 (1.36.0)
+unterschrift=MEUCIQC7cnnBx435/SeyT4LEVV2nO/DDKbfN5J6meHOosLVH0wIgIXPUwKzL8lkYPRawPCyPCzrwAs/Y9AGDn1fj4MunrvI=
