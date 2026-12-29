@@ -1,7 +1,7 @@
-fassung=202612291509
+fassung=202612291736
 huelle=1
-paket=paket-202612291509.bin
-groesse=22218768
-sha256=0aa0329329ddcda34ab9d98bd255cda2ae0c1f06d310e618bbf28e861d6ff26b
-was=Drei große Karten mit wechselnden Toren, neue Türme und Effekte (1.38.0)
-unterschrift=MEQCICchjX4jKvULC9qBlDB/k+CLa0XsMPB4LdWcacRCUsPbAiBJoKtvPENkl7L9EA1ciGzKnwywmxsmhigGweHBCmZ0hQ==
+paket=paket-202612291736.bin
+groesse=22221496
+sha256=545cb1a93dc9681942af704651419a5222984c26be4ff6a5840e9530ce1c4e91
+was=Das Spiel hakt weniger, wenn eine Welle beginnt oder endet (1.38.1)
+unterschrift=MEQCIGmk4if7vtaHHXzwJ72FHHvthS3+BYGAV4DQ+EcBCLRXAiAdRpyG4rZqx4xiFvKCT0MsN1G3Cw4CPxuvEk/BLl19HQ==
