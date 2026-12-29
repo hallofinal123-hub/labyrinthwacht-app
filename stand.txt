@@ -1,7 +1,7 @@
-fassung=202612291736
+fassung=202612292040
 huelle=1
-paket=paket-202612291736.bin
-groesse=22221496
-sha256=545cb1a93dc9681942af704651419a5222984c26be4ff6a5840e9530ce1c4e91
-was=Das Spiel hakt weniger, wenn eine Welle beginnt oder endet (1.38.1)
-unterschrift=MEQCIGmk4if7vtaHHXzwJ72FHHvthS3+BYGAV4DQ+EcBCLRXAiAdRpyG4rZqx4xiFvKCT0MsN1G3Cw4CPxuvEk/BLl19HQ==
+paket=paket-202612292040.bin
+groesse=22225914
+sha256=f11231b1e559207b501f7ef5b3a5f51c33eee760d0064e2370364e5408dfda18
+was=Das Spiel hakt deutlich seltener, wenn viele Gegner kommen oder fallen (1.38.2)
+unterschrift=MEUCIAyEaoMpSwddsqVPiQ+OFiI1yVJzkLUNl2k29oHaKNYmAiEAm1f+MqKJosvdJi3GEoj/UeB9ruty6Fj0LOWyDzM/Sl4=
