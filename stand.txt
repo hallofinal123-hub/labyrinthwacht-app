@@ -1,7 +1,7 @@
-fassung=202612282041
+fassung=202612291509
 huelle=1
-paket=paket-202612282041.bin
-groesse=22116624
-sha256=76ef2e4923f32837871eac5d630107ef8cc02358a50d520bdf941493daa6fe1d
-was=Sechs neue Helden mit Wucht, elf ältere stärker, 14 Helden neu gestaltet (1.37.0)
-unterschrift=MEYCIQDMSLG0+MONrfxrimaMa98/m20uTGplpRTUDNYq1jIthAIhAMfBTL7GbMkRkF1CIozwGtyYu2DVkPGhRkNUNe943lKo
+paket=paket-202612291509.bin
+groesse=22218768
+sha256=0aa0329329ddcda34ab9d98bd255cda2ae0c1f06d310e618bbf28e861d6ff26b
+was=Drei große Karten mit wechselnden Toren, neue Türme und Effekte (1.38.0)
+unterschrift=MEQCICchjX4jKvULC9qBlDB/k+CLa0XsMPB4LdWcacRCUsPbAiBJoKtvPENkl7L9EA1ciGzKnwywmxsmhigGweHBCmZ0hQ==
