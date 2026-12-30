@@ -1,7 +1,7 @@
-fassung=202612292040
+fassung=202612301938
 huelle=1
-paket=paket-202612292040.bin
-groesse=22225914
-sha256=f11231b1e559207b501f7ef5b3a5f51c33eee760d0064e2370364e5408dfda18
-was=Das Spiel hakt deutlich seltener, wenn viele Gegner kommen oder fallen (1.38.2)
-unterschrift=MEUCIAyEaoMpSwddsqVPiQ+OFiI1yVJzkLUNl2k29oHaKNYmAiEAm1f+MqKJosvdJi3GEoj/UeB9ruty6Fj0LOWyDzM/Sl4=
+paket=paket-202612301938.bin
+groesse=22226322
+sha256=9b81025ff51a69481fd969cd2ae10f1433e4463d221996dc026b114e3a609813
+was=Helden werden in späten Wellen viel stärker (1.39.0)
+unterschrift=MEUCIBpFAyEQc39lRRQyNjpz2eKPuE1I9fpAZHEIcHYsa+XjAiEArs94BSugYlQnX+1pKVXQO8ejQL2HfqHe0UaxHVDA3cs=
