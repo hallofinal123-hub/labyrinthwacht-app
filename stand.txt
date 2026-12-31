@@ -1,7 +1,7 @@
-fassung=202612311953
+fassung=202612312157
 huelle=1
-paket=paket-202612311953.bin
-groesse=26608066
-sha256=63b42776c0b4eacd091743e7af186f95685530ea04051ddd3e9f935cf5d45b19
-was=Zehn neue Helden, zehn neue Karten (Grenzlande) und lesbare Schriften (1.40.0)
-unterschrift=MEYCIQDndvlDXK5EAFTpHtB+F96P9QB4yepq24wVuNxzxXl7rgIhAJp9MzpYTQLcgg4QHvAC0HkNpVvGRrAsvJJfiVyOScPw
+paket=paket-202612312157.bin
+groesse=26643137
+sha256=d5178aa3f298fb98e7c47f4e5e5967a4c64983c28a8bd432ef0a9fe3f1739da7
+was=Die zehn neuen Helden sind neu gemalt (1.41.0)
+unterschrift=MEUCICA8RYRnSq7TYVv1iM2lrK1ShKxOKLActIMlE2GRyyjOAiEAmdaXLe1jwIQJT1CHezSsJxxs9qTRV1RgQnykMEur/3U=
