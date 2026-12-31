@@ -1,7 +1,7 @@
-fassung=202612301938
+fassung=202612311953
 huelle=1
-paket=paket-202612301938.bin
-groesse=22226322
-sha256=9b81025ff51a69481fd969cd2ae10f1433e4463d221996dc026b114e3a609813
-was=Helden werden in späten Wellen viel stärker (1.39.0)
-unterschrift=MEUCIBpFAyEQc39lRRQyNjpz2eKPuE1I9fpAZHEIcHYsa+XjAiEArs94BSugYlQnX+1pKVXQO8ejQL2HfqHe0UaxHVDA3cs=
+paket=paket-202612311953.bin
+groesse=26608066
+sha256=63b42776c0b4eacd091743e7af186f95685530ea04051ddd3e9f935cf5d45b19
+was=Zehn neue Helden, zehn neue Karten (Grenzlande) und lesbare Schriften (1.40.0)
+unterschrift=MEYCIQDndvlDXK5EAFTpHtB+F96P9QB4yepq24wVuNxzxXl7rgIhAJp9MzpYTQLcgg4QHvAC0HkNpVvGRrAsvJJfiVyOScPw
