@@ -1,7 +1,7 @@
-fassung=202701011741
+fassung=202701011807
 huelle=1
-paket=paket-202701011741.bin
-groesse=26649594
-sha256=985577ad3d7bff715bed3b11196b24fb9267989e30b060efdc7ca2316f362935
-was=Splitter billiger, mehr Gold und Beute ab Welle 96, Runen und Edelsteine bis Stufe 5, Wagnis ab Welle 100 (1.42.0)
-unterschrift=MEYCIQD3b8rUOm/7WF3YEggxj0C9yEidoJX/QzQaEWWHG3HNDgIhAISQcnRjg9Y5+88C2SgzE1nRnqQuSfJ8KEnWy59nx1lc
+paket=paket-202701011807.bin
+groesse=26658973
+sha256=f1927054a6ddaf08b4a949c724f5a7213bc182c48d531d33ca9c484ae2cbdff9
+was=32 Kombi-Türme, überall verbinden oder fertig kaufen (1.43.0)
+unterschrift=MEYCIQDl2sRyjyp1bjQe8jSJnAGNhfTmAIHNQofyIkHb/wo4UQIhAMsV9C7l8BuigXDURmTTxtVKMDs/UU9RMMLEhhFfI3t0
