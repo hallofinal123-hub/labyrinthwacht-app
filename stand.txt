@@ -1,7 +1,7 @@
-fassung=202701012124
+fassung=202701012133
 huelle=1
-paket=paket-202701012124.bin
-groesse=26744287
-sha256=06f5527d54ff45e20205ee6183d060640320ea55bf909df5784a47790ff70910
-was=Alle 45 Helden mit eigenem Talentbaum: je eine Eigenheit und drei Spezialfähigkeiten, die nur dieser Held hat (1.45.0)
-unterschrift=MEUCIDnYI3QbiujN6pmQFCQfB5uX+nlvdrHZtbVPEEXNKSYQAiEA7aDwqZEQDmpO0sR+SG+ytZkdGYna54l8YOUvzH1yo2E=
+paket=paket-202701012133.bin
+groesse=26751210
+sha256=e10ab1605fbca55425f7092a9b4bc5b46e5cd0dd958d6079e4b2f699dd19930b
+was=Heldentürme bis Rang IX mit eigener Kraft, dazu Ahnenbauten. Alle 45 Helden haben eigene Talentbäume (1.46.0)
+unterschrift=MEYCIQCOtvjbAa0sguDSko4ZbTdSg6tK7YgB13BMwW7ipFA/3wIhAI0f3OA87DqxpAGCZxFx0tRCSFeJOyB4/f2xDrgwJDm3
