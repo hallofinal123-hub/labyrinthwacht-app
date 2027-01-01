@@ -1,7 +1,7 @@
-fassung=202701012133
+fassung=202701012157
 huelle=1
-paket=paket-202701012133.bin
-groesse=26751210
-sha256=e10ab1605fbca55425f7092a9b4bc5b46e5cd0dd958d6079e4b2f699dd19930b
-was=Heldentürme bis Rang IX mit eigener Kraft, dazu Ahnenbauten. Alle 45 Helden haben eigene Talentbäume (1.46.0)
-unterschrift=MEYCIQCOtvjbAa0sguDSko4ZbTdSg6tK7YgB13BMwW7ipFA/3wIhAI0f3OA87DqxpAGCZxFx0tRCSFeJOyB4/f2xDrgwJDm3
+paket=paket-202701012157.bin
+groesse=27155051
+sha256=204301c098e0e245c46e0023973cf9acf11da4be89ac4902d7ef2bae59d4cffb
+was=Drei Großmächte der Wacht: Geisterritt, Korr und Niva (1.47.0)
+unterschrift=MEYCIQCkX+elJ9ZRBgrk9L1J8hhb37+eNjWrKQ1nUiFqQuqrfAIhAPeeNK/QiSEDG021OjyCVGVDoyqtYxoq/b+P5Gc8biRu
