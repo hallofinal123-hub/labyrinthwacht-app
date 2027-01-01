@@ -1,7 +1,7 @@
-fassung=202701012157
+fassung=202701012235
 huelle=1
-paket=paket-202701012157.bin
-groesse=27155051
-sha256=204301c098e0e245c46e0023973cf9acf11da4be89ac4902d7ef2bae59d4cffb
-was=Drei Großmächte der Wacht: Geisterritt, Korr und Niva (1.47.0)
-unterschrift=MEYCIQCkX+elJ9ZRBgrk9L1J8hhb37+eNjWrKQ1nUiFqQuqrfAIhAPeeNK/QiSEDG021OjyCVGVDoyqtYxoq/b+P5Gc8biRu
+paket=paket-202701012235.bin
+groesse=28243779
+sha256=a70013d4fa491d50a6c8d6b9648f6272ab07f789fdaa74c2f517f0dc73800125
+was=Neuer Start mit Teaser und neues Startmenü. Die Pfeile in der Heldenauswahl zählen jeden Tipp, das Spiel lädt schneller und die Menüs laufen flüssiger.
+unterschrift=MEUCICQndZuI1nz/H3XeirEdVDA46QKqIdUpH9PwtBF2HJnsAiEAi+rhn8O6siWIFV/JPceeciPolA1StIHzB6arF7Zal1c=
