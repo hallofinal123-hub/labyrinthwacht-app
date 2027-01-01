@@ -1,7 +1,7 @@
-fassung=202701011843
+fassung=202701012124
 huelle=1
-paket=paket-202701011843.bin
-groesse=26671199
-sha256=778d2323a0725dfe54b1259a6eb8fd6fca1f7cbf3d6821a74094f754997c35f3
-was=20 Forschungen: billiger bauen, mehr Schaden, neue Fähigkeiten für Türme (1.44.0)
-unterschrift=MEYCIQCTY+qMiQM5rWDaLuA7nkYcXrd3mo2m+7Blj53uCkp6twIhANLYx6Y16h/FD8EqsM4bdA3ouJcciy+L2h1wDcHR+HNg
+paket=paket-202701012124.bin
+groesse=26744287
+sha256=06f5527d54ff45e20205ee6183d060640320ea55bf909df5784a47790ff70910
+was=Alle 45 Helden mit eigenem Talentbaum: je eine Eigenheit und drei Spezialfähigkeiten, die nur dieser Held hat (1.45.0)
+unterschrift=MEUCIDnYI3QbiujN6pmQFCQfB5uX+nlvdrHZtbVPEEXNKSYQAiEA7aDwqZEQDmpO0sR+SG+ytZkdGYna54l8YOUvzH1yo2E=
