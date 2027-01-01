@@ -1,7 +1,7 @@
-fassung=202701011819
+fassung=202701011843
 huelle=1
-paket=paket-202701011819.bin
-groesse=26663079
-sha256=2ffe61e76834f4b81f7f43ed02f87f9476286e7468bd6dd0d5687409653f8e7b
-was=Kombi-Türme weiter verbinden, bis fünf Sterne (1.43.1)
-unterschrift=MEQCICETEwHmFNoI1KWmzBoSdYQlOYv/HS7Gy1DgLiJ5goblAiBn3ch19g8HCwjrvBfOIfpT2Sz4M0mkQw/sxPvEl2rJXQ==
+paket=paket-202701011843.bin
+groesse=26671199
+sha256=778d2323a0725dfe54b1259a6eb8fd6fca1f7cbf3d6821a74094f754997c35f3
+was=20 Forschungen: billiger bauen, mehr Schaden, neue Fähigkeiten für Türme (1.44.0)
+unterschrift=MEYCIQCTY+qMiQM5rWDaLuA7nkYcXrd3mo2m+7Blj53uCkp6twIhANLYx6Y16h/FD8EqsM4bdA3ouJcciy+L2h1wDcHR+HNg
