@@ -13,7 +13,7 @@ export class Zurueck {
 
   /** Einen Schritt zurück. false: Hier gibt es kein Zurück, die App darf in den Hintergrund. */
   gehe() {
-    const u = this.ui, k = $('karte');
+    const u = this.ui, k = $('karte'); if (window.__vorspann?.offen) return window.__vorspann.ueberspringe();
     if (u.plaetze.offen) { u.plaetze.zurueck(); return true; } if (u.rang.offen) { u.rang.schliesse(true); return true; }
     if (u.auswahl.offen) { u.auswahl.zurueck(); return true; } if (u.einstellungen.offen) { u.einstellungen.schliesse(); return true; } if (u.fenster.offen) { u.fenster.zurueck(); return true; }
     if (k.classList.contains('an')) { if (u.kartezurueck) { k.classList.remove('an'); u.kartezurueck(); } return true; } // Ohne Weg zurück muss man wählen, zum Beispiel einen Segen

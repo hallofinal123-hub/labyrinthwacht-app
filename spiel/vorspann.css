@@ -1,0 +1,29 @@
+/* Ladebild mit Teaser (1.48.0). Bewegt wird nur über transform und opacity: Das rechnet die Grafik allein und läuft weiter, während das Spiel lädt. */
+#vorspann{position:fixed;inset:0;z-index:90;overflow:hidden;background:#0b0d12;color:#fff6de;font-family:Barlow,system-ui,sans-serif;text-align:center;cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:manipulation;transition:opacity .7s ease-in}
+#vorspann[hidden]{display:none}#vorspann.geht{opacity:0;pointer-events:none}
+#vorspann img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;will-change:transform,opacity}
+#vorspann .vbilder::after{content:'';position:absolute;inset:0;background:linear-gradient(#05070cb0,#05070c00 24%,#05070c00 52%,#05070ce0 88%),radial-gradient(#0000 55%,#05070c99)}
+#vorspann p{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 15vh);margin:0;padding:0 24px;font:700 clamp(25px,6.4vmin,46px)/1.2 Cinzel,Georgia,serif;text-wrap:balance;text-shadow:0 2px 3px #000,0 0 26px #000;opacity:0}
+/* Der Teaser: fünf Bilder, jedes 2,8 Sekunden, mit Überblendung. Das letzte bleibt stehen, darauf erscheint das Logo. */
+#vorspann.film .vbilder img{animation:vbild 3.6s linear both}#vorspann.film img:nth-child(2n){animation-name:vbildzurueck}#vorspann.film p{animation:vtext 2.8s ease-out both}
+#vorspann.film :is(img,p):nth-child(1){animation-delay:0s}#vorspann.film :is(img,p):nth-child(2){animation-delay:2.8s}#vorspann.film :is(img,p):nth-child(3){animation-delay:5.6s}#vorspann.film :is(img,p):nth-child(4){animation-delay:8.4s}
+#vorspann.film img:nth-child(5){animation:vbleibt 7s 11.2s cubic-bezier(.2,.6,.3,1) both}
+@keyframes vbild{0%{opacity:0;transform:scale(1.03)}18%,100%{opacity:1}100%{transform:scale(1.13)}}
+@keyframes vbildzurueck{0%{opacity:0;transform:scale(1.13) translateX(1.5%)}18%,100%{opacity:1}100%{transform:scale(1.04) translateX(-1%)}}
+@keyframes vbleibt{0%{opacity:0;transform:scale(1.12)}10%,100%{opacity:1}100%{transform:scale(1.03)}}
+@keyframes vtext{0%,8%{opacity:0;transform:translateY(14px)}26%,84%{opacity:1;transform:none}100%{opacity:0}}
+/* Kurze Fassung: ein Bild, das Logo steht sofort. */
+#vorspann.kurz img.da{animation:vbleibt 9s cubic-bezier(.2,.6,.3,1) both}
+.vlogo{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 9vh);display:grid;justify-items:center;gap:6px}
+.vlogo svg{width:clamp(84px,23vmin,150px);height:clamp(92px,25.3vmin,165px);filter:drop-shadow(0 6px 14px #000)}
+.vlogo b,.mlogo b{font:900 min(10.2vw,64px)/1.1 Cinzel,Georgia,serif;letter-spacing:.01em;background:linear-gradient(#fff6c9 12%,#ffd24a 46%,#c9821c 58%,#ffe38a 88%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 2px 0 #2a1604) drop-shadow(0 4px 12px #000)}
+.vlogo span{font-size:clamp(16px,4vmin,22px);font-weight:600;letter-spacing:.04em;text-shadow:0 1px 3px #000,0 0 14px #000}
+#vorspann.film .vlogo{animation:vlogo 1.1s 11.9s cubic-bezier(.2,.8,.3,1) both}#vorspann.kurz .vlogo{animation:vlogo .6s .05s ease-out both}
+@keyframes vlogo{0%{opacity:0;transform:scale(.9) translateY(10px)}100%{opacity:1;transform:none}}
+.vfuss{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 30px);display:grid;justify-items:center;gap:10px;font-size:16px;font-weight:600;text-shadow:0 1px 3px #000}
+.vfuss i{display:block;width:min(66vw,380px);height:6px;border-radius:3px;overflow:hidden;background:#000a;box-shadow:0 0 0 1px #ffe7a04d}.vfuss u{display:block;height:100%;border-radius:3px;background:linear-gradient(90deg,#c9821c,#ffe48a);transform:scaleX(.04);transform-origin:0 50%;transition:transform .7s ease-out}
+#vorspann.bereit .vfuss i{opacity:0;transition:opacity .4s}
+.vfuss button{min-height:50px;padding:8px 24px;border:1px solid #ffd24a;border-radius:9px;background:#1a2026;color:inherit;font:inherit;cursor:pointer}
+@media(orientation:landscape){#vorspann .vbilder::after{background:linear-gradient(#05070cd9,#05070c40 42%,#05070c00 60%,#05070cd9 92%),radial-gradient(#0000 60%,#05070c99)}}
+@media(orientation:landscape) and (max-height:560px){.vlogo{top:4vh}.vlogo b{font-size:min(6vw,48px)}#vorspann p{bottom:21vh}.vfuss{bottom:16px;gap:6px}.vlogo svg{width:72px;height:80px}.vlogo span{font-size:16px}}
+#vorspann.still *{animation:none!important;transition:none!important}#vorspann.still img.da,#vorspann.still .vlogo{opacity:1}

@@ -59,6 +59,7 @@ export class Bild3D {
   constructor(canvas, feld, art = 'wald', { guete = 'auto', handy = false, ruhig = false, baufarben = {}, fein, tuerme = {}, gegner = null } = {}) {
     this.c = canvas; this.b = feld.b; this.h = feld.h; this.sicht = { zoom: 1, x: 0, z: 0 }; this.wackeln = 0; this.guete = new Guete(guete, handy); this.ruhig = ruhig; this.nachtlicht = new Nachtlicht(); this.nachtwache = null; // Nachtwache, vom Spiel gesetzt
     const r = this.r = new T.WebGLRenderer({ canvas, antialias: true, alpha: true, powerPreference: handy ? 'low-power' : 'high-performance' });
+    r.debug.checkShaderErrors = false; // die Rückfrage nach jedem Shader hält den Start auf, weil sie auf den Übersetzer wartet
     r.shadowMap.enabled = true; r.shadowMap.type = T.PCFShadowMap; r.shadowMap.autoUpdate = false; this.schattenUhr = 0;
     this.handy = handy; this.modelle = new Modelle(fein, tuerme, gegner); this.modelle.grob = this.grobSoll; this.modelle.turmstoffe(handy); this.modelle.baufarben = baufarben; this.kamera = new T.PerspectiveCamera(KAMERA.blick, 1, 1, 130); this.strahl = new T.Raycaster(); this.boden = new T.Plane(new T.Vector3(0, 1, 0), 0); this.v = new T.Vector3();
     const s = this.szene = new T.Scene(); s.background = new T.Color(); s.matrixWorldAutoUpdate = false; this.sammler = new Sammler(s, this.modelle.stoffe); this.modelle.fein.beiStoff = (l) => l.forEach((m) => this.sammler.stoffe.add(m)); s.fog = new T.Fog('#000', 30, 62); this.beleuchte(s, true); this.glanz = new Glanz(r);
@@ -115,7 +116,7 @@ export class Bild3D {
   /** Kamera so weit weg wie nötig, damit das ganze Feld ins Fenster passt. */
   passeAn(breite, hoehe) {
     this.missNeu();
-    this.masse = [breite, hoehe]; this.r.setPixelRatio(Math.min(devicePixelRatio || 1, this.art.dichte)); this.r.setSize(breite, hoehe, false); this.c.style.width = `${breite}px`; this.c.style.height = `${hoehe}px`;
+    this.masse = [breite, hoehe]; const punkte = Math.min(devicePixelRatio || 1, this.art.dichte); if (this.r.getPixelRatio() !== punkte || this.c.width !== Math.floor(breite * punkte) || this.c.height !== Math.floor(hoehe * punkte)) { this.r.setPixelRatio(punkte); this.r.setSize(breite, hoehe, false); } /* gleiche Größe noch einmal zu setzen legt auf dem Handy alle Bildspeicher neu an */ this.c.style.width = `${breite}px`; this.c.style.height = `${hoehe}px`;
     const k = this.kamera, x = this.b / 2 + 0.12, z = this.h / 2, ecken = [[-x, 0, -z], [x, 0, -z], [-x, 0, z + 0.15], [x, 0, z + 0.15], [0, 1.45, -z]]; k.aspect = breite / hoehe; k.updateProjectionMatrix();
     let d = 30, mitte = 0;
     for (let i = 0; i < 40; i++) {
@@ -188,7 +189,7 @@ export class Bild3D {
   symbol(ziel, art, stufe = 0, weg = null, spez = null) {
     const fertig = this.modelle.fein.bilder.get(art); if (fertig) { const c = ziel.getContext('2d'); c.clearRect(0, 0, ziel.width, ziel.height); c.imageSmoothingQuality = 'high'; c.drawImage(fertig, 0, 0, ziel.width, ziel.height); return; }
     const s = new T.Scene(), held = art.startsWith('held-'), m = held ? this.modelle.gegner(art) : this.modelle.turm(art, stufe, undefined, weg, spez), k = new T.PerspectiveCamera(24, 1, 0.1, 20), h = m.modell.hoehe; this.beleuchte(s, false); s.add(m); m.rotation.y = 0.55; if (m.kopf) m.kopf.rotation.y = 0.35;
-    if (held) { m.rotation.y = 0.45; const [y, weit] = m.modell.blick ?? [0.66, 2.2]; k.position.set(0, y + 0.34 * weit / 2.2, weit); k.lookAt(0, y, 0); } else { k.position.set(0, h * 0.5 + 1.9, 3.4 + h * 0.5); k.lookAt(0, h * 0.44, 0); if (m.juwel) m.juwel.visible = false; this.fasse(k, m); } this.r.setRenderTarget(null); this.r.setPixelRatio(1); this.r.setSize(ziel.width, ziel.height, false); this.r.setClearColor(0, 0); this.r.render(s, k); ziel.getContext('2d').clearRect(0, 0, ziel.width, ziel.height); ziel.getContext('2d').drawImage(this.c, 0, 0);
+    if (held) { m.rotation.y = 0.45; const [y, weit] = m.modell.blick ?? [0.66, 2.2]; k.position.set(0, y + 0.34 * weit / 2.2, weit); k.lookAt(0, y, 0); } else { k.position.set(0, h * 0.5 + 1.9, 3.4 + h * 0.5); k.lookAt(0, h * 0.44, 0); if (m.juwel) m.juwel.visible = false; this.fasse(k, m); } this.malEcke(ziel, s, k);
   }
 
   /** Rückt die Kamera so, dass das ganze Bauwerk mit Fahne und Krone im Bild steht. Kleine Bauwerke werden nicht vergrößert. `hoechstens`: so viel weiter weg darf sie, damit ein langer Stab das Gesicht nicht winzig macht. */
@@ -213,14 +214,14 @@ export class Bild3D {
     const { r, c } = this, b = ziel.width, h = ziel.height, g = ziel.getContext('2d'), passt = c.width >= b && c.height >= h; if (!passt) { r.setPixelRatio(1); r.setSize(b, h, false); }
     const d = r.getPixelRatio(), farbe = r.getClearColor(new T.Color()), deckt = r.getClearAlpha(); r.setRenderTarget(null); r.setViewport(0, 0, b / d, h / d); r.setScissor(0, 0, b / d, h / d); r.setScissorTest(true); r.setClearColor(0, 0);
     try { r.render(szene, kamera); g.clearRect(0, 0, b, h); g.drawImage(c, 0, c.height - h, b, h, 0, 0, b, h); }
-    finally { r.setScissorTest(false); r.setViewport(0, 0, c.width / d, c.height / d); r.setClearColor(farbe, deckt); if (!passt && this.masse) this.passeAn(...this.masse); }
+    finally { r.setScissorTest(false); r.setViewport(0, 0, c.width / d, c.height / d); r.setClearColor(farbe, deckt); if (!passt && this.masse) this.passeAn(...this.masse); this.ecke = true; this.beiEcke?.(); } // noch im selben Bildtakt neu malen, sonst blitzt die leere Fläche auf
   }
   /** Der ganze Held von Kopf bis Fuß, für die Tasche. Falsch, solange sein Modell noch geladen wird. */
   figur(ziel, art) {
     if (this.modelle.fein.kennt(art) && !this.modelle.fein.hole(art)) return false;
     const s = new T.Scene(), m = this.modelle.gegner(art), k = new T.PerspectiveCamera(20, ziel.width / ziel.height, 0.1, 30); this.beleuchte(s, false); s.add(m); m.rotation.y = 0.4; m.updateMatrixWorld(true);
     const h = m.modell.hoehe, mitte = h * 0.5, weit = h * 0.58 / Math.tan(Math.PI / 18); k.position.set(0, mitte + weit * 0.16, weit); k.lookAt(0, mitte, 0); this.fasse(k, m, 1.16);
-    this.r.setRenderTarget(null); this.r.setPixelRatio(1); this.r.setSize(ziel.width, ziel.height, false); this.r.setClearColor(0, 0); this.r.render(s, k); const g = ziel.getContext('2d'); g.clearRect(0, 0, ziel.width, ziel.height); g.drawImage(this.c, 0, 0); return true;
+    this.malEcke(ziel, s, k); return true;
   }
 
   /** Bei sehr schnellen Schlägen nur einen Teil der Effekte zeigen. Gerechnet wird trotzdem alles. */

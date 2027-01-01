@@ -33,8 +33,10 @@ import { begleiter, bereiteAusstattung, bereiteBegleiter, bereiteGegner, fehlend
 /** Handys und Tablets: Dort zählt der Akku, deshalb beginnt die Grafik sparsamer. */
 const handy = matchMedia('(pointer: coarse)').matches;
 const TAKT = 1 / 60, merke = (k, v) => { try { return v === undefined ? localStorage.getItem(k) : localStorage.setItem(k, v); } catch { return null; } };
-const namen = ['karten', 'kampf', 'tuerme', 'gegner', 'wellen', 'helden', 'gegenstaende', 'katalog', 'heldenbauten', 'endlos', 'schatz', 'kraefte', 'meister', 'edelsteine', 'wacht', 'talente', 'veteran', 'spaet', 'fronten', 'grenzland', 'grossmaechte'];
-const daten = verbinde(Object.fromEntries(await Promise.all(namen.map(async (n) => [n, await (await fetch(new URL(`../daten/${n}.json`, import.meta.url))).json()]))));
+/** Ladebalken im Vorspann, siehe vorspann.js. */
+const fortschritt = (a) => window.__vorspann?.schritt(a);
+fortschritt(0.1); const namen = ['karten', 'kampf', 'tuerme', 'gegner', 'wellen', 'helden', 'gegenstaende', 'katalog', 'heldenbauten', 'endlos', 'schatz', 'kraefte', 'meister', 'edelsteine', 'wacht', 'talente', 'veteran', 'spaet', 'fronten', 'grenzland', 'grossmaechte'];
+const daten = verbinde(Object.fromEntries(await Promise.all(namen.map(async (n) => [n, await (await fetch(new URL(`../daten/${n}.json`, import.meta.url))).json()])))); fortschritt(0.25);
 
 const app = {
   daten, ton, handy, plaetze: new Plaetze(merke), oeffne, loesche, tempo: 1, pause: false, laeuft: false, spiel: null, neu, auto: merke('labyrinth-auto') === '1', auswahl: { held: 'krieger', karte: 'wald', grad: 'normal', wechselnd: true, saat: neueSaat(), modus: 'klassisch', front: 'front-muehle', grenz: 'grenz-honig', frontsaat: neueFrontsaat(), ...JSON.parse(merke('labyrinth-auswahl') ?? '{}') },
@@ -155,12 +157,12 @@ function zeigeKarte() { nebenbei.form(app.spiel.feld.b, app.spiel.feld.h); bild.
 async function baueBild(canvas, feld) {
   await Promise.race([document.fonts?.load("700 40px Cinzel").catch(() => {}), new Promise((r) => setTimeout(r, 1500))]);
   try {
-    const [fein, tuerme, gegner] = await Promise.all([fetch(new URL('../daten/modelle/liste.json', import.meta.url)).then((a) => a.json()).catch(() => ({})), import('./bild3d/turmmodelle.js').then((m) => m.Turmmodelle.lade()), import('./bild3d/gegnermodelle.js').then((m) => m.Gegnermodelle.lade(handy))]), b = new (await import('./bild3d/bild3d.js')).Bild3D(canvas, feld, daten.karte.gelaende, { guete: app.grafik, handy, ruhig: app.ruhig, baufarben: Object.fromEntries(Object.entries(daten.heldenbauten.bauten).map(([k, b]) => [k, b.farbe])), fein, tuerme, gegner }); await b.modelle.fein.ladeBilder(); return b;
+    const [fein, tuerme, gegner] = await Promise.all([fetch(new URL('../daten/modelle/liste.json', import.meta.url)).then((a) => a.json()).catch(() => ({})), import('./bild3d/turmmodelle.js').then((m) => m.Turmmodelle.lade()).finally(() => fortschritt(0.45)), import('./bild3d/gegnermodelle.js').then((m) => m.Gegnermodelle.lade(handy)).finally(() => fortschritt(0.55))]), b = new (await import('./bild3d/bild3d.js')).Bild3D(canvas, feld, daten.karte.gelaende, { guete: app.grafik, handy, ruhig: app.ruhig, baufarben: Object.fromEntries(Object.entries(daten.heldenbauten.bauten).map(([k, b]) => [k, b.farbe])), fein, tuerme, gegner }); fortschritt(0.75); await b.modelle.fein.ladeBilder(); fortschritt(0.85); return b;
   } catch (e) { console.warn('3D nicht verfügbar', e); const neu = canvas.cloneNode(); canvas.replaceWith(neu); const b = new Bild(neu, feld); b.daten = daten; return b; }
 }
 
 stelleEin(gewaehlt()); app.spiel = new Spiel(daten, melde);
-bild = app.bild = await baueBild(document.getElementById('feld'), app.spiel.feld); bild.effekteJeSekunde = daten.gegenstaende.effekteJeSekunde; document.body.classList.toggle('ruhig', app.ruhig); bild.ruhig = app.ruhig; ui = app.ui = new Bedienung(app); ton.ort(grundart(daten.karte.gelaende), daten.karte.breite);
+bild = app.bild = await baueBild(document.getElementById('feld'), app.spiel.feld); bild.effekteJeSekunde = daten.gegenstaende.effekteJeSekunde; document.body.classList.toggle('ruhig', app.ruhig); bild.ruhig = app.ruhig; ui = app.ui = new Bedienung(app); fortschritt(0.93); ton.ort(grundart(daten.karte.gelaende), daten.karte.breite);
 for (const art of ['pointerup', 'keydown', 'touchend']) addEventListener(art, () => ton.wecke(), { passive: true, capture: true });
 document.addEventListener('visibilitychange', () => { if (!document.hidden) wecke(); });
 document.addEventListener('visibilitychange', () => ton.verberge(document.hidden && !kleinbild.offen));
@@ -183,19 +185,22 @@ const waechter = new ResizeObserver(passe); waechter.observe(buehne); passe(); d
 let gesagt = bild.guete?.stufe ?? 0; // eine Stufe wird nur einmal gemeldet, auch wenn die Automatik später noch einmal hin und her geht
 bild.beiStufe = (n) => { if (n > gesagt) { gesagt = n; ui.sage('Grafik eine Stufe einfacher, damit es flüssig bleibt'); } };
 messer.zeige(app.anzeige);
+/** Kleine Bilder für Bücher und Fenster, je Bild ein paar. So geht das Fenster sofort auf. Sie entstehen kurz vor dem großen Bild, weil sie dessen Fläche mitbenutzen. */
+const maler = []; app.maleNach = (auftraege) => { let weg = false; maler.push(...auftraege.map((f) => () => { if (!weg) f(); })); wecke(); return () => { weg = true; }; };
+function maleKleines() { const bis = performance.now() + 6; while (maler.length) { try { maler.shift()(); } catch (e) { melden(e); } if (performance.now() > bis) break; } bild.ecke = false; }
 let vorher = 0, rest = 0, gezeigt = 0, wechsel = false;
 /** Ein Fehler in einem Bild darf das Spiel nicht anhalten: Das nächste Bild ist immer schon bestellt. */
 function runde(jetzt) {
-  try { if (bild.fest || takt.faellig(jetzt, lage())) rechne(jetzt); } catch (e) { melden(e); }
-  const pause = bild.fest ? 0 : takt.schlaf(jetzt); if (pause > 8) { const w = kleinbild.takt, nr = w.setTimeout(() => { schlaeft = null; bestelle(); }, pause); schlaeft = () => { w.clearTimeout(nr); schlaeft = null; }; } else bestelle();
+  try { const muss = bild.ecke || maler.length > 0; if (takt.faellig(jetzt, lage()) || bild.fest || muss) rechne(jetzt); } catch (e) { melden(e); }
+  const pause = bild.fest || maler.length ? 0 : takt.schlaf(jetzt); if (pause > 8) { const w = kleinbild.takt, nr = w.setTimeout(() => { schlaeft = null; bestelle(); }, pause); schlaeft = () => { w.clearTimeout(nr); schlaeft = null; }; } else bestelle();
 }
 /** Bestellt das nächste Bild bei dem Fenster, das man sieht. Es gilt immer nur die letzte Bestellung. Die Zeit kommt immer von dieser Seite, jedes Fenster hat eine eigene Uhr. */
 let bestellt = 0;
 function bestelle() { const n = ++bestellt; kleinbild.takt.requestAnimationFrame((t) => { if (n === bestellt) runde(kleinbild.offen ? performance.now() : t); }); }
 let schlaeft = null;
-const lage = () => (ui.szene.offen && !document.hidden ? (app.ruhig || ['sparsam', 'akku'].includes(app.grafik) ? 'ruhe' : 'menue') : !app.laeuft || app.pause || ui.haelt ? 'ruhe' : app.spiel.zustand === 'welle' ? 'kampf' : 'bau');
+const lage = () => (app.gezeigt && window.__vorspann?.offen ? 'ruhe' : ui.szene.offen && !document.hidden ? (app.ruhig || ['sparsam', 'akku'].includes(app.grafik) ? 'ruhe' : 'menue') : !app.laeuft || app.pause || ui.haelt ? 'ruhe' : app.spiel.zustand === 'welle' ? 'kampf' : 'bau');
 function wecke() { takt.wecke(); if (schlaeft) { schlaeft(); bestelle(); } }
-app.wecke = wecke;
+app.wecke = wecke; setTimeout(() => app.maleNach(ui.baubilder), 1200); /* die Bilder der Bauleiste, sie hielten früher das Startmenü auf */ bild.beiEcke = ui.szene.wecke = wecke;
 for (const art of ['pointerdown', 'pointermove', 'pointerup', 'wheel', 'keydown', 'input', 'click', 'resize']) addEventListener(art, wecke, { passive: true, capture: true });
 let fehlerZahl = 0;
 function melden(e) { if (fehlerZahl++ < 5) console.error(e); if (fehlerZahl === 1) ui.sage(`Kleiner Fehler im Spiel: ${String(e.message).slice(0, 80)}`); }
@@ -231,7 +236,7 @@ function rechne(jetzt) {
     app.spiel.selbstsammeln = app.selbstsammeln; app.spiel.selbstkauf = app.selbstkauf; rest += dt * app.tempo * ui.horn.takt; const vor = performance.now(); while (rest >= TAKT) { rest -= TAKT; app.spiel.schritt(TAKT); } simuliert = performance.now() - vor; }
   const gerade = s.zustand !== phase; if (gerade) vorlaufAb = Math.max(vorlaufAb, jetzt + 1200);
   wacht.steht = app.pause; wacht.schritt(s, grundart(daten.karte.gelaende), dt, { steht: app.pause, ruhig: app.ruhig }); ton.atme(wacht.klang); bild.nachtwache = wacht;
-  const ab = performance.now(); bild.messen = takt.voll; bild.soll = 1 / Math.min(60, takt.grenze); if (app.laeuft && ui.szene.offen) { ui.szene.schliesse(); passe(); }
+  maleKleines(); const ab = performance.now(); bild.messen = takt.voll; bild.soll = 1 / Math.min(60, takt.grenze); if (app.laeuft && ui.szene.offen) { ui.szene.schliesse(); passe(); }
   try { if (ui.szene.offen) ui.szene.male(app.spiel, ui, jetzt / 1000, dt); else { waerme(jetzt); bild.male(app.spiel, ui, jetzt / 1000, dt, echt); const eng = gerade || tat ? false : undefined; ui.fronten.stelle(eng); ui.pfeile.stelle(eng); /* erst die Schilder, die Pfeile weichen ihnen aus */ /* Hat dieses Bild schon Anzeigen geändert, wird nur bei bewegter Kamera neu gemessen */ if (kleinbild.offen) kleinbild.male(bild.c); } } catch (e) { melden(e); }
   const gemalt = performance.now();
   if (bild.fest || wechsel || !gerade && (!takt.voll || jetzt - gezeigt > 60)) { gezeigt = jetzt; // Beginnt oder endet eine Welle, kommen die Anzeigen erst im nächsten Bild dran
@@ -292,7 +297,12 @@ function start(alt) {
   else if (veraltet) ui.karte('Größere Karten', `${grund}. Bitte fang ein neues Spiel an.`, [['Neues Spiel', () => ui.vorbereitung.zeige()]]);
   else if (grund) ui.karte('Stand nicht lesbar', `${grund}. Er bleibt auf diesem Gerät aufgehoben.`, [['Neues Spiel', () => ui.vorbereitung.zeige()], ['Noch einmal versuchen', () => location.reload()]]);
   else ui.haupt.zeige();
-  bestelle(); if (abgleich) gleiche();
+  bestelle(); if (abgleich) gleiche(); enthuelle();
+}
+/** Der Vorspann geht erst weg, wenn dahinter ein fertiges Bild steht: Held geladen (höchstens 2,5 Sekunden), dann zwei Bilder gemalt. Solange er noch läuft, ruht das Malen, damit er flüssig bleibt. */
+async function enthuelle() {
+  const held = ui.szene.held, bildlauf = () => new Promise((f) => { requestAnimationFrame(() => setTimeout(f)); setTimeout(f, 400); });
+  await Promise.race([held ? bild.modelle?.fein?.lade(`held-${held}`)?.catch(() => {}) : null, new Promise((f) => setTimeout(f, 2500))]); wecke(); await bildlauf(); await bildlauf(); app.gezeigt = true; window.__vorspann?.fertig();
 }
 // Abgleich mit den eigenen anderen Geräten, nur in den Apps und erst nach dem Verbinden.
 let abgleich = null, bald = 0, gefragt = 0;

@@ -1,9 +1,9 @@
 // In Blender gebaute Landschaften: Bodenbilder, Bilderbogen und Formen einer Karte aus daten/land/<gelaende>.json.
 // Geladen wird eine Landschaft erst, wenn ihre Karte gespielt wird. Fehlt die Datei, bleibt alles aus dem Baukasten.
 import * as T from '../../lib/three.min.js';
+import { roh } from '../roh.js';
 
 const LAND = new Set(['wald', 'frost', 'duene', 'glut', 'moor', 'klamm', 'herbst', 'sterne', 'kueste']);
-const roh = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const entpacke = async (b) => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
 async function bild(b64, kachelt) {
   const t = new T.Texture(await createImageBitmap(new Blob([roh(b64)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));

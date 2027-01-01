@@ -25,11 +25,11 @@ export class Nebenwerk {
 }
 
 /** Gegenseite im Arbeiter. Die Warteschlange liegt hier, so geht es auch dann ohne Lücke weiter, wenn das Spiel gerade ein langes Bild malt. */
-export function bediene(rechne) {
+export function bediene(rechne, trage = (x) => (x.buffer ? [x.buffer] : [])) {
   const wartet = [], takt = new MessageChannel(); let laeuft = false;
   const einer = async () => {
     const a = wartet.shift(); if (!a) { laeuft = false; return; }
-    try { const x = await rechne(a.art, a.teile); self.postMessage({ nr: a.nr, x }, x.buffer ? [x.buffer] : []); } catch (f) { self.postMessage({ nr: a.nr, fehler: String(f) }); }
+    try { const x = await rechne(a.art, a.teile); self.postMessage({ nr: a.nr, x }, trage(x)); } catch (f) { self.postMessage({ nr: a.nr, fehler: String(f) }); }
     takt.port2.postMessage(0); // zwischen zwei Aufträgen kommen neue an, eilige rücken vor
   };
   takt.port1.onmessage = einer; self.onmessage = ({ data }) => { if (data.eilig) wartet.unshift(data); else wartet.push(data); if (!laeuft) { laeuft = true; einer(); } };

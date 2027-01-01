@@ -2,8 +2,8 @@
 import * as T from '../../lib/three.min.js';
 import { mitGlanz } from './spiegelung.js';
 import { malFelder } from './texturen.js';
+import { roh } from '../roh.js';
 
-const roh = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const entpacke = async (b) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
 const bild = (b64) => createImageBitmap(new Blob([roh(b64)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
 

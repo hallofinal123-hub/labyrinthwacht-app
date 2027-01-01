@@ -3,10 +3,22 @@
 <title>Labyrinthwacht</title>
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <link rel="stylesheet" href="schriften.css">
-<link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="menue.css">
+<style>html{background:#0b0d12}</style><link rel="stylesheet" href="vorspann.css"><link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="menue.css">
 <link rel="icon" href="../bilder/symbol.png"><link rel="apple-touch-icon" href="../bilder/symbol.png">
 </head><body>
-<div id="warten" role="status" style="position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:#11151a;color:#f3ead8;font:600 18px/1.4 Barlow,sans-serif"><img src="../bilder/symbol.png" alt="" width="112" height="112"><b style="font:900 30px Cinzel,serif;color:#ffd24a">Labyrinthwacht</b><span>Das Spiel wird geladen …</span></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<linearGradient id="wgold" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff3b8"/><stop offset=".45" stop-color="#f2b93a"/><stop offset=".55" stop-color="#b9741a"/><stop offset="1" stop-color="#ffdf80"/></linearGradient>
+<linearGradient id="wfeld" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#274a63"/><stop offset="1" stop-color="#0c1724"/></linearGradient>
+<radialGradient id="wglut"><stop offset="0" stop-color="#fff"/><stop offset=".35" stop-color="#d79bff"/><stop offset="1" stop-color="#8a3dff" stop-opacity="0"/></radialGradient>
+<symbol id="wappen" viewBox="0 0 120 132"><path d="M60 3 L76 14 L112 16 V66 C112 98 88 118 60 129 C32 118 8 98 8 66 V16 L44 14 Z" fill="#1b0f04"/><path d="M60 7 L75 17 L108 19 V66 C108 95 86 114 60 125 C34 114 12 95 12 66 V19 L45 17 Z" fill="url(#wgold)"/><path d="M60 15 L72 24 L100 26 V66 C100 90 82 106 60 116 C38 106 20 90 20 66 V26 L48 24 Z" fill="url(#wfeld)" stroke="#2a1604" stroke-width="2"/>
+<path d="M60 116 V100 M60 92 C44 88 32 78 32 64 V38 H88 V64 C88 74 82 82 73 87 M60 78 C50 76 44 70 44 62 V50 H76 V62 C76 66 74 70 71 73" fill="none" stroke="#1b0f04" stroke-width="9" stroke-linecap="round" stroke-linejoin="round" opacity=".6"/><path d="M60 114 V100 M60 92 C44 88 32 78 32 64 V38 H88 V64 C88 74 82 82 73 87 M60 78 C50 76 44 70 44 62 V50 H76 V62 C76 66 74 70 71 73" fill="none" stroke="url(#wgold)" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="60" cy="62" r="15" fill="url(#wglut)"/><circle cx="60" cy="62" r="4" fill="#fff"/></symbol></defs></svg>
+<div id="vorspann" role="dialog" aria-label="Labyrinthwacht wird geladen">
+  <div class="vbilder" aria-hidden="true"><img alt="" data-b="horde"><img alt="" data-b="labyrinth"><img alt="" data-b="boss"><img alt="" data-b="ritt"><img alt="" data-b="helden"></div>
+  <div class="vtexte" aria-hidden="true"><p>Sie kommen aus den Toren.</p><p>Du baust ihnen den Weg.</p><p>Manche sind groß wie ein Turm.</p><p>Ruf die Mächte der Wacht.</p></div>
+  <div class="vlogo"><svg><use href="#wappen"/></svg><b>Labyrinthwacht</b><span>45 Helden. Eine Wacht.</span></div>
+  <div class="vfuss"><i><u></u></i><span role="status">Das Spiel wird geladen</span></div>
+</div>
+<script src="src/vorspann.js"></script>
 <main>
   <header>
     <b role="button" tabindex="0" title="Leben der Stadt" data-w="leben"><svg class="z" data-z="herz" data-f="#ff4a4a"></svg><span id="leben"></span></b>
@@ -84,5 +96,5 @@
 <div id="schwebe"><div id="griff"><button id="wechsel"></button><button id="wtrank" hidden></button></div></div>
 <button id="daumen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Zurück</span></button>
 <script type="module" src="src/main.js"></script>
-<script src="../warten.js"></script>
+
 </body></html>

@@ -13,8 +13,10 @@ export class Menueszene {
   zeige(held, fenster, nah) {
     if (!this.geht) return; this.fenster = fenster; this.nahSoll = nah;
     if (!this.offen) { this.offen = true; this.nah = nah; this.bereit = false; document.body.classList.add('menue'); }
-    if (held !== this.held) { this.held = held; this.dreh = 0; this.bild.modelle.fein.lade(`held-${held}`); }
+    if (held !== this.held) { this.held = held; this.dreh = 0; this.bild.modelle.fein.lade(`held-${held}`).then(() => { if (this.held === held) this.wecke?.(); }); }
   }
+  /** Lädt, was vermutlich als Nächstes kommt. */
+  ahne(helden) { if (this.geht && this.offen) for (const k of helden) this.bild.modelle.fein.lade(`held-${k}`); }
   schliesse() {
     if (!this.offen) return; this.offen = false; this.warte(null); document.body.classList.remove('menue'); const b = this.bild; if (this.figur) this.figur.visible = false;
     b.gelaende.lichte(); this.licht(1); b.schattenteil = null; b.schattenUhr = 0; b.stelleKamera();

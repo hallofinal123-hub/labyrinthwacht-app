@@ -15,7 +15,7 @@ export class Bildtakt {
 
   /** Bilder je Sekunde, die in dieser Lage gebraucht werden. lage: kampf, bau, menue oder ruhe. */
   rate(lage, jetzt) {
-    if (lage === 'kampf') return this.grenze; if (lage === 'menue') return Math.min(BAU, this.grenze); // die Szene hinter dem Startmenü
+    if (lage === 'kampf') return this.grenze; if (lage === 'menue') return jetzt < this.wachBis ? this.grenze : Math.min(BAU, this.grenze); // die Szene hinter dem Startmenü: beim Anfassen flüssig, sonst sparsam
     if (jetzt < this.wachBis) return lage === 'ruhe' ? Math.min(BAU, this.grenze) : this.grenze;
     return lage === 'ruhe' ? RUHE : Math.min(BAU, this.grenze);
   }

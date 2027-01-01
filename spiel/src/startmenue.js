@@ -18,16 +18,17 @@ export class Startmenue {
 
   baue() {
     const { ui, app } = this, k = (id, bild, farbe, text) => `<button id="${id}" class="mklein">${zeichen(bild, farbe)}<span>${text}</span></button>`;
-    $('haupt').innerHTML = `<h1>Labyrinthwacht</h1><div class="mfenster" id="msfenster"></div><div class="mtafel">
-      <button id="msweiter" class="mhaupt"><canvas width="128" height="128"></canvas><span><b></b><small></small><i class="mbalken"><u></u></i></span></button>
+    $('haupt').innerHTML = `<h1 class="mlogo"><svg aria-hidden="true"><use href="#wappen"/></svg><b>Labyrinthwacht</b></h1><div class="mfenster" id="msfenster"></div><div class="mtafel">
+      <button id="msweiter" class="mhaupt"><canvas width="128" height="128"></canvas><span><b></b><small></small><i class="mbalken"><u></u></i></span><svg class="mlos" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 4.5v15l12-7.5z" fill="currentColor"/></svg></button>
       <div class="mzwei"><button id="msneu" class="mneben"><span><b>Neues Spiel</b><small>Held, Karte und Schwierigkeit wählen</small></span></button><button id="msgleich" class="mneben"><span><b>Noch einmal wie zuletzt</b><small></small></span></button></div>
       <nav class="mreihe">${k('msplaetze', 'schatz', '#d9a05a', 'Spielstände')}${k('msrang', 'krone', '#ffd24a', 'Rangliste')}${k('msbuch', 'buch', '#9fc4ff', 'Turmbuch')}${k('msgegner', 'schaedel', '#ff9a8a', 'Gegnerbuch')}${k('msauftrag', 'schild', '#a8e0c0', 'Auftrag')}${k('msregler', 'zahnrad', '#c8d4e0', 'Einstellungen')}</nav>
-      <p id="msabgleich" role="status" hidden></p><div id="msneuerung" role="status" hidden><span></span><button></button></div><div class="munten"><button id="msteilen" class="mklein mbreit">${zeichen('teilen', '#e6d9b8')}<span>App weitergeben</span></button><p class="mversion">${VERSION}</p></div></div>`;
+      <p id="msabgleich" role="status" hidden></p><div id="msneuerung" role="status" hidden><span></span><button></button></div><div class="munten"><button id="msteilen" class="mklein mbreit">${zeichen('teilen', '#e6d9b8')}<span>App weitergeben</span></button><button id="msteaser" class="mklein mbreit"><svg class="z" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 5h18v14H3zM10 9v6l5-3z" fill="#e6d9b8" fill-rule="evenodd"/></svg><span>Teaser ansehen</span></button><p class="mversion">${VERSION}</p></div></div>`;
     const heim = () => this.zeige();
     $('msweiter').onclick = () => { if (!this.kann) { this.neuesSpiel(); return; } this.her = null; this.schliesse(); app.laeuft = true; }; $('msneu').onclick = () => this.neuesSpiel();
     $('msgleich').onclick = () => { Object.assign(app.auswahl, this.zuletzt); this.schliesse(); app.neu(); };
     $('msplaetze').onclick = () => { this.schliesse(); ui.plaetze.zeige(); }; $('msrang').onclick = () => { this.schliesse(); ui.rang.zeige(heim); };
     $('msbuch').onclick = () => { this.schliesse(); ui.auswahl.buch(); ui.auswahl.her = heim; }; $('msgegner').onclick = () => { this.schliesse(); ui.gegnerbuch.zeige('ghul', heim); }; $('msregler').onclick = () => { this.schliesse(); ui.einstellungen.danach = heim; ui.einstellungen.zeige(); };
+    $('msteaser').onclick = () => window.__vorspann?.zeige(); $('msteaser').hidden = !window.__vorspann;
     $('msauftrag').onclick = () => { this.schliesse(); const l = Object.entries(AUFTRAEGE), wahl = () => ui.karte('Welcher Auftrag?', 'Kleine Partien mit festen Bedingungen. Dein Spielstand wartet so lange.', [...l.map(([id, a]) => [a.name, () => zeigeAuftrag(app, ui, id, wahl), `<span>${a.name}<small>${a.text}</small></span>`]), ['Zurück', heim]]); wahl(); }; $('msteilen').onclick = () => { this.schliesse(); zeigeWeitergeben(ui, heim); }; $('msneuerung').lastChild.onclick = () => this.neuerung?.tue?.();
   }
   zeige(tue = null) {

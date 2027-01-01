@@ -38,6 +38,9 @@ export function kombipaare(s, art) {
   return l.slice(0, 1).map(({ a, k }) => ({ a, bereit: k.bereit, text: k.bereit ? `Alles da: ${[a, ...k.teile].map((q) => `${t[q.art].name} ${STUFE[q.stufe]}`).join(', ')}.` : k.sperre ?? `${t[a.art].name} ${STUFE[a.stufe]} steht bereit. ${kombifehlt(s.daten, k)}.` }));
 }
 
+/** Fertige Modellbilder, damit Blättern im Turmbuch nichts neu baut. */
+const bilder = new Map();
+
 export class Wahl {
   constructor(app, ui) { this.app = app; this.ui = ui; $('wzu').onclick = () => this.zurueck(); $('wahl').onclick = (e) => { if (e.target.id === 'wahl') this.zurueck(); }; }
   get offen() { return $('wahl').classList.contains('an'); }
@@ -46,7 +49,11 @@ export class Wahl {
   schliesse() { $('wahl').classList.remove('an'); this.her = null; const d = this.danach; this.danach = null; d?.(); }
   oeffne(titel, text, art) { $('wt').textContent = titel; $('wp').textContent = text; $('wkarten').className = art; $('wahl').classList.add('an'); $('wahl').firstElementChild.scrollTop = 0; }
   /** Kleines Modellbild. Beide Seiten einer Wahl werden aus demselben Winkel gezeigt. */
-  bild(canvas, art, stufe = 0, weg = null) { this.app.bild.symbol(canvas, art, stufe, weg); this.app.passe?.(); }
+  bild(canvas, art, stufe = 0, weg = null) {
+    const k = `${art} ${stufe} ${weg} ${canvas.width} ${!!this.app.bild.r}`, da = bilder.get(k), lege = (q) => canvas.getContext('2d').drawImage(q, 0, 0); if (da) { lege(da); return; }
+    const male = () => { if (!canvas.isConnected) return; this.app.bild.symbol(canvas, art, stufe, weg); if (bilder.size > 160) bilder.delete(bilder.keys().next().value); const q = document.createElement('canvas'); q.width = canvas.width; q.height = canvas.height; q.getContext('2d').drawImage(canvas, 0, 0); bilder.set(k, q); };
+    if (this.app.maleNach) this.app.maleNach([male]); else male();
+  }
   karte({ id, zeichen: z, farbe, name, rolle = '', html, knopf, zu, tue, modell }) {
     const k = document.createElement('div'); k.className = 'wkarte'; k.innerHTML = `<canvas width="220" height="220"></canvas><h2>${zeichen(z, farbe)}<span>${name}<small>${rolle}</small></span></h2><div>${html}</div><button id="${id}">${knopf}</button>`;
     const b = k.lastElementChild; b.disabled = !!zu; b.onclick = tue; $('wkarten').append(k); this.bild(k.firstElementChild, ...modell); return k;

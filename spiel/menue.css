@@ -38,7 +38,7 @@ body:has(.mschirm.an) #schwebe{display:none!important}
 .mseite{display:grid;min-height:0}
 .mseite[data-s=held]{grid-template:minmax(150px,1fr) minmax(0,auto)/minmax(0,1fr)}
 .mfenster{position:relative;min-height:0;touch-action:pan-y;outline-offset:-3px!important}#mnfenster{cursor:grab}
-.mpfeil{position:absolute;top:50%;translate:0 -50%;width:52px;height:64px;padding:0;background:#11151ab3}.mpfeil svg{width:30px;height:30px}#mnvor{left:0}#mnnach{right:0}#mnnach svg{rotate:180deg}
+.mpfeil{position:absolute;top:0;bottom:0;margin:auto 0;width:60px;height:76px;padding:0;background:#11151ab3;touch-action:none!important}.mpfeil:active,.mpfeil.gedrueckt{translate:none!important;filter:none!important;background:#5a4310;border-color:var(--gold)}.mpfeil svg{width:30px;height:30px}#mnvor{left:0}#mnnach{right:0}#mnnach svg{rotate:180deg}
 .mhilfe{position:absolute;left:0;right:0;top:4px;text-align:center;font-size:14px!important;text-shadow:0 1px 3px #000,0 0 6px #000;pointer-events:none}
 .mseite .mtafel{display:grid;gap:8px;width:min(100%,760px);margin:0 auto;padding:10px 12px;border:2px solid var(--rand);border-radius:12px;background:var(--mstein);min-height:0}
 .mseite[data-s=held] .mtafel{display:flex;flex-direction:column}.mseite[data-s=held] .mtafel>*{flex:none}.mseite[data-s=held] .mtafel>.mtext{flex:0 1 auto}
@@ -157,3 +157,18 @@ body:has(.mschirm.an) #schwebe{display:none!important}
 
 /* Die drei Großmächte vor dem Spiel (1.47.0) */
 .mgross{margin-top:12px}.mgross h3{margin:0 0 2px;font-size:18px}.mgross p{margin:0 0 7px;font-size:15px;line-height:1.35}.mgross>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px}.mgross button{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 4px;height:auto;border-color:var(--s);white-space:normal}.mgross button[aria-pressed=true]{box-shadow:inset 0 0 0 2px var(--s)}.mgross .z{width:40px;height:40px;margin:0}.mgross .mgtext{margin:8px 0 0}
+
+/* 1.47.1: Die Tafel ist bei jedem Helden gleich hoch. So bleiben Held und Pfeile an ihrem Platz, langer Text rollt darin. */
+@media(orientation:portrait){.mseite[data-s=held]{grid-template-rows:minmax(150px,1fr) min(650px,71%)}.mseite[data-s=held] .mtafel{height:100%;max-height:none}.mseite[data-s=held] .mtafel>.mtext{flex:1 1 0;padding-bottom:14px;mask-image:linear-gradient(#000 calc(100% - 16px),#0000)}}
+.gwartet{display:block}
+
+/* Startmenü mit Wappen und ruhiger Tafel (1.48.0) */
+#haupt{background:linear-gradient(#070a10d9,#070a1000 30%,#070a1000 50%,#070a10e6 76%),radial-gradient(120% 70% at 50% 42%,#0000 45%,#05070c99)}
+@media(orientation:landscape){#haupt{background:linear-gradient(#070a10cc,#070a1000 26%),linear-gradient(90deg,#070a1000 42%,#070a10d9 70%)}}
+#haupt h1.mlogo{display:flex;align-items:center;justify-content:center;gap:.22em;margin-top:8px;text-shadow:none}.mlogo svg{width:1.25em;height:1.38em;flex:none;filter:drop-shadow(0 3px 8px #000)}.mlogo b{font-size:inherit}#haupt h1.mlogo{font-size:min(calc(8.3vw/var(--gross,1)),52px)}
+#msweiter{position:relative;overflow:hidden;border-color:#ffe08a;border-radius:12px}#msweiter b{font-size:27px}.mlos{width:34px;height:34px;flex:none;color:#ffe9a8;filter:drop-shadow(0 2px 2px #0008)}
+#msweiter::after{content:'';position:absolute;inset:0;width:34%;background:linear-gradient(100deg,#fff0,#ffffff2e,#fff0);transform:translateX(-120%);animation:mglanz 6s 1.5s ease-in-out infinite}@keyframes mglanz{0%{transform:translateX(-120%)}22%,100%{transform:translateX(420%)}}body.ruhig #msweiter::after{display:none}@media(prefers-reduced-motion:reduce){#msweiter::after{display:none}}html.vorspann #msweiter::after{animation:none}
+#haupt .mreihe{gap:0;border:1px solid #b98a3c80;border-radius:12px;overflow:hidden;background:linear-gradient(#232b33eb,#12171cf2);box-shadow:0 6px 20px #0008}#haupt .mreihe .mklein{border:0;border-radius:0;box-shadow:none;background:none;align-content:center;min-height:78px;border-right:1px solid #ffffff14;border-bottom:1px solid #ffffff14}#haupt .mreihe .mklein:nth-child(3n){border-right:0}#haupt .mreihe .mklein:nth-last-child(-n+3){border-bottom:0}#haupt .mreihe .mklein:active{background:#ffd24a26;translate:none}
+#haupt .munten{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}#haupt .munten .mversion{grid-column:1/-1;color:#d8ccb0;font-size:14px!important}#haupt .munten .mbreit{background:#12171cb3;border-color:#b98a3c59;font-size:14px;gap:7px;padding-inline:8px!important}#haupt .munten .mbreit .z{width:22px;height:22px;flex:none}
+@media(orientation:landscape) and (max-height:520px){#haupt h1.mlogo{font-size:min(calc(3.9vw/var(--gross,1)),40px);justify-content:flex-start}#haupt .mreihe .mklein{min-height:56px}#haupt .munten{gap:6px}}
+@media(max-height:760px) and (orientation:portrait){#haupt .mreihe .mklein{min-height:64px}}

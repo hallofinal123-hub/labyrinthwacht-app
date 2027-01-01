@@ -3,8 +3,8 @@
 import * as T from '../../lib/three.min.js';
 import { mitGlanz, glanzbild, BLANK } from './spiegelung.js';
 import { entfalte } from './feinmodelle.js';
+import { roh } from '../roh.js';
 
-const roh = (s) => Uint8Array.from(atob(s), (c) => c.charCodeAt(0));
 const entpacke = async (b) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
 /** Ab diesem Winkel zwischen zwei Flächen bleibt die Kante hart (Kosinus). */
 const HART = Math.cos(0.87);

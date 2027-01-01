@@ -29,6 +29,9 @@ export function portrait(app, art, klasse = '') {
   } return `<img class="gbild ${klasse}" src="${fertig.get(k)}" alt="" draggable="false">`;
 }
 
+/** Das Bild, wenn es schon gemalt ist, sonst ein leerer Platz. Den füllt das Gegnerbuch in den nächsten Bildern. */
+const platzhalter = (app, art) => (!app.maleNach || fertig.has(`3-${art}`) || !app.bild?.gegnerbild ? portrait(app, art) : `<i class="gbild gwartet" data-bild="${art}"></i>`);
+
 /** Malt das Bild im Voraus. Zurück kommt es erst, wenn der Browser Zeit hat, das Spiel wartet nicht darauf. */
 export function bereitePortrait(app, art) {
   const b = app.bild, k = `3-${art}`; if (!b?.gegnerbild || fertig.has(k)) return; const c = document.createElement('canvas'); c.width = c.height = 160;
@@ -48,8 +51,9 @@ export class Gegnerbuch {
   zeige(art = null, her = null) {
     const w = this.ui.auswahl, { daten: d } = this.app, s = this.app.spiel, naechste = s.endlos.plan(s.welle + 1)?.[0]?.art; if (her) this.her = her; const wahl = art ?? (this.app.laeuft && naechste) ?? 'ghul';
     w.oeffne('Gegnerbuch', 'Wer kommt, was er kann und was dagegen hilft. Das Spiel wartet.', 'gegnerbuch'); w.her = this.her;
-    $('wkarten').innerHTML = `<div id="gdetail"></div>${this.gruppen().map(([t, l]) => `<h2>${t}</h2><nav>${l.map((k) => `<button data-art="${k}">${portrait(this.app, k)}<span>${d.gegner[k].name.split(',')[0]}</span></button>`).join('')}</nav>`).join('')}`;
+    $('wkarten').innerHTML = `<div id="gdetail"></div>${this.gruppen().map(([t, l]) => `<h2>${t}</h2><nav>${l.map((k) => `<button data-art="${k}">${platzhalter(this.app, k)}<span>${d.gegner[k].name.split(',')[0]}</span></button>`).join('')}</nav>`).join('')}`;
     for (const b of $('wkarten').querySelectorAll('nav button')) b.onclick = () => { this.waehle(b.dataset.art); $('wahl').firstElementChild.scrollTop = 0; }; this.waehle(wahl);
+    this.halt?.(); this.halt = this.app.maleNach?.([...$('wkarten').querySelectorAll('nav .gwartet')].map((q) => () => { if (q.isConnected) q.outerHTML = portrait(this.app, q.dataset.bild); }));
   }
   waehle(art) {
     const { daten: d } = this.app, g = d.gegner[art], r = rat(d, g), w = wellenVon(d, art), gross = uebbar(d, art); for (const b of $('wkarten').querySelectorAll('nav button')) { b.classList.toggle('an', b.dataset.art === art); b.ariaPressed = b.dataset.art === art; }
