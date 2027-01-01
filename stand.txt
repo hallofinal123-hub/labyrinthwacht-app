@@ -1,7 +1,7 @@
-fassung=202701011807
+fassung=202701011819
 huelle=1
-paket=paket-202701011807.bin
-groesse=26658973
-sha256=f1927054a6ddaf08b4a949c724f5a7213bc182c48d531d33ca9c484ae2cbdff9
-was=32 Kombi-Türme, überall verbinden oder fertig kaufen (1.43.0)
-unterschrift=MEYCIQDl2sRyjyp1bjQe8jSJnAGNhfTmAIHNQofyIkHb/wo4UQIhAMsV9C7l8BuigXDURmTTxtVKMDs/UU9RMMLEhhFfI3t0
+paket=paket-202701011819.bin
+groesse=26663079
+sha256=2ffe61e76834f4b81f7f43ed02f87f9476286e7468bd6dd0d5687409653f8e7b
+was=Kombi-Türme weiter verbinden, bis fünf Sterne (1.43.1)
+unterschrift=MEQCICETEwHmFNoI1KWmzBoSdYQlOYv/HS7Gy1DgLiJ5goblAiBn3ch19g8HCwjrvBfOIfpT2Sz4M0mkQw/sxPvEl2rJXQ==
