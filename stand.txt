@@ -1,7 +1,7 @@
-fassung=202701011612
+fassung=202701011741
 huelle=1
-paket=paket-202701011612.bin
-groesse=26646569
-sha256=79ef6c17a35a9583d13fb9007d735aa04665dedeb7f961bbc8e5f60425ef14d6
-was=Freie Sicht auf dem Handy und ein Knopf, der Tränke nachkauft (1.41.1)
-unterschrift=MEQCIE408hRpsnyznaNN5gKlbjWF2zvFUxYleGksVdk+9EqlAiBESeVssCSCK1Eg+tfeXQMX8x/vb2Jw3eSrURdSmlrzKg==
+paket=paket-202701011741.bin
+groesse=26649594
+sha256=985577ad3d7bff715bed3b11196b24fb9267989e30b060efdc7ca2316f362935
+was=Splitter billiger, mehr Gold und Beute ab Welle 96, Runen und Edelsteine bis Stufe 5, Wagnis ab Welle 100 (1.42.0)
+unterschrift=MEYCIQD3b8rUOm/7WF3YEggxj0C9yEidoJX/QzQaEWWHG3HNDgIhAISQcnRjg9Y5+88C2SgzE1nRnqQuSfJ8KEnWy59nx1lc
