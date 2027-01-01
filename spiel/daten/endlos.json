@@ -1,0 +1,59 @@
+{
+  "wechselstube": { "gold": { "splitter": [18, 1], "holz": [120, 1] }, "splitter": { "gold": [1, 17], "holz": [7, 1] }, "holz": { "gold": [1, 110], "splitter": [1, 6] } },
+  "spaetgold": {"ab": 95, "je": 0.04, "max": 0.4},
+  "heldenkraft": {"ab": 30, "je": 1.023, "schutz": 0.004, "schutzMax": 0.3},
+  "wachstum": 1.1, "luftanteil": 0.5, "mengeJeWelle": 0.03, "mengeMax": 90, "segenAlle": 5,
+  "rhythmus": {
+    "anfang": ["ruhig", "aufgabe", "misch", "aufgabe"],
+    "folgen": [["aufgabe", "misch", "aufgabe", "ruhig"], ["aufgabe", "ruhig", "aufgabe", "misch"], ["misch", "aufgabe", "ruhig", "aufgabe"], ["ruhig", "aufgabe", "misch", "aufgabe"]],
+    "themen": {
+      "blinderfleck": {"name": "Blinder Fleck", "zeichen": "auge", "farbe": "#d0a0ff", "satz": "Meuchler laufen verborgen am Boden, Windrochen fliegen ihren eigenen Weg.", "rat": "Sicht an die Kreuzung stellen und den Helden auf die Flugroute legen.", "gesetze": ["garde", "goldrausch"], "trupps": [
+        [{"art": "meuchler", "anzahl": 10, "abstand": 0.8}, {"art": "windrochen", "anzahl": 4, "abstand": 1.8, "ab": 4}],
+        [{"art": "windrochen", "anzahl": 4, "abstand": 1.6}, {"art": "meuchler", "anzahl": 6, "abstand": 0.8, "ab": 3}, {"art": "meuchler", "anzahl": 5, "abstand": 0.8, "ab": 13}]]},
+      "trommelmarsch": {"name": "Trommelmarsch", "zeichen": "stiefel:blitz", "farbe": "#ffcf7a", "satz": "Kupferkäfer vorn, dahinter treibt ein Knochentrommler den Trupp an.", "rat": "Schnelle Schüsse brechen die Platten, eine Betäubung bricht den Trommelschlag ab.", "gesetze": ["dickhaeuter", "garde"], "trupps": [
+        [{"art": "kupferkaefer", "anzahl": 7, "abstand": 1}, {"art": "knochentrommler", "anzahl": 2, "abstand": 5, "ab": 4, "max": 6}, {"art": "ghul", "anzahl": 10, "abstand": 0.55, "ab": 3}],
+        [{"art": "kupferkaefer", "anzahl": 6, "abstand": 1}, {"art": "knochentrommler", "anzahl": 2, "abstand": 6, "ab": 5, "max": 6}, {"art": "skelett", "anzahl": 11, "abstand": 0.6, "ab": 4}]]},
+      "falscheslicht": {"name": "Falsches Licht", "zeichen": "lotsenlicht", "farbe": "#ffe08a", "satz": "Laternenmotten ziehen Schüsse auf sich, dahinter kommt der eigentliche Schwarm.", "rat": "Zielwahl festlegen oder die Luftabwehr auf zwei Abschnitte verteilen. Wachtürme lassen sich nicht ablenken.", "gesetze": ["schwarm", "goldrausch"], "trupps": [
+        [{"art": "laternenmotte", "anzahl": 2, "abstand": 4, "max": 5}, {"art": "kraehe", "anzahl": 15, "abstand": 0.6, "ab": 5}],
+        [{"art": "laternenmotte", "anzahl": 2, "abstand": 5, "max": 5}, {"art": "ratte", "anzahl": 24, "abstand": 0.3, "ab": 3}, {"art": "kraehe", "anzahl": 7, "abstand": 0.7, "ab": 11}]]},
+      "harzspur": {"name": "Harzspur", "zeichen": "tropfen", "farbe": "#ffb03a", "satz": "Harzschnecken legen heilende Tropfen, verletzte Ritter laufen darüber.", "rat": "Bannturm an den Weg, erst die Schnecken angreifen oder alles vor dem ersten Tropfen bündeln.", "gesetze": ["goldrausch", "dickhaeuter"], "trupps": [
+        [{"art": "harzschnecke", "anzahl": 2, "abstand": 5, "max": 5}, {"art": "ritter", "anzahl": 11, "abstand": 0.85, "ab": 5}],
+        [{"art": "skelett", "anzahl": 10, "abstand": 0.6}, {"art": "harzschnecke", "anzahl": 2, "abstand": 4, "ab": 1, "max": 5}, {"art": "ritter", "anzahl": 6, "abstand": 0.9, "ab": 12}]]},
+      "glutlauf": {"name": "Glutlauf", "zeichen": "flamme", "farbe": "#ff8a3a", "satz": "Aschenläufer zünden bei halbem Leben und rennen los.", "rat": "Frost oder Betäubung im zweiten Abschnitt löscht die Glut.", "gesetze": ["garde", "goldrausch"], "trupps": [
+        [{"art": "aschenlaeufer", "anzahl": 8, "abstand": 1}, {"art": "luchs", "anzahl": 9, "abstand": 0.6, "ab": 8}],
+        [{"art": "kraehe", "anzahl": 11, "abstand": 0.6}, {"art": "aschenlaeufer", "anzahl": 8, "abstand": 0.9, "ab": 5}]]}
+    },
+    "misch": {"name": "Gemischter Trupp", "satz": "Zwei verschiedene Trupps kurz nacheinander.", "rat": "Verschiedene Schadensarten helfen mehr als ein einzelner starker Turm.", "gesetze": ["sturmlauf", "kaltbluetig", "schwarm", "dickhaeuter"], "trupps": [
+      [{"art": "waechter", "anzahl": 9, "abstand": 0.9}, {"art": "luchs", "anzahl": 7, "abstand": 0.6, "ab": 5}],
+      [{"art": "golem", "anzahl": 8, "abstand": 1.1}, {"art": "schamane", "anzahl": 8, "abstand": 0.7, "ab": 5}],
+      [{"art": "skelett", "anzahl": 12, "abstand": 0.55}, {"art": "schamane", "anzahl": 6, "abstand": 0.8, "ab": 6}],
+      [{"art": "ritter", "anzahl": 8, "abstand": 0.9}, {"art": "ratte", "anzahl": 18, "abstand": 0.3, "ab": 7}],
+      [{"art": "waechter", "anzahl": 8, "abstand": 0.9}, {"art": "ghul", "anzahl": 12, "abstand": 0.55, "ab": 6}]]},
+    "ruhig": {"name": "Verschnaufpause", "satz": "Ein einzelner Trupp ohne Überraschung, dafür mit doppeltem Gold.", "rat": "Zeit zum Sparen, Tauschen und Umbauen.", "gesetze": ["goldrausch"], "trupps": [
+      [{"art": "ghul", "anzahl": 18, "abstand": 0.6}], [{"art": "skelett", "anzahl": 16, "abstand": 0.65}], [{"art": "waechter", "anzahl": 11, "abstand": 1}], [{"art": "golem", "anzahl": 10, "abstand": 1.2}]]},
+    "vorboss": [{"art": "skelett", "anzahl": 9, "abstand": 0.6}, {"art": "ghul", "anzahl": 9, "abstand": 0.6}, {"art": "waechter", "anzahl": 6, "abstand": 1}],
+    "boss": {"glockengiesser": {"id": "glockenschlag", "name": "Glockenschlag", "zeichen": "tempelglocke", "farbe": "#e8c46a", "satz": "Holt Morgran aus, erscheinen drei Lichter. Jeder andere Angreifer löscht eines.", "rat": "Drei verschiedene Türme oder Helden müssen ihn zugleich erreichen, sonst hält seine Hülle."}}
+  },
+  "bosse": {"klein": ["riese", "lindwurm"], "gross": ["brutmutter", "glockengiesser", "sturmherr", "dornenhirsch", "eisenkoloss", "nebelkoenigin"]},
+  "uebung": {"gold": 10000, "holz": 41, "stufe": 16, "splitter": 60, "begleitung": {"art": "ghul", "anzahl": 8, "abstand": 0.8}},
+  "wagnis": {"ab": 5, "alle": 3, "gold": 20, "goldJeWelle": 4, "splitter": 3,
+    "spaet": {"ab": 100, "leben": 1.2, "goldJeWelle": 10, "splitter": 15, "preise": ["teil", "rune", "stein"], "plus": 3, "rune": 4, "stein": 4}},
+  "medaillen": [[30, "Stadt gerettet"], [40, "Silberne Wacht"], [50, "Goldene Wacht"]],
+  "gesetze": {
+    "sturmlauf":  {"name": "Sturmlauf", "text": "Etwas mehr Gegner laufen 25 % schneller, halten aber 15 % weniger aus.", "tempo": 1.25, "lp": 0.85, "zeichen": "stiefel:blitz", "farbe": "#8ad0ff", "menge": 1.18},
+    "dickhaeuter": {"name": "Dickhäuter", "text": "Weniger Gegner, dafür ein Drittel zäher und etwas langsamer.", "tempo": 0.9, "lp": 1.33, "menge": 0.75, "zeichen": "fels", "farbe": "#d8a05a"},
+    "schwarm":    {"name": "Schwarm", "text": "Fast doppelt so viele Gegner mit gut halbem Leben.", "menge": 1.8, "lp": 0.56, "zeichen": "armee", "farbe": "#9affb0"},
+    "kaltbluetig": {"name": "Kaltblütig", "text": "Bremsen wirkt nur halb.", "kalt": 0.5, "zeichen": "flocke", "farbe": "#9be8ff"},
+    "goldrausch": {"name": "Goldrausch", "text": "Etwas weniger Gegner, jeder 15 % zäher und mit doppeltem Gold.", "gold": 2, "lp": 1.15, "zeichen": "schatz", "farbe": "#ffd24a", "menge": 0.87},
+    "garde":      {"name": "Garde", "text": "Vier Anführer laufen voraus. Sie halten doppelt so viel aus und lassen mehr fallen.", "anfuehrer": 4, "zeichen": "krone", "farbe": "#ffb04a"}
+  },
+  "segen": {
+    "tuerme":   {"name": "Segen der Türme", "text": "Alle Türme machen 10 % mehr Schaden", "wert": 0.1, "zeichen": "schild:hammer", "farbe": "#ff9a5a"},
+    "held":     {"name": "Segen der Klinge", "text": "Dein Held macht 15 % mehr Schaden", "wert": 0.15, "zeichen": "klinge", "farbe": "#ff6a5a"},
+    "leib":     {"name": "Segen des Leibes", "text": "Dein Held hat 20 % mehr Leben", "wert": 0.2, "zeichen": "wachherz", "farbe": "#ff6a7a"},
+    "stadt":    {"name": "Segen der Stadt", "text": "Die Stadt bekommt 5 Leben", "wert": 5, "zeichen": "haus", "farbe": "#ffd86a"},
+    "schatz":   {"name": "Segen des Goldes", "text": "Sofort Gold: 15 je Welle, die du geschafft hast", "wert": 15, "zeichen": "schatz", "farbe": "#ffd24a"},
+    "wald":     {"name": "Segen des Waldes", "text": "5 Holz sofort", "wert": 5, "zeichen": "holz", "farbe": "#c98a4a"},
+    "splitter": {"name": "Segen der Schmiede", "text": "15 Splitter sofort", "wert": 15, "zeichen": "splitter", "farbe": "#9ad8ff"}
+  }
+}

@@ -1,0 +1,14 @@
+// Geschosse der Türme mit eigener Form: Pfeil, Kugel, zäher Tropfen, Sichelhaken, Phiole, Adlerpfeil. Spitze zeigt nach +z.
+import { wulst, kasten, rohr, kegel, kugel, teil, rundum } from './baukasten.js';
+import { schlauch, leib, platte, beide } from './figur.js';
+
+const L = [Math.PI / 2, 0, 0];
+const fahnen = (farbe, z, l = 0.13, b = 0.075) => rundum(3, (x, y, a) => teil(platte([[0, 0], [b, -0.03], [b, l - 0.05], [0, l]], 0.008, 0), 'glatt', farbe, [0, 0, z], { r: [Math.PI / 2, 0, 0], hell: 1.15 }).rotateZ(a)).flat();
+export const TURMGESCHOSS = {
+  pfeil: () => [teil(rohr(0.017, 0.017, 0.44, 6), 'holz', '#7a4e2c', [0, 0, 0], { r: L }), teil(kegel(0.042, 0.13, 4), 'platte', '#f4f8ff', [0, 0, 0.27], { r: L, hell: 1.4 }), ...fahnen('#fff0d8', -0.24)],
+  adlerhorst: () => [teil(rohr(0.02, 0.02, 0.5, 6), 'holz', '#6a4020', [0, 0, 0], { r: L }), teil(kegel(0.055, 0.17, 4), 'gold', '#ffd45a', [0, 0, 0.31], { r: L, hell: 1.3 }), ...beide((s) => [teil(platte([[0, 0], [s * 0.2, -0.1], [s * 0.23, -0.2], [s * 0.1, -0.15], [0, -0.17]], 0.014, 0.003), 'glatt', '#d89a30', [0, 0, 0.08], { r: L, hell: 1.15 })]), ...fahnen('#fff0cc', -0.28, 0.17, 0.09)],
+  gift: () => [teil(leib([[-0.26, 0.004, 0.004], [-0.14, 0.018, 0.018], [-0.05, 0.07, 0.07], [0.04, 0.098, 0.098], [0.11, 0.06, 0.06], [0.135, 0.01, 0.01]], 10, { fein: 2 }), 'glatt', '#8ae83a', [0, 0, 0], { r: L, hell: 1.6 }), teil(kugel(0.026, 6), 'glatt', '#f0ffc8', [0.045, 0.05, 0.05], { hell: 2 }), teil(kugel(0.03, 6), 'glatt', '#8ae83a', [0, -0.01, -0.29], { hell: 1.6 })],
+  saeure: () => [teil(schlauch([[-0.13, 0, -0.16, 0.004], [-0.15, 0, -0.02, 0.026], [-0.08, 0, 0.11, 0.045], [0.04, 0, 0.15, 0.042], [0.13, 0, 0.07, 0.024], [0.15, 0, -0.05, 0.003]], 6, { eckig: 3 }), 'glatt', '#3c1458', [0, 0, 0], { hell: 1.2 }), teil(schlauch([[-0.11, 0.012, 0, 0.012], [-0.05, 0.02, 0.08, 0.02], [0.05, 0.02, 0.1, 0.018], [0.11, 0.012, 0.04, 0.004]], 5), 'glatt', '#d88aff', [0, 0.02, 0], { hell: 2 }), teil(kegel(0.03, 0.13, 4), 'glatt', '#d88aff', [0, 0, 0.23], { r: L, hell: 1.8 })],
+  kanone: () => [teil(kugel(0.125, 11), 'platte', '#4a4a50'), teil(wulst(0.122, 0.014, 5, 16), 'platte', '#2c2c32', [0, 0, 0], { r: [0.4, 0.3, 0] }), teil(kegel(0.03, 0.08, 6), 'glatt', '#ff9a3a', [0, 0.02, -0.14], { r: [-Math.PI / 2, 0, 0], hell: 2 })],
+  seuchenmoerser: () => [teil(leib([[-0.13, 0.02, 0.02], [-0.11, 0.09, 0.09], [-0.02, 0.145, 0.145], [0.07, 0.12, 0.12], [0.13, 0.05, 0.05], [0.2, 0.042, 0.042], [0.215, 0.056, 0.056], [0.23, 0.05, 0.05]], 12, { fein: 2 }), 'glatt', '#a8f04a', [0, 0, 0], { r: [-Math.PI / 2, 0, 0], hell: 1.5 }), teil(rohr(0.036, 0.03, 0.07, 8), 'holz', '#8a5a30', [0, 0, -0.26], { r: L }), ...[0.04, 0.1].map((z) => teil(wulst(z > 0.05 ? 0.1 : 0.14, 0.012, 5, 14), 'bronze', '#c07c3a', [0, 0, z > 0.05 ? -0.09 : 0.02])), teil(kasten(0.02, 0.08, 0.05), 'glatt', '#ffffff', [0.085, 0.085, 0.02], { r: [0, 0, 0.8], hell: 1.8 })],
+};

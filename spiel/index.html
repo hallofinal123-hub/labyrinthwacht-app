@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Labyrinthwacht</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<link rel="stylesheet" href="schriften.css">
+<link rel="stylesheet" href="stil.css"><link rel="stylesheet" href="menue.css">
+<link rel="icon" href="../bilder/symbol.png"><link rel="apple-touch-icon" href="../bilder/symbol.png">
+</head><body>
+<div id="warten" role="status" style="position:fixed;inset:0;z-index:99;display:grid;place-content:center;justify-items:center;gap:18px;padding:24px;text-align:center;background:#11151a;color:#f3ead8;font:600 18px/1.4 Barlow,sans-serif"><img src="../bilder/symbol.png" alt="" width="112" height="112"><b style="font:900 30px Cinzel,serif;color:#ffd24a">Labyrinthwacht</b><span>Das Spiel wird geladen …</span></div>
+<main>
+  <header>
+    <b role="button" tabindex="0" title="Leben der Stadt" data-w="leben"><svg class="z" data-z="herz" data-f="#ff4a4a"></svg><span id="leben"></span></b>
+    <b role="button" tabindex="0" title="Gold" data-w="gold"><svg class="z" data-z="muenze" data-f="#ffd24a"></svg><span id="gold"></span></b>
+    <b role="button" tabindex="0" title="Holz" data-w="holz"><svg class="z" data-z="holz" data-f="#c98a4a"></svg><span id="holz"></span></b>
+    <b role="button" tabindex="0" title="Splitter" data-w="splitter"><svg class="z" data-z="splitter" data-f="#9ad8ff"></svg><span id="splitter"></span></b>
+    <i></i>
+    <b role="button" tabindex="0" title="Welle" data-w="welle"><svg class="z" data-z="fahne" data-f="#5ab8ff"></svg><span id="welle"></span></b>
+    <b role="button" tabindex="0" title="Edelsteine" data-w="steine"><svg class="z" data-z="kristall" data-f="#d88aff"></svg><span id="steine"></span></b>
+    <b role="button" tabindex="0" title="Tränke" data-w="traenke"><svg class="z" data-z="trank" data-f="#ff5a6a"></svg><span id="traenke"></span></b>
+    <button id="menue" aria-label="Menü"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><path d="M4 6h16M4 12h16M4 18h16"/></svg></button>
+  </header>
+  <section id="buehne">
+    <canvas id="feld" aria-label="Spielfeld"></canvas>
+    <div id="bildweg"><p>Das Spiel läuft im kleinen Bild.</p><button id="bildher">Zurückholen</button></div>
+    <div id="messung" hidden></div>
+    <div id="tore" hidden></div>
+    <div id="pfeile" aria-hidden="true"></div>
+    <div id="oben">
+      <button id="zweiter" class="angebot" hidden></button>
+      <div id="lehre" hidden><small id="lnr"></small><p id="ltext"></p><button id="lweiter">Weiter</button><button id="lzu" aria-label="Anleitung beenden">✕</button></div>
+      <button id="zurueck" hidden aria-label="Letzten Bau zurücknehmen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 5 3 10l5 5"/><path d="M4 10h10a6 6 0 0 1 0 12h-3"/></svg></button>
+      <button id="ganz" hidden>Ganzes Feld</button><i></i>
+      <button id="grenz" aria-expanded="false" hidden></button><button id="fdeck" aria-pressed="false" hidden>Abdeckung</button><button id="fpass" hidden></button><button id="fausbau" hidden aria-label="Ausbau für die Mark wählen">Bauwahl</button>
+      <button id="wagnis" hidden></button>
+      <button id="stube" hidden></button>
+      <button id="ausblick" hidden></button>
+      <button id="sammeln" hidden></button>
+      <div id="front" hidden><div id="frontkopf"><div id="frontliste" role="group" aria-label="Angekündigte Gruppen"></div></div><div id="frontinfo" role="status" hidden></div><button id="frontneu" hidden aria-expanded="false"></button></div>
+    </div>
+    <div id="warnung" role="alert"></div>
+    <canvas id="uebersicht" width="150" height="190" hidden aria-label="Übersicht, tippe zum Springen"></canvas>
+    <div id="trupp" hidden><div id="befehle" hidden></div><button id="trupp0" hidden><canvas width="128" height="128"></canvas><span></span><i><u></u></i></button><button id="trupp1" hidden><canvas width="128" height="128"></canvas><span></span><i><u></u></i></button><button id="trupp2" hidden><canvas width="128" height="128"></canvas><span></span><i><u></u></i></button><button id="trupp3" hidden><canvas width="128" height="128"></canvas><span></span><i><u></u></i></button><button id="beide">Beide</button><button id="befehl" aria-label="Befehl für den Helden"></button></div>
+    <button id="ausbau" hidden></button>
+    <div id="kraefte"></div><div id="fremde"></div>
+    <div id="vorschlag" hidden></div>
+    <div id="schnell" role="group" aria-label="Schnelltasche" hidden></div>
+    <div id="hinweis" role="status"></div>
+    <div id="funde" role="status"></div>
+    <div id="karte"><div><h1 id="kt"></h1><p id="kp"></p><div id="kknoepfe"></div></div></div>
+  </section>
+  <footer id="leiste">
+    <div id="held">
+      <button id="hbild" aria-label="Held und Tasche öffnen"><canvas width="128" height="128"></canvas><small id="hstufe"></small><span id="vorrat" hidden></span></button>
+      <div id="balken"><p class="lp"><i id="blp"></i><span id="hlp"></span></p><p class="mana"><i id="bmana"></i><span id="hmana"></span></p><p class="ep"><i id="bep"></i></p></div>
+      <div id="faehig"></div><div id="slots"></div>
+    </div>
+    <div id="auswahl"></div>
+    <div id="turm"><p id="tinfo"></p><button id="tstein" hidden></button><button id="tziel"></button><button id="tausbau"></button><button id="tgleich" hidden></button><button id="tverkauf"></button><button id="tumzug" hidden>Kostenlos umziehen</button></div>
+    <div id="bauinfo"><p id="btext"></p><button id="bzu" aria-label="Auswahl aufheben">Fertig</button></div>
+    <div id="steuer"><button id="pause"></button><button id="tempo" aria-label="Geschwindigkeit">1x</button><button id="los"></button></div>
+  </footer>
+</main>
+<div id="haupt" class="mschirm"></div>
+<div id="plaetze"><div>
+  <h2>Spielstände</h2><p id="ptext" role="status"></p><div id="pliste"></div><div id="puebertrag"><button id="pmit">Spielstand mitnehmen oder einsetzen</button><button id="pgeraete" hidden></button></div><button id="pzu">Zurück</button>
+</div></div>
+<div id="start" class="mschirm"></div>
+<div id="spielmenue" class="mschirm"></div>
+<div id="regler"><div>
+  <h2>Einstellungen</h2><div id="ereiter" class="mreiter" role="tablist"></div><div id="einhalt"></div><button id="ezu">Zurück</button>
+</div></div>
+<div id="rang"><div>
+  <h2>Rangliste</h2><div id="ginhalt"></div><button id="gzu">Zurück</button>
+</div></div>
+<div id="wahl"><div>
+  <h1 id="wt"></h1><p id="wp"></p><div id="wkarten"></div>
+  <button id="wzu">Schließen</button>
+</div></div>
+<div id="fenster"><div>
+  <nav id="freiter"><button data-s="held"><svg class="z" data-z="helm" data-f="#c8d4e0"></svg>Held</button><button data-s="talente"><svg class="z" data-z="stern" data-f="#ffe08a"></svg>Talente<em hidden></em></button><button data-s="tasche"><svg class="z" data-z="schatz" data-f="#c98a4a"></svg>Tasche</button><button data-s="schmiede"><svg class="z" data-z="amboss" data-f="#b8c4d0"></svg>Schmiede</button><button data-s="steine"><svg class="z" data-z="kristall" data-f="#d88aff"></svg>Steine</button><button data-s="relikte"><svg class="z" data-z="krone" data-f="#ffd24a"></svg>Relikte</button><button data-s="laden"><svg class="z" data-z="muenze" data-f="#ffd24a"></svg>Laden</button><button id="fzu" aria-label="Schließen">✕</button></nav>
+  <div id="finhalt"></div>
+  <div id="fmeldung" role="status"></div>
+</div></div>
+<div id="schwebe"><div id="griff"><button id="wechsel"></button><button id="wtrank" hidden></button></div></div>
+<button id="daumen"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg><span>Zurück</span></button>
+<script type="module" src="src/main.js"></script>
+<script src="../warten.js"></script>
+</body></html>

@@ -1,0 +1,13 @@
+{
+  "angriff": {"normal": "Normal", "stich": "Stich", "magie": "Magie", "belagerung": "Belagerung", "held": "Held", "chaos": "Chaos", "zauber": "Zauber"},
+  "ruestung": {"schwer": "Schwer", "mittel": "Mittel", "leicht": "Leicht", "ohne": "Ungeschützt", "fest": "Befestigt", "held": "Held", "goettlich": "Göttlich"},
+  "matrix": {
+    "normal":     {"schwer": 1,   "mittel": 1.5,  "leicht": 1,    "ohne": 1,   "fest": 0.7,  "held": 1,   "goettlich": 0.05},
+    "stich":      {"schwer": 1,   "mittel": 0.75, "leicht": 2,    "ohne": 1.5, "fest": 0.35, "held": 0.5, "goettlich": 0.05},
+    "magie":      {"schwer": 2,   "mittel": 0.75, "leicht": 1.25, "ohne": 1,   "fest": 0.35, "held": 0.5, "goettlich": 0.05},
+    "belagerung": {"schwer": 1,   "mittel": 0.5,  "leicht": 1,    "ohne": 1.5, "fest": 1.5,  "held": 0.5, "goettlich": 0.05},
+    "held":       {"schwer": 1,   "mittel": 1,    "leicht": 1,    "ohne": 1,   "fest": 0.5,  "held": 1,   "goettlich": 0.05},
+    "chaos":      {"schwer": 1,   "mittel": 1,    "leicht": 1,    "ohne": 1,   "fest": 1,    "held": 1,   "goettlich": 1},
+    "zauber":     {"schwer": 1,   "mittel": 1,    "leicht": 1,    "ohne": 1,   "fest": 1,    "held": 0.7, "goettlich": 0.05}
+  }
+}

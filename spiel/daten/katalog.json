@@ -1,0 +1,742 @@
+{
+  "meta": {
+    "schemaVersion": "1.0.0",
+    "gameStyle": "WC3_TFT_Hero_Tower_Defense",
+    "currency": "gold",
+    "formulas": {
+      "attackInterval": "BAT / (1 + IAS)",
+      "armorReductionPositive": "(0.06 * R) / (1 + 0.06 * R)",
+      "armorMultiplierNegative": "2 - Math.pow(0.94, Math.abs(R))",
+      "sellRefundFactor": 0.75
+    },
+    "config": {
+      "inventorySlots": 6,
+      "stashSlots": 9,
+      "iasCap": 6.0,
+      "iasMin": -0.8,
+      "minBatCap": 0.4,
+      "orbStackMode": "all_stack",
+      "orbStackModeOptions": [
+        "classic_single_orb",
+        "all_stack"
+      ],
+      "usePseudoRandomDistribution": true,
+      "maxVisualProcEffectsPerSecond": 12
+    },
+    "rarityColors": {
+      "common": "#B0BEC5",
+      "uncommon": "#66BB6A",
+      "rare": "#42A5F5",
+      "epic": "#AB47BC",
+      "legendary": "#FFA726"
+    },
+    "units": {
+      "rangeAndAoe": "world_pixels_wc3_scale",
+      "durationSeconds": "seconds",
+      "percentFields": "decimal_0_to_1_unless_named_flat"
+    }
+  },
+  "items": [
+    {
+      "id": "itm_claws_of_attack",
+      "name": "Klauen des Angriffs",
+      "category": "weapon",
+      "rarity": "common",
+      "goldCost": 150,
+      "sellValue": 112,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {
+        "bonusDamage": 14
+      },
+      "onHitProcs": [],
+      "description": "Klassische Nah- oder Fernkampfklingen für zuverlässigen Basisschaden in der Frühphase."
+    },
+    {
+      "id": "itm_blades_of_crit",
+      "name": "Kritische Klingen",
+      "category": "weapon",
+      "rarity": "rare",
+      "goldCost": 480,
+      "sellValue": 360,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {
+        "bonusDamage": 26
+      },
+      "onHitProcs": [
+        {
+          "id": "proc_crit_2x",
+          "type": "critical_strike",
+          "stackGroup": "independent",
+          "chance": 0.2,
+          "prd": true,
+          "cooldownSeconds": 0,
+          "multiplier": 2.0,
+          "floatingTextScale": 1.4,
+          "canTriggerOnHit": false
+        }
+      ],
+      "description": "Gewährt 20 % Chance auf kritische Treffer mit doppeltem Waffenschaden."
+    },
+    {
+      "id": "itm_cleaving_axe",
+      "name": "Spaltaxt des Kriegers",
+      "category": "weapon",
+      "rarity": "rare",
+      "goldCost": 520,
+      "sellValue": 390,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {
+        "bonusDamage": 30
+      },
+      "onHitProcs": [
+        {
+          "id": "proc_cleave_40",
+          "type": "cleave",
+          "stackGroup": "independent",
+          "chance": 1.0,
+          "prd": false,
+          "cooldownSeconds": 0,
+          "aoeRadius": 200,
+          "damagePercent": 0.4,
+          "damageType": "normal",
+          "ignoresArmor": false,
+          "meleeOnly": false,
+          "rangedPenaltyFactor": 0.5,
+          "canTriggerOnHit": false
+        }
+      ],
+      "description": "Trifft Gegner im Umkreis von 200 mit 40 % Flächenschaden (Fernkämpfer: 50 % Effektivität)."
+    },
+    {
+      "id": "itm_gloves_of_haste",
+      "name": "Handschuhe der Eile",
+      "category": "speed",
+      "rarity": "common",
+      "goldCost": 150,
+      "sellValue": 112,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {
+        "iasBonus": 0.18
+      },
+      "onHitProcs": [],
+      "description": "Erhöht das Angriffstempo (IAS) um 18 %."
+    },
+    {
+      "id": "itm_quicksilver_charm",
+      "name": "Quecksilber-Talisman",
+      "category": "speed",
+      "rarity": "rare",
+      "goldCost": 440,
+      "sellValue": 330,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {
+        "iasBonus": 0.3,
+        "batReductionFlat": 0.06,
+        "moveSpeedFlat": 20
+      },
+      "onHitProcs": [],
+      "description": "Beschleunigt Angriffs- und Laufgeschwindigkeit und senkt die Basisangriffszeit (BAT) um 0,06 s."
+    },
+    {
+      "id": "itm_hyperstone",
+      "name": "Hyperstein",
+      "category": "speed",
+      "rarity": "epic",
+      "goldCost": 780,
+      "sellValue": 585,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {
+        "iasBonus": 0.6,
+        "batReductionFlat": 0.15
+      },
+      "onHitProcs": [],
+      "description": "Massiver Temposchub (+60 % IAS und -0,15 s BAT) für späte On-Hit-Builds."
+    },
+    {
+      "id": "itm_orb_of_venom",
+      "name": "Kugel des Gifts",
+      "category": "orb",
+      "rarity": "common",
+      "goldCost": 200,
+      "sellValue": 150,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": true,
+      "orbPriority": 10,
+      "stats": {
+        "bonusDamage": 8
+      },
+      "onHitProcs": [
+        {
+          "id": "proc_venom_dot",
+          "type": "poison_dot",
+          "stackGroup": "elemental_orb",
+          "chance": 1.0,
+          "prd": false,
+          "cooldownSeconds": 0,
+          "damagePerSecond": 12,
+          "durationSeconds": 5.0,
+          "maxStacks": 3,
+          "damageType": "spell",
+          "ignoresMagicImmunity": true,
+          "canTriggerOnHit": false
+        }
+      ],
+      "description": "Gift-Schaden über Zeit (12 Zauberschaden/s, 5 s, bis 3x stapelbar). Schaltet Luftangriffe frei."
+    },
+    {
+      "id": "itm_orb_of_fire",
+      "name": "Kugel des Feuers",
+      "category": "orb",
+      "rarity": "uncommon",
+      "goldCost": 320,
+      "sellValue": 240,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": true,
+      "orbPriority": 20,
+      "stats": {
+        "bonusDamage": 12
+      },
+      "onHitProcs": [
+        {
+          "id": "proc_fire_splash",
+          "type": "fire_splash",
+          "stackGroup": "elemental_orb",
+          "chance": 1.0,
+          "prd": false,
+          "cooldownSeconds": 0,
+          "aoeRadius": 160,
+          "splashPercent": 0.35,
+          "flatBonusDamage": 18,
+          "damageType": "magic",
+          "canTriggerOnHit": false
+        }
+      ],
+      "description": "Löst bei jedem Treffer eine kleine Explosion (160 AoE, 35 % Splash + 18 Magieschaden) aus."
+    },
+    {
+      "id": "itm_orb_of_frost",
+      "name": "Kugel des Frostes",
+      "category": "orb",
+      "rarity": "uncommon",
+      "goldCost": 320,
+      "sellValue": 240,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": true,
+      "orbPriority": 30,
+      "stats": {
+        "bonusDamage": 10
+      },
+      "onHitProcs": [
+        {
+          "id": "proc_frost_slow",
+          "type": "frost_slow",
+          "stackGroup": "elemental_orb",
+          "chance": 1.0,
+          "prd": false,
+          "cooldownSeconds": 0,
+          "flatBonusDamage": 12,
+          "damageType": "magic",
+          "moveSpeedSlow": 0.3,
+          "attackSpeedSlow": 0.2,
+          "durationSeconds": 3.0,
+          "canTriggerOnHit": false
+        }
+      ],
+      "description": "Verlangsamt getroffene Gegner um 30 % Lauftempo und 20 % Angriffstempo für 3 s."
+    },
+    {
+      "id": "itm_orb_of_lightning",
+      "name": "Kugel des Blitzes",
+      "category": "orb",
+      "rarity": "rare",
+      "goldCost": 500,
+      "sellValue": 375,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": true,
+      "orbPriority": 40,
+      "stats": {
+        "bonusDamage": 16
+      },
+      "onHitProcs": [
+        {
+          "id": "proc_chain_lightning_3",
+          "type": "chain_lightning",
+          "stackGroup": "elemental_orb",
+          "chance": 0.25,
+          "prd": true,
+          "cooldownSeconds": 0.2,
+          "bounces": 3,
+          "bounceRange": 350,
+          "baseDamage": 85,
+          "bounceDamageDecay": 0.85,
+          "damageType": "magic",
+          "canTriggerOnHit": false
+        },
+        {
+          "id": "proc_lightning_purge",
+          "type": "purge",
+          "stackGroup": "elemental_orb",
+          "chance": 0.15,
+          "prd": true,
+          "cooldownSeconds": 0.5,
+          "durationSeconds": 3.0,
+          "initialMoveSpeedSlow": 0.6,
+          "summonBonusDamage": 120,
+          "dispelsBuffs": true,
+          "canTriggerOnHit": false
+        }
+      ],
+      "description": "25 % Chance auf Kettenblitz (3 Sprünge, 85 Magieschaden) und 15 % Chance auf Purge (Dispel + starker Slow)."
+    },
+    {
+      "id": "itm_mask_of_death",
+      "name": "Maske des Todes",
+      "category": "orb",
+      "rarity": "rare",
+      "goldCost": 460,
+      "sellValue": 345,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "orbPriority": 25,
+      "stats": {
+        "bonusDamage": 10
+      },
+      "onHitProcs": [
+        {
+          "id": "proc_lifesteal",
+          "type": "lifesteal",
+          "stackGroup": "independent",
+          "chance": 1.0,
+          "prd": false,
+          "cooldownSeconds": 0,
+          "meleePercent": 0.22,
+          "rangedPercent": 0.12,
+          "canTriggerOnHit": false
+        }
+      ],
+      "description": "Heilt den Helden um 22 % (Nahkampf) bzw. 12 % (Fernkampf) des angerichteten Waffenschadens."
+    },
+    {
+      "id": "itm_orb_of_corruption",
+      "name": "Kugel der Verderbnis",
+      "category": "orb",
+      "rarity": "epic",
+      "goldCost": 680,
+      "sellValue": 510,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": true,
+      "orbPriority": 50,
+      "stats": {
+        "bonusDamage": 20
+      },
+      "onHitProcs": [
+        {
+          "id": "proc_corruption_minus_5",
+          "type": "armor_reduction",
+          "stackGroup": "elemental_orb",
+          "chance": 1.0,
+          "prd": false,
+          "cooldownSeconds": 0,
+          "armorDelta": -5,
+          "durationSeconds": 5.0,
+          "refreshesDuration": true,
+          "stacksWithSelf": false,
+          "canTriggerOnHit": false
+        }
+      ],
+      "description": "Senkt die gegnerische Rüstung um 5 für 5 s (+26,61 % physischer Extraschaden ab 0 Rüstung)."
+    },
+    {
+      "id": "itm_tome_strength",
+      "name": "Foliant der Stärke",
+      "category": "tome",
+      "rarity": "uncommon",
+      "goldCost": 260,
+      "sellValue": 195,
+      "shopAvailable": true,
+      "consumable": true,
+      "autoConsumeOnPickup": true,
+      "maxStacks": 99,
+      "enablesAirAttack": false,
+      "stats": {
+        "permanentStrength": 3
+      },
+      "onHitProcs": [],
+      "description": "Sofortiger Verbrauch: +3 dauerhafte Stärke (+75 LP, +0,15 LP-Reg/s, +3 Angriff für STR-Helden)."
+    },
+    {
+      "id": "itm_tome_agility",
+      "name": "Foliant der Beweglichkeit",
+      "category": "tome",
+      "rarity": "uncommon",
+      "goldCost": 260,
+      "sellValue": 195,
+      "shopAvailable": true,
+      "consumable": true,
+      "autoConsumeOnPickup": true,
+      "maxStacks": 99,
+      "enablesAirAttack": false,
+      "stats": {
+        "permanentAgility": 3
+      },
+      "onHitProcs": [],
+      "description": "Sofortiger Verbrauch: +3 dauerhafte Beweglichkeit (+0,9 Rüstung, +6 % IAS, +3 Angriff für AGI-Helden)."
+    },
+    {
+      "id": "itm_tome_intelligence",
+      "name": "Foliant der Intelligenz",
+      "category": "tome",
+      "rarity": "uncommon",
+      "goldCost": 260,
+      "sellValue": 195,
+      "shopAvailable": true,
+      "consumable": true,
+      "autoConsumeOnPickup": true,
+      "maxStacks": 99,
+      "enablesAirAttack": false,
+      "stats": {
+        "permanentIntelligence": 3
+      },
+      "onHitProcs": [],
+      "description": "Sofortiger Verbrauch: +3 dauerhafte Intelligenz (+45 Mana, +0,15 Mana-Reg/s, +3 Angriff für INT-Helden)."
+    },
+    {
+      "id": "itm_tome_power",
+      "name": "Foliant der Macht",
+      "category": "tome",
+      "rarity": "legendary",
+      "goldCost": 1100,
+      "sellValue": 825,
+      "shopAvailable": true,
+      "consumable": true,
+      "autoConsumeOnPickup": false,
+      "maxStacks": 10,
+      "enablesAirAttack": false,
+      "stats": {
+        "grantLevels": 1,
+        "permanentStrength": 2,
+        "permanentAgility": 2,
+        "permanentIntelligence": 2
+      },
+      "onHitProcs": [],
+      "description": "Sofortiger Verbrauch: +1 Heldenstufe inkl. Skillpunkt sowie dauerhaft +2 auf alle drei Attribute."
+    },
+    {
+      "id": "itm_boots_of_speed",
+      "name": "Stiefel der Geschwindigkeit",
+      "category": "utility",
+      "rarity": "common",
+      "goldCost": 160,
+      "sellValue": 120,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {
+        "moveSpeedFlat": 55
+      },
+      "onHitProcs": [],
+      "description": "Erhöht das Lauftempo um 55 für schnelles Umpositionieren zwischen Spawn-Lanes."
+    },
+    {
+      "id": "itm_ring_of_protection",
+      "name": "Ring des Schutzes",
+      "category": "utility",
+      "rarity": "common",
+      "goldCost": 140,
+      "sellValue": 105,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {
+        "armorBonus": 4,
+        "maxHpBonus": 75
+      },
+      "onHitProcs": [],
+      "description": "Gewährt +4 Rüstung (+24 % effektive LP) und +75 maximale Lebenspunkte."
+    },
+    {
+      "id": "itm_gem_of_true_sight",
+      "name": "Edelstein der Wahrheit",
+      "category": "utility",
+      "rarity": "epic",
+      "goldCost": 620,
+      "sellValue": 465,
+      "shopAvailable": true,
+      "consumable": false,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {
+        "maxHpBonus": 200,
+        "armorBonus": 3,
+        "trueSightRadius": 900
+      },
+      "passiveEffects": [
+        {
+          "id": "eff_spell_block_25s",
+          "type": "spell_shield",
+          "cooldownSeconds": 25
+        }
+      ],
+      "onHitProcs": [],
+      "description": "Deckt unsichtbare Einheiten im Radius 900 auf und blockt alle 25 s einen gegnerischen Zielzauber."
+    },
+    {
+      "id": "itm_ankh_of_reincarnation",
+      "name": "Ankh der Wiedergeburt",
+      "category": "utility",
+      "rarity": "legendary",
+      "goldCost": 1250,
+      "sellValue": 937,
+      "shopAvailable": true,
+      "consumable": true,
+      "maxStacks": 1,
+      "enablesAirAttack": false,
+      "stats": {},
+      "passiveEffects": [
+        {
+          "id": "eff_reincarnation",
+          "type": "revive_on_death",
+          "charges": 1,
+          "reusableCooldownVariantSeconds": 120,
+          "reviveDelaySeconds": 2.5,
+          "restoreHpPercent": 1.0,
+          "restoreManaPercent": 1.0,
+          "invulnerableAfterSeconds": 2.0
+        }
+      ],
+      "onHitProcs": [],
+      "description": "Belebt den Helden nach seinem Tod mit 100 % LP/Mana und 2 s Unverwundbarkeit wieder (1 Ladung)."
+    }
+  ],
+  "dropTables": {
+    "waveTierUnlocks": {
+      "common": 1,
+      "uncommon": 3,
+      "rare": 7,
+      "epic": 12,
+      "legendary": 18
+    },
+    "pitySystem": {
+      "enabled": true,
+      "rareOrBetterPityKills": 45,
+      "bonusWeightShiftPerKillOverPity": 2
+    },
+    "sources": {
+      "normal_creep": {
+        "dropChance": 0.08,
+        "guaranteedDrops": 0,
+        "extraDropChance": 0,
+        "bonusRecipeScrollChance": 0,
+        "waveTierBypass": 0,
+        "goldDropRange": [
+          8,
+          18
+        ],
+        "rarityWeights": {
+          "common": 70,
+          "uncommon": 24,
+          "rare": 5.5,
+          "epic": 0.5,
+          "legendary": 0
+        }
+      },
+      "swarm_or_fast_creep": {
+        "dropChance": 0.04,
+        "guaranteedDrops": 0,
+        "extraDropChance": 0,
+        "bonusRecipeScrollChance": 0,
+        "waveTierBypass": 0,
+        "goldDropRange": [
+          4,
+          10
+        ],
+        "rarityWeights": {
+          "common": 78,
+          "uncommon": 18,
+          "rare": 3.5,
+          "epic": 0.5,
+          "legendary": 0
+        }
+      },
+      "elite_creep": {
+        "dropChance": 0.3,
+        "guaranteedDrops": 0,
+        "extraDropChance": 0.1,
+        "bonusRecipeScrollChance": 0.05,
+        "waveTierBypass": 1,
+        "goldDropRange": [
+          28,
+          55
+        ],
+        "rarityWeights": {
+          "common": 25,
+          "uncommon": 40,
+          "rare": 25,
+          "epic": 8,
+          "legendary": 2
+        }
+      },
+      "mini_boss": {
+        "dropChance": 1.0,
+        "guaranteedDrops": 1,
+        "extraDropChance": 0.35,
+        "bonusRecipeScrollChance": 0.2,
+        "waveTierBypass": 1,
+        "goldDropRange": [
+          110,
+          180
+        ],
+        "rarityWeights": {
+          "common": 0,
+          "uncommon": 25,
+          "rare": 45,
+          "epic": 25,
+          "legendary": 5
+        }
+      },
+      "boss": {
+        "dropChance": 1.0,
+        "guaranteedDrops": 2,
+        "extraDropChance": 0.5,
+        "bonusRecipeScrollChance": 0.4,
+        "waveTierBypass": 2,
+        "goldDropRange": [
+          280,
+          450
+        ],
+        "rarityWeights": {
+          "common": 0,
+          "uncommon": 0,
+          "rare": 35,
+          "epic": 45,
+          "legendary": 20
+        }
+      }
+    },
+    "poolsByRarity": {
+      "common": [
+        {
+          "itemId": "itm_claws_of_attack",
+          "weight": 24
+        },
+        {
+          "itemId": "itm_gloves_of_haste",
+          "weight": 24
+        },
+        {
+          "itemId": "itm_orb_of_venom",
+          "weight": 18
+        },
+        {
+          "itemId": "itm_boots_of_speed",
+          "weight": 17
+        },
+        {
+          "itemId": "itm_ring_of_protection",
+          "weight": 17
+        }
+      ],
+      "uncommon": [
+        {
+          "itemId": "itm_orb_of_fire",
+          "weight": 24
+        },
+        {
+          "itemId": "itm_orb_of_frost",
+          "weight": 24
+        },
+        {
+          "itemId": "itm_tome_strength",
+          "weight": 18
+        },
+        {
+          "itemId": "itm_tome_agility",
+          "weight": 17
+        },
+        {
+          "itemId": "itm_tome_intelligence",
+          "weight": 17
+        }
+      ],
+      "rare": [
+        {
+          "itemId": "itm_blades_of_crit",
+          "weight": 22
+        },
+        {
+          "itemId": "itm_cleaving_axe",
+          "weight": 22
+        },
+        {
+          "itemId": "itm_quicksilver_charm",
+          "weight": 20
+        },
+        {
+          "itemId": "itm_orb_of_lightning",
+          "weight": 18
+        },
+        {
+          "itemId": "itm_mask_of_death",
+          "weight": 18
+        }
+      ],
+      "epic": [
+        {
+          "itemId": "itm_orb_of_corruption",
+          "weight": 40
+        },
+        {
+          "itemId": "itm_hyperstone",
+          "weight": 35
+        },
+        {
+          "itemId": "itm_gem_of_true_sight",
+          "weight": 25
+        }
+      ],
+      "legendary": [
+        {
+          "itemId": "itm_tome_power",
+          "weight": 55
+        },
+        {
+          "itemId": "itm_ankh_of_reincarnation",
+          "weight": 45
+        }
+      ]
+    }
+  },
+  "craftingRecipes": []
+}

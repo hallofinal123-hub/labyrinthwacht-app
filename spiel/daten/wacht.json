@@ -1,0 +1,43 @@
+{
+  "energie": { "start": 60, "max": 100, "jeWelle": 15 },
+  "sperre": 3,
+  "punkteNach": [3, 6, 9, 12, 16, 20, 25],
+  "gross": { "kosten": 80, "abWelle": 12, "pause": 5 },
+  "befehle": {
+    "stillstand": { "name": "Stillstand", "zeichen": "sanduhr", "farbe": "#7ac8ff", "kosten": 50, "abkling": 50, "dauer": 2, "taste": "A", "text": "Hält alle sichtbaren Gegner auf der Karte {dauer} s an. Bosse höchstens die Hälfte. Bereits angekündigte Bosskräfte laufen weiter, Gift und Geschosse auch. Golems und Unsichtbare merken nichts davon." },
+    "lebenswelle": { "name": "Lebenswelle", "zeichen": "herz", "farbe": "#7af09a", "kosten": 35, "abkling": 35, "anteil": 0.3, "taste": "S", "text": "Jeder lebende Held erhält sofort {anteil%} seiner Lebenspunkte zurück, egal wo er steht. Gefallene stehen davon nicht auf." },
+    "schnellfeuer": { "name": "Schnellfeuer", "zeichen": "pfeile", "farbe": "#f0a860", "kosten": 40, "abkling": 45, "tempo": 0.25, "dauer": 8, "taste": "D", "text": "Alle Angriffstürme schießen {dauer} s lang um {tempo%} ihres Grundtakts schneller. Fallen, Wachposten, Heldenbauten und Meisterkräfte bleiben, wie sie sind." }
+  },
+  "maechte": {
+    "sanduhr": { "name": "Sanduhr der Wacht", "zeichen": "sanduhr", "farbe": "#b0a0ff", "bremse": 0.65, "boss": 0.2, "dauer": 6, "text": "Alle sichtbaren Gegner laufen {dauer} s lang {bremse%} langsamer, Bosse {boss%}. Golems merken nichts davon." },
+    "eid": { "name": "Eid der Heimkehr", "zeichen": "schild", "farbe": "#ffe08a", "dauer": 8, "leben": 1, "text": "Schützt den Ausgang {dauer} s lang: Der erste normale Gegner, der durchbricht, kostet kein Leben. Danach erlischt der Eid. Bosse hält er nicht auf, und kommt niemand durch, verfällt er." },
+    "donner": { "name": "Donnerbefehl", "zeichen": "blitz", "farbe": "#ffd24a", "tuerme": 6, "anteil": 3, "takt": 0.12, "jeZiel": 3, "text": "Deine {tuerme} stärksten Türme mit einem Ziel geben nacheinander einen Zusatzschuss mit {anteil%} ihres Schadens auf den vordersten Gegner ab, höchstens {jeZiel} auf denselben." }
+  },
+  "aeste": [
+    { "id": "zeit", "name": "Zeit", "befehl": "stillstand", "farbe": "#7ac8ff", "knoten": [
+      { "id": "atempause", "name": "Atempause", "zeichen": "sanduhr", "tut": { "kosten": { "stillstand": -5 } }, "text": "Stillstand kostet 45 statt 50 Energie." },
+      { "id": "eisrand", "name": "Eisrand", "zeichen": "flocke", "tut": { "eisrand": { "bremse": 0.2, "dauer": 1.5 } }, "text": "Nach dem Stillstand laufen normale Gegner noch 1,5 s lang 20 % langsamer." },
+      { "id": "vorhut", "name": "Vorhut", "zeichen": "fahne", "tut": { "vorhut": { "ziele": 3, "mehr": 0.6 } }, "text": "Die drei normalen Gegner, die dem Ausgang am nächsten sind, stehen 0,6 s länger." },
+      { "id": "nachsicht", "name": "Nachsicht", "zeichen": "auge", "tut": { "nachsicht": { "ziele": 2, "dauer": 3 } }, "text": "Drückst du auf Stillstand, siehst du vor dem Loslassen, wen er trifft. Danach nehmen Türme mit der Zielwahl „Vorderster“ 3 s lang zuerst die zwei vordersten Angehaltenen." },
+      { "id": "sanduhr", "name": "Sanduhr der Wacht", "zeichen": "sanduhr", "tut": { "macht": "sanduhr" }, "text": "" }
+    ] },
+    { "id": "leben", "name": "Leben", "befehl": "lebenswelle", "farbe": "#7af09a", "knoten": [
+      { "id": "erstehilfe", "name": "Erste Hilfe", "zeichen": "herz", "tut": { "kosten": { "lebenswelle": -5 } }, "text": "Lebenswelle kostet 30 statt 35 Energie." },
+      { "id": "nachsorge", "name": "Nachsorge", "zeichen": "trank", "tut": { "nachsorge": { "anteil": 0.08, "dauer": 4 } }, "text": "Lebenswelle heilt über 4 s noch einmal 8 % der Lebenspunkte." },
+      { "id": "notverband", "name": "Notverband", "zeichen": "schild", "tut": { "notverband": { "unter": 0.25, "mehr": 0.12 } }, "text": "Helden unter 25 % Leben erhalten sofort 42 % statt 30 %." },
+      { "id": "sammeln", "name": "Wieder sammeln", "zeichen": "tropfen", "tut": { "sammeln": { "mana": 0.08 } }, "text": "Jeder Held, den die Lebenswelle wirklich heilt, erhält 8 % seines Manas." },
+      { "id": "eid", "name": "Eid der Heimkehr", "zeichen": "schild", "tut": { "macht": "eid" }, "text": "" }
+    ] },
+    { "id": "tuerme", "name": "Türme", "befehl": "schnellfeuer", "farbe": "#f0a860", "knoten": [
+      { "id": "winden", "name": "Geölte Winden", "zeichen": "zahnrad", "tut": { "kosten": { "schnellfeuer": -5 } }, "text": "Schnellfeuer kostet 35 statt 40 Energie." },
+      { "id": "salve", "name": "Salve", "zeichen": "faecher", "tut": { "takt": { "tempo": 0.4, "dauer": 5 } }, "text": "Schnellfeuer bringt 40 % statt 25 %, hält aber nur 5 s." },
+      { "id": "dauerfeuer", "name": "Dauerfeuer", "zeichen": "pfeile", "tut": { "takt": { "tempo": 0.2, "dauer": 10 } }, "text": "Schnellfeuer hält 10 statt 8 s, bringt aber nur 20 %." },
+      { "id": "weitsicht", "name": "Weitsicht", "zeichen": "auge", "tut": { "weite": 0.3 }, "text": "Während Schnellfeuer schießen Fernkampftürme 0,3 Felder weiter. Donnertürme nicht." },
+      { "id": "donner", "name": "Donnerbefehl", "zeichen": "blitz", "tut": { "macht": "donner" }, "text": "" }
+    ] }
+  ],
+  "vorlagen": [
+    { "name": "Feuer frei", "text": "4+2+1: erst Schnellfeuer bis zum Donnerbefehl, dann Heilung und Stillstand günstiger.", "wege": ["winden", "salve", "weitsicht", "donner", "erstehilfe", "notverband", "atempause"] },
+    { "name": "Drei starke Befehle", "text": "3+2+2: keine große Macht, dafür sind alle drei Befehle in jeder Welle besser.", "wege": ["atempause", "vorhut", "winden", "salve", "weitsicht", "erstehilfe", "nachsorge"] }
+  ]
+}

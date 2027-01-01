@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="de"><head><meta charset="utf-8">
+<title>Labyrinthwacht – kostenlos spielen</title>
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Tower Defense mit Helden: Deine Türme bilden das Labyrinth. Sofort im Browser spielen oder als App laden, kostenlos und ohne Anmeldung.">
+<meta property="og:title" content="Labyrinthwacht"><meta property="og:type" content="website">
+<meta property="og:description" content="Tower Defense mit Helden. Sofort im Browser spielen oder als App laden.">
+<meta property="og:url" content="https://hallofinal123-hub.github.io/labyrinthwacht-app/"><meta property="og:image" content="https://hallofinal123-hub.github.io/labyrinthwacht-app/bilder/vorschau.jpg">
+<meta name="theme-color" content="#11151a">
+<link rel="icon" href="bilder/symbol.png"><link rel="apple-touch-icon" href="bilder/symbol.png">
+<link rel="stylesheet" href="spiel/schriften.css">
+<style>
+:root{--grund:#11151a;--flaeche:#1b2127;--rand:#7a5a2c;--gold:#ffd24a;--text:#f3ead8;--leise:#b9b3a4;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--grund);color:var(--text);font:500 18px/1.5 Barlow,sans-serif}
+a{color:var(--gold)}
+h1,h2{font-family:Cinzel,serif;color:var(--gold);line-height:1.15;margin:0;text-wrap:balance}
+h1{font-size:clamp(2.1rem,9vw,4.6rem);font-weight:900;text-shadow:0 3px 14px #000}
+h2{font-size:1.6rem;font-weight:700}
+p{margin:0}
+:focus-visible{outline:3px solid #fff;outline-offset:3px}
+.kopf{min-height:min(88svh,820px);display:flex;flex-direction:column;justify-content:space-between;padding:max(22px,env(safe-area-inset-top)) max(20px,5vw) 34px;background:linear-gradient(#11151acc 0,#11151a00 22%,#11151a00 50%,var(--grund) 71%),url(bilder/szene.jpg) 80% 0/auto 74% no-repeat}
+.start{display:grid;gap:14px;max-width:30rem}
+.start p{font-size:1.2rem;text-shadow:0 1px 6px #000,0 0 2px #000}
+.knopf{display:flex;align-items:center;justify-content:center;min-height:56px;padding:10px 20px;border:2px solid var(--rand);border-radius:8px;background:linear-gradient(#3a434d,#1d2329);color:var(--text);font-size:1.1rem;font-weight:700;text-decoration:none;text-align:center;cursor:pointer;font-family:inherit}
+.knopf.haupt{border-color:#fff3a8;background:linear-gradient(#3f8a43,#17491d);color:#fff;font-size:1.45rem;min-height:72px}
+.knopf:hover{filter:brightness(1.15)}
+.start small,.klein{color:var(--leise);font-size:1rem}
+.start small{color:var(--text);text-shadow:0 1px 5px #000}
+section{padding:44px max(20px,5vw);max-width:1180px;margin:auto;display:grid;gap:22px}
+.bilder{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:16px;align-items:center}
+.bilder img{display:block;width:100%;height:auto;border:1px solid var(--rand);border-radius:8px}
+.bilder img+img{width:auto;height:min(46vw,480px)}
+.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:16px;align-items:start}
+.weg{background:var(--flaeche);border:1px solid #39424c;border-radius:10px;padding:20px;display:grid;gap:12px}
+.weg.meins{border:2px solid var(--gold)}
+.weg h3{margin:0;font-size:1.3rem}
+.weg ol{margin:0;padding-left:1.3em;color:var(--leise);font-size:1rem}
+[hidden]{display:none!important}
+.teilen{display:grid;grid-template-columns:auto minmax(0,1fr);gap:26px;align-items:center}
+.teilen img{width:200px;height:200px;border-radius:8px;display:block}
+.teilen div{display:grid;gap:14px;justify-items:start}
+footer{padding:26px max(20px,5vw) max(26px,env(safe-area-inset-bottom));border-top:1px solid #2b333b;color:var(--leise);font-size:1rem}
+footer p{max-width:1100px;margin:auto}
+@media(max-width:620px){.bilder{grid-template-columns:1fr}.bilder img+img{height:auto;width:72%;margin:auto}.teilen{grid-template-columns:1fr;justify-items:center;text-align:center}.teilen div{justify-items:center}}
+@media(min-width:900px){.kopf{background:linear-gradient(#11151a99 0,#11151a00 26%,#11151a00 60%,var(--grund)),linear-gradient(90deg,#11151acc,#11151a00 55%),url(bilder/szene.jpg) 50% 60%/cover}}
+</style></head><body>
+<header class="kopf">
+  <h1>Labyrinthwacht</h1>
+  <div class="start">
+    <p>Bau Türme, die den Weg zum Labyrinth machen, und führ deinen Helden durch 30 Wellen.</p>
+    <a class="knopf haupt" href="spiel/">Jetzt spielen</a>
+    <small>Kostenlos, ohne Anmeldung, direkt im Browser.</small>
+    <a class="knopf" href="#laden">Lieber als App laden</a>
+  </div>
+</header>
+<main>
+<section aria-label="Bilder aus dem Spiel">
+  <div class="bilder"><img src="bilder/pc.jpg" width="1200" height="700" loading="lazy" alt="Spielfeld am PC: Türme am Waldweg, ein Magier kämpft gegen Drachen und Skelette"><img src="bilder/handy.jpg" width="780" height="1600" loading="lazy" alt="Dasselbe Spiel auf dem Handy, in einer Schneelandschaft"></div>
+  <p>45 Helden, 53 Türme und 22 Karten, dazu Beute, Schmiede und ein Endlosspiel. Gespielt wird mit Finger oder Maus.</p>
+</section>
+<section id="laden">
+  <h2>Als App laden</h2>
+  <p>Mit der App spielst du auch ohne Internet. Im Browser geht es genauso gut, du musst nichts laden.</p>
+  <div class="wege">
+    <div class="weg" data-fuer="android"><h3>Android</h3>
+      <a class="knopf" href="laden/Labyrinthwacht.apk" download>App laden (21 MB)</a>
+      <ol><li>Datei nach dem Laden öffnen.</li><li>Fragt das Handy nach, die Installation aus dem Browser erlauben.</li><li>„Installieren“ antippen. Neue Versionen holt sich die App selbst.</li></ol></div>
+    <div class="weg" data-fuer="iphone"><h3>iPhone und iPad</h3>
+      <a class="knopf" href="spiel/">Im Browser spielen</a>
+      <p class="klein">Für Apple-Geräte gibt es keine App.</p></div>
+    <div class="weg" data-fuer="pc"><h3>Windows, Mac und Linux</h3>
+      <a class="knopf" href="laden/Labyrinthwacht-PC.zip" download>Spiel laden (27 MB)</a>
+      <ol><li>ZIP entpacken.</li><li>„Labyrinthwacht.html“ doppelt anklicken. Es öffnet sich im Browser, ohne Installation.</li></ol>
+      <p class="klein">Diese Fassung aktualisiert sich nicht von selbst.</p></div>
+    <div class="weg" data-fuer="windows" hidden><h3>Windows-Programm</h3>
+      <a class="knopf" id="win">Programm laden</a>
+      <ol><li>ZIP entpacken und „Labyrinthwacht.exe“ starten.</li><li>Warnt Windows vor einer unbekannten App: „Weitere Informationen“, dann „Trotzdem ausführen“.</li></ol>
+      <p class="klein">Eigenes Fenster, neue Versionen kommen von selbst.</p></div>
+    <div class="weg" data-fuer="linux" hidden><h3>Linux-Programm</h3>
+      <a class="knopf" id="deb">Programm laden</a>
+      <p class="klein">Als .deb für Ubuntu, Debian und Mint. Neue Versionen kommen von selbst.</p></div>
+  </div>
+  <p class="klein">Dein Spielstand bleibt auf deinem Gerät. Browser und App haben getrennte Spielstände.</p>
+</section>
+<section>
+  <h2>Weitersagen</h2>
+  <div class="teilen"><img src="bilder/qr.svg" alt="QR-Code zu dieser Seite" width="200" height="200">
+  <div><p>Scannen lassen oder den Link schicken. Beides führt auf diese Seite.</p><button class="knopf" id="teile">Link teilen</button><span id="gesagt" role="status"></span></div></div>
+</section>
+</main>
+<footer><p>Labyrinthwacht 1.47.0, ein privates Hobbyprojekt ohne Werbung. Diese Seite setzt keine Cookies. Sie liegt bei GitHub, das beim Aufruf technische Daten wie die IP-Adresse verarbeitet.</p></footer>
+<script>
+(() => {
+  const u = navigator.userAgent, apfel = /iPhone|iPad|iPod/.test(u) || (/Mac/.test(u) && navigator.maxTouchPoints > 1);
+  const art = apfel ? 'iphone' : /Android/.test(u) ? 'android' : /Windows/.test(u) ? 'windows' : /Linux/.test(u) ? 'linux' : 'pc';
+  const wege = document.querySelector('.wege'), weg = (a) => wege.querySelector(`[data-fuer="${a}"]`);
+  const vorn = () => { for (const w of wege.children) w.classList.remove('meins'); const w = weg(art).hidden ? weg('pc') : weg(art); w.classList.add('meins'); wege.prepend(w); };
+  vorn();
+  // Die großen PC-Programme liegen als Veröffentlichung auf GitHub. Ohne sie bleibt der Weg über die ZIP.
+  fetch('https://api.github.com/repos/hallofinal123-hub/labyrinthwacht-app/releases/latest').then((a) => (a.ok ? a.json() : null)).then((d) => {
+    for (const [a, id, muster] of [['windows', 'win', /windows.*\.zip$/i], ['linux', 'deb', /\.deb$/i]]) {
+      const f = d?.assets?.find((x) => muster.test(x.name) && x.state === 'uploaded'); if (!f) continue;
+      const k = document.getElementById(id); k.href = f.browser_download_url; k.textContent = `Programm laden (${Math.round(f.size / 1e6)} MB)`; weg(a).hidden = false;
+    }
+    vorn();
+  }).catch(() => {});
+  const seite = location.href.split('#')[0].split('?')[0], sage = (t) => { document.getElementById('gesagt').textContent = t; };
+  document.getElementById('teile').onclick = async () => {
+    try { if (navigator.share) return await navigator.share({ title: 'Labyrinthwacht', text: 'Spiel mit, kostenlos im Browser oder als App:', url: seite }); } catch (e) { if (e.name === 'AbortError') return; }
+    try { await navigator.clipboard.writeText(seite); sage('Link kopiert.'); } catch { sage(seite); }
+  };
+})();
+</script>
+</body></html>

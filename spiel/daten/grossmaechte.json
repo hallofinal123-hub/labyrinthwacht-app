@@ -1,0 +1,40 @@
+{
+  "ruhm": {
+    "start": 25, "max": 100, "kosten": 100,
+    "zeitJe": 0.5, "zeitMax": 10, "siegMax": 15,
+    "gewicht": { "normal": 1, "elite": 3, "boss": 8 },
+    "schwellen": [0.75, 0.5, 0.25]
+  },
+  "abWelle": 4,
+  "langsam": 0.25,
+  "auswahl": ["ritt", "korr", "niva"],
+  "maechte": {
+    "ritt": {
+      "name": "Der Ritt der letzten Laternen", "kurz": "Geisterritt", "zeichen": "laterne", "farbe": "#8fe6d2", "typ": "zauber",
+      "gegen": "boden", "ziel": "weg", "ruf": "Ausreiten", "folge": "Kehrt!", "folgeziel": null,
+      "weite": 18, "dauer": 6, "folgeAb": 1, "schaden": 180, "bremse": 0.25, "bremsdauer": 2,
+      "zurueckTempo": 6, "zurueckSchaden": 115, "breite": 0.9, "zug": 1.8,
+      "text": "Sieben Hirschreiter preschen vom Ziel aus {weite} Felder weit den Läufern entgegen. Jeder Gegner auf dem Weg nimmt {schaden} Schaden und läuft {bremsdauer} s lang {bremse%} langsamer.",
+      "folgetext": "Blas zur Wende: Die Reiter kehren doppelt so schnell um und treffen jeden, den sie einholen, noch einmal für {zurueckSchaden}.",
+      "tipp": "Früh wenden fängt Durchgebrochene ab. Weiterreiten trifft die Nachzügler."
+    },
+    "korr": {
+      "name": "Korr, der wandelnde Schmelzofen", "kurz": "Korr", "zeichen": "schmelztiegel", "farbe": "#ff9a4a", "typ": "zauber",
+      "gegen": "boden", "ziel": "wegpunkt", "ruf": "Korr rufen", "folge": "Ofen brechen", "folgeziel": "richtung",
+      "radius": 2.5, "dauer": 12, "schlaege": [1, 5, 9], "schaden": 140, "ziele": 8, "bremse": 0.35, "bremsdauer": 1.5, "bremseBoss": 0.1,
+      "folgeAb": 2, "gussLang": 5, "gussBreit": 2, "gussSchaden": 240, "gussJe": 55, "gussZiele": 10,
+      "text": "Korr steht {dauer} s am Weg und schlägt dreimal zu: bis zu {ziele} Gegner am Boden nehmen je {schaden} Schaden und werden {bremse%} langsamer.",
+      "folgetext": "Brich den Ofen auf: Ein Gussstrom trifft bis zu {gussZiele} Gegner in einer Richtung für {gussSchaden}, je offenem Schlag {gussJe} mehr.",
+      "tipp": "Drei Schläge auf einen dichten Trupp bringen am meisten. Bricht die Spitze aus, hol sie mit dem Guss ein."
+    },
+    "niva": {
+      "name": "Niva, der Himmelsrochen", "kurz": "Niva", "zeichen": "rochen", "farbe": "#8fb4ff", "typ": "zauber",
+      "gegen": "alle", "ziel": "punkt", "ruf": "Kreisen", "folge": "Sturzflug", "folgeziel": "gegner",
+      "radius": 3.5, "dauer": 10, "schlaege": [1, 3, 5, 7, 9], "schaden": 105, "ziele": 4,
+      "folgeAb": 1, "sturzWeite": 5, "sturzDauer": 0.4, "sturzSchaden": 320, "sturzJe": 60, "sturzRadius": 1.5, "nebenSchaden": 90, "nebenZiele": 4,
+      "text": "Niva kreist {dauer} s und feuert fünf Salven auf je {ziele} Gegner für {schaden} Schaden, Flieger zuerst.",
+      "folgetext": "Schick sie in den Sturzflug: {sturzSchaden} Schaden auf ein Ziel, je offener Salve {sturzJe} mehr, dazu {nebenSchaden} auf bis zu {nebenZiele} daneben.",
+      "tipp": "Gegen viele Flieger lohnt langes Kreisen, gegen ein gefährliches Einzelziel der frühe Sturz."
+    }
+  }
+}

@@ -1,0 +1,802 @@
+:root{color-scheme:dark;--tief:#11151a;--schrift:#fbf1d8;--gold:#ffd24a;--rand:#a87a42;
+--stein:linear-gradient(#ffffff14,#0000 30%,#00000055),repeating-linear-gradient(91deg,#0000 0 13px,#00000018 13px 14px),linear-gradient(#3d454e,#1f252b);
+--knopf:linear-gradient(#ffffff26,#0000 45%,#00000059),linear-gradient(#46525f,#252d36);
+--gewaehlt:linear-gradient(#ffffff14,#0000 45%,#0000004d),linear-gradient(#654b12,#40300c)}
+*{box-sizing:border-box;min-width:0}
+html,body{height:100%}
+body{margin:0;background:var(--tief);color:var(--schrift);font:500 16px/1.3 Barlow,system-ui,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent}
+main{height:100dvh;display:grid;grid-template:auto minmax(0,1fr) auto/minmax(0,1fr)}
+header{display:flex;align-items:center;gap:12px;padding:5px 10px;background:var(--stein);border-bottom:2px solid var(--rand);box-shadow:0 2px 10px #000a,inset 0 -3px 0 #0006;z-index:1}
+header b{display:flex;align-items:center;gap:5px;flex:none;font:700 21px/1 Cinzel,'Times New Roman',serif;text-shadow:0 2px 2px #000}
+header b svg{width:21px;height:21px;filter:drop-shadow(0 1px 1px #000)}header i{flex:1}
+button{font:inherit;color:inherit;border:1px solid var(--rand);border-radius:5px;background:var(--knopf);min-height:44px;min-width:44px;padding:4px 8px;cursor:pointer;touch-action:pan-x pan-y;text-shadow:0 1px 2px #000;box-shadow:inset 0 0 0 2px #0007,0 2px 3px #0008}
+button svg{width:22px;height:22px;display:block;margin:auto}
+button:not(:disabled):active{filter:brightness(1.3);translate:0 1px}
+button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+button:disabled{opacity:.5;cursor:default}
+#tempo{font-weight:700}
+#buehne{position:relative;display:grid;place-items:center;overflow:hidden;background:#24362f}
+#buehne::after{content:'';position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 70px #0009}
+canvas{display:block;touch-action:none}
+#hinweis{position:absolute;top:var(--oben);left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:7px 14px;border-radius:5px;border:1px solid var(--rand);background:#11151aee;font-weight:600;text-align:center;opacity:0;transition:opacity .2s;pointer-events:none;z-index:1}
+#hinweis.an{opacity:1}
+#karte{position:absolute;inset:0;display:none;place-items:center;padding:14px;background:#0a0d0a66;z-index:2}
+#karte.an{display:grid}
+#karte>div{max-width:410px;padding:22px 20px 24px;border-radius:8px;background:var(--stein);border:2px solid var(--rand);box-shadow:inset 0 0 0 4px #0006,inset 0 0 0 5px #a87a4255,0 14px 40px #000c;text-align:center}
+h1{margin:0 0 12px;font:900 clamp(27px,8vw,38px)/1.1 Cinzel,'Times New Roman',serif;color:var(--gold);text-shadow:0 2px 0 #5a3508,0 4px 10px #000}
+#karte p{margin:0 0 18px;font-size:17px}
+#karte button,#los{background:linear-gradient(#ffffff40,#0000 45%,#0000004d),linear-gradient(#c23b22,#7a1a10);font-weight:700}
+#karte button{font-size:19px;padding:10px 28px}
+footer{display:grid;gap:7px;padding:8px 8px 9px;height:166px;grid-template-rows:minmax(0,1fr) 52px;background:var(--stein);border-top:2px solid var(--rand);box-shadow:0 -2px 10px #000a,inset 0 3px 0 #0006;z-index:1}
+#auswahl{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}
+.bau{display:grid;justify-items:center;align-content:center;padding:2px;font-weight:600;font-size:15px;line-height:1.12}
+.bau canvas{width:50px;height:50px;margin:-3px 0 -4px;pointer-events:none}
+.bau em,.preis{font-style:normal;font-weight:700;color:var(--gold)}
+.bau.an{border-color:var(--gold);background:var(--gewaehlt);box-shadow:inset 0 0 0 2px #0006,0 0 12px #ffd24a}
+.bau.arm{opacity:.5}
+#turm{display:none;grid-template-columns:minmax(0,1.3fr) repeat(3,minmax(0,1fr));gap:6px}
+#turm button{font-size:14px;line-height:1.2;padding:4px 2px;font-weight:600}
+#turm p{margin:0;align-self:center;font-size:14px}#turm p b{display:block;font-size:17px;color:var(--gold)}
+#leiste.turm #auswahl{display:none}#leiste.turm #turm{display:grid}
+#los{font-size:18px;line-height:1.15}
+#los small{display:block;font-size:14px;font-weight:600}
+#los:disabled{opacity:.65}
+@media(min-width:820px) and (min-height:480px){
+main{grid-template:auto minmax(0,1fr)/minmax(0,1fr) 310px}
+header{grid-column:1/3}
+footer{height:auto;padding:14px;grid-template-rows:minmax(0,1fr) 66px;border-top:0;border-left:2px solid var(--rand)}
+#auswahl{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:136px;align-content:start}
+.bau canvas{width:88px;height:88px}
+#turm{grid-template-columns:minmax(0,1fr);grid-auto-rows:minmax(56px,auto);align-content:start}
+#turm button,#turm p{font-size:16px}
+}
+@media(prefers-reduced-motion:reduce){#hinweis{transition:none}}
+@media(max-width:430px){header{gap:7px;padding:5px 8px}header b{font-size:17px;gap:4px}header b svg{width:18px;height:18px}}
+/* Heldenwahl */
+#karte{position:fixed}
+#karte>div{max-height:100%;overflow:auto}
+[hidden]{display:none!important}
+#khelden{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:-6px 0 14px;padding:0;border:0;background:none;box-shadow:none;max-width:none}
+#karte #khelden button{display:grid;justify-items:center;padding:4px 2px 7px;font-size:15px;line-height:1.2;background:var(--knopf)}
+#karte #khelden button.an{border-color:var(--gold);background:var(--gewaehlt);box-shadow:inset 0 0 0 2px #0006,0 0 12px #ffd24a}
+#khelden canvas{width:76px;height:76px}#khelden small{font-size:13px;font-weight:500}#khelden b{font:700 17px/1.2 Cinzel,serif;color:var(--gold)}
+#karte #wtext{grid-column:1/4;margin:4px 0 0;min-height:2.6em;font-size:15px}
+/* Heldenleiste */
+#held{display:none}
+#leiste.mitheld{height:226px;grid-template-rows:54px minmax(0,1fr) 50px}
+#leiste.mitheld #held{display:grid;grid-template:12px minmax(0,1fr)/54px minmax(0,1fr);gap:3px 6px}
+#hbild{grid-row:1/3;position:relative;padding:0;overflow:visible}
+#hbild canvas{width:52px;height:52px}
+#hbild.tot canvas{filter:grayscale(1) brightness(.6)}
+#hstufe{position:absolute;right:-4px;bottom:-4px;min-width:21px;padding:1px 3px;border-radius:11px;background:#11151a;border:1px solid var(--rand);font:700 13px/17px Barlow,sans-serif;color:var(--gold)}
+#hbild.punkt{border-color:#fff3b0;box-shadow:0 0 10px var(--gold)}#hbild.punkt::after{content:'+';position:absolute;left:-4px;top:-5px;width:19px;height:19px;border-radius:50%;background:var(--gold);color:#2a1d00;font:700 17px/18px Barlow,sans-serif;text-shadow:none}
+#balken{display:grid;grid-template:9px 3px/minmax(0,1fr) minmax(0,1fr);gap:0 4px}
+#balken p{position:relative;margin:0;background:#0c0a08;border:1px solid #000;overflow:hidden;border-radius:2px}
+#balken i{display:block;height:100%}#blp{background:linear-gradient(#8dff6a,#2f9a22)}#bmana{background:linear-gradient(#7ac0ff,#2456c8)}#bep{background:var(--gold)}
+#balken .ep{grid-column:1/3;border:0}
+#balken span{position:absolute;inset:0;font:700 10px/8px Barlow,sans-serif;text-align:center;text-shadow:0 0 2px #000,0 0 2px #000}
+#faehig{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px}
+#faehig button{position:relative;min-width:0;min-height:0;padding:0;overflow:hidden}
+.z{display:block;width:26px;height:26px;margin:auto;filter:drop-shadow(0 1px 1px #000)}
+#faehig button>i{position:absolute;inset:auto 0 0;height:0;background:#000a}
+#faehig small{position:absolute;right:3px;bottom:0;font:700 12px/15px Barlow,sans-serif}
+#faehig .neu .z{filter:grayscale(1);opacity:.45}#faehig .leer{background:linear-gradient(#28325c,#141a38)}#faehig .leer .z{opacity:.6}
+#faehig .dauer{border-style:dashed}
+#faehig .lern{border-color:#fff3b0;box-shadow:inset 0 0 8px var(--gold)}#faehig .lern small{color:var(--gold);font-size:20px}
+#slots{display:none}
+#sammeln{position:absolute;top:8px;right:8px;z-index:1;font-weight:700;background:linear-gradient(#ffffff33,#0000 45%,#0000004d),linear-gradient(#a06a14,#5c3a08)}
+/* Fenster */
+#fenster{position:fixed;inset:0;display:none;place-items:center;padding:8px;background:#0a0d0aaa;z-index:3}
+#fenster.an{display:grid}
+#fenster>div{display:grid;grid-template-rows:auto auto minmax(0,1fr);width:min(100%,520px);height:min(100%,680px);background:var(--stein);border:2px solid var(--rand);border-radius:8px;box-shadow:0 14px 40px #000c;overflow:hidden}
+#freiter{display:grid;grid-template-columns:.7fr .95fr 1.2fr 1fr .8fr 44px;gap:3px;padding:6px}
+#freiter button{padding:4px 1px;font-weight:600;font-size:15px}#freiter .an{border-color:var(--gold);background:var(--gewaehlt)}
+#fkopf{display:flex;align-items:center;gap:6px;margin:0;padding:2px 12px 6px;border-bottom:1px solid #a87a4255;font-size:14px}#fkopf svg{width:18px;height:18px}#fkopf b{font-size:18px;color:var(--gold);flex:1}
+#finhalt{overflow:auto;padding:8px 12px 14px;overscroll-behavior:contain;touch-action:pan-y}
+#finhalt h2{margin:6px 0 8px;font:700 18px/1.2 Cinzel,serif;color:var(--gold)}
+.gold{color:var(--gold)}
+.werte{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:2px 16px;font-size:14px}.werte li{display:flex;justify-content:space-between;gap:6px;border-bottom:1px solid #ffffff1a;padding:2px 0}
+.zeile{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between;margin:8px 0;font-size:15px}
+.eintrag{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ffffff1f}
+.eintrag p{margin:0;font-size:14px;line-height:1.35}.eintrag small{font-size:13px;opacity:.8}.eintrag button{font-size:17px;min-width:52px}
+.ding{display:grid;place-items:center;width:46px;height:46px;border-radius:6px;border:2px solid var(--s,#5a5045);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--s,#333) 38%,#1a1612),#100d0a)}
+.ding.leer{border-color:#4a4238;background:#12100d}
+.ding[data-fehlt]{opacity:.35}.zut{display:flex;align-items:center;gap:3px}.zut .ding{width:36px;height:36px}.zut .z{width:21px;height:21px}
+.faecher{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:10px}
+.fach{padding:0;min-height:0;aspect-ratio:1;background:none;border-color:transparent;box-shadow:none;opacity:1!important}.fach .ding{width:100%;height:100%}.fach.an{outline:3px solid var(--gold)}
+.info{min-height:120px;padding:8px 10px;background:#0005;border-radius:6px;font-size:15px}.info p{margin:0 0 8px}
+@media(max-width:430px){#freiter button{font-size:13px}}
+@media(max-width:380px){#freiter button{font-size:12px;letter-spacing:-.2px}.zut .ding{width:30px;height:30px}.eintrag{gap:7px}#khelden canvas{width:60px;height:60px}h1{margin-bottom:6px}#karte>div{padding:14px 14px 16px}#karte>div>p{font-size:15px;margin-bottom:14px}}
+@media(max-height:600px) and (max-width:819px){#leiste.mitheld{height:204px;grid-template-rows:50px minmax(0,1fr) 46px;gap:5px;padding:6px 8px}.bau canvas{width:38px;height:38px}}
+@media(min-width:820px) and (min-height:480px){
+#leiste.mitheld{height:auto;grid-template-rows:auto minmax(0,1fr) 66px}
+#leiste.mitheld #held{grid-template:16px 48px auto/70px minmax(0,1fr)}
+#hbild canvas{width:64px;height:64px}#balken{grid-template-rows:12px 4px}#balken span{font-size:11px;line-height:11px}
+#leiste.mitheld #auswahl{grid-auto-rows:112px}#leiste.mitheld .bau canvas{width:68px;height:68px}
+#slots{display:grid;grid-column:1/3;grid-template-columns:repeat(6,minmax(0,1fr));gap:4px;cursor:pointer}#slots .ding{width:100%;height:auto;aspect-ratio:1}
+}
+.tipp{margin:0 0 8px;font-size:14px}
+/* zehn Türme */
+#auswahl{grid-template-columns:repeat(5,minmax(0,1fr));gap:4px}
+.bau{min-height:0;grid-template-columns:auto auto;gap:0 3px;justify-content:center;align-items:center;padding:0 1px}
+.bau canvas{width:35px;height:35px;margin:0}.bau b{display:none}.bau em{font-size:14px;line-height:1.05}
+.bau u{display:flex;align-items:center;text-decoration:none;color:#f0c08a;font-size:12px}.bau u .z{width:12px;height:12px;margin:0 1px 0 0}
+.bau.an u{color:#2a1d00}.holz{color:#f0c08a}button .holz{display:inline-flex;align-items:center;gap:2px}button .holz .z{width:17px;height:17px;margin:0}
+#fkopf #fholz{display:flex;align-items:center;gap:4px;color:#f0c08a}#fkopf .z{width:20px;height:20px;margin:0}
+#leiste.mitheld{height:236px}
+@media(max-width:430px){header{gap:6px;padding:5px 6px}header b{font-size:15px;gap:2px}header b svg{width:15px;height:15px}header button{min-width:40px;padding:4px}}
+@media(max-height:600px) and (max-width:819px){#leiste.mitheld{height:218px}.bau canvas{width:33px;height:33px}}
+@media(min-width:820px) and (min-height:480px){
+#auswahl,#leiste.mitheld #auswahl{grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:minmax(0,76px);grid-template-rows:none;gap:6px}
+.bau,#leiste.mitheld .bau{grid-template:auto auto/auto minmax(0,1fr);justify-content:start;justify-items:start;padding:2px 6px}
+.bau canvas,#leiste.mitheld .bau canvas{grid-row:1/3;width:46px;height:46px}.bau b{display:block;align-self:end;font-size:15px}.bau em{align-self:start;display:flex;gap:6px;font-size:16px}.bau u{font-size:15px}.bau u .z{width:16px;height:16px}
+#leiste.mitheld{height:auto}
+}
+/* Knöpfe über dem Feld */
+#oben{position:absolute;inset:6px 6px auto;display:flex;flex-wrap:wrap;gap:6px;z-index:1;pointer-events:none}#oben>*{pointer-events:auto}#oben>i{flex:1;pointer-events:none}
+#oben #sammeln{position:static}#zurueck,#ganz{background:linear-gradient(#ffffff26,#0000 45%,#00000059),#252d36dd;font-weight:600}
+#lehre{flex:1 0 100%;display:grid;grid-template-columns:auto minmax(0,1fr) auto 44px;gap:8px;align-items:center;padding:7px 8px;border-radius:7px;border:1px solid var(--gold);background:#14181dee;box-shadow:0 4px 14px #0009;justify-self:start;max-width:620px}
+#lehre p{margin:0;font-size:15px;line-height:1.3}#lnr{color:var(--gold);font-weight:700}
+.zeigt{animation:zeigt 1.2s ease-in-out infinite alternate;border-radius:6px}@keyframes zeigt{to{box-shadow:0 0 0 3px var(--gold),0 0 16px var(--gold)}}
+/* Fenster mit Knöpfen */
+#kknoepfe{display:grid;gap:8px}#karte #kknoepfe button{width:100%;font-size:17px;background:var(--knopf)}#karte #kknoepfe button:first-child{font-size:19px;background:linear-gradient(#ffffff40,#0000 45%,#0000004d),linear-gradient(#c23b22,#7a1a10)}
+/* Bauen, Ausbau, Meisterweg */
+.bau{touch-action:none}#bauinfo{display:none}
+#leiste.baut #los{display:none}#leiste.baut #bauinfo{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;padding-left:6px}#btext{margin:0;font-size:13.5px;line-height:1.22;overflow:hidden}#btext b{display:block;font-size:15.5px}
+#turm .arm{opacity:.6}#turm .holz{color:#f0c08a}.holz .z{width:15px;height:15px;margin:0}.preis+.holz,.holz{white-space:nowrap}
+@media(min-width:820px) and (min-height:480px){#btext{font-size:14px}}
+@media(prefers-reduced-motion:reduce){.zeigt{animation:none;box-shadow:0 0 0 3px var(--gold)}}
+#lehre{position:absolute;left:0;right:0;margin:auto;top:calc(var(--buehne,400px) - 12px);transform:translateY(-100%)}
+/* Fähigkeiten groß genug für den Daumen */
+@media(max-width:819px){#leiste.mitheld{height:243px;grid-template-rows:61px minmax(0,1fr) 50px}#hbild canvas{width:58px;height:58px}#leiste.mitheld #held{grid-template-columns:60px minmax(0,1fr)}}
+@media(max-height:600px) and (max-width:819px){#leiste.mitheld{height:229px;grid-template-rows:60px minmax(0,1fr) 46px}}
+/* Sechs Karten, Kartengröße */
+/* Warnung, Übersicht, Durchbruch */
+#warnung{position:absolute;top:var(--zeilen,58px);left:50%;transform:translateX(-50%);width:max-content;max-width:94%;padding:8px 18px;border-radius:6px;border:2px solid var(--gold);background:#11151aee;font:700 clamp(17px,4.6vw,24px)/1.2 Cinzel,'Times New Roman',serif;color:var(--gold);text-align:center;opacity:0;pointer-events:none;z-index:1;transition:opacity .2s}
+#warnung.an{opacity:1}#warnung.rot{border-color:#ff5a3a;color:#ffb8a4}
+#buehne::before{content:'';position:absolute;inset:0;pointer-events:none;z-index:1;opacity:0;box-shadow:inset 0 0 46px 2px #ff2a10}#buehne.leck::before{animation:leck 1.1s ease-out}@keyframes leck{0%{opacity:.8}100%{opacity:0}}
+.ruhig #buehne.leck::before{animation:none;opacity:.35}.ruhig .zeigt{animation:none;box-shadow:0 0 0 3px var(--gold)}
+#uebersicht{position:absolute;left:8px;bottom:8px;width:90px;height:114px;border-radius:5px;border:1px solid var(--rand);background:#11151acc;box-shadow:0 3px 10px #000a;z-index:1;cursor:pointer}
+/* Grafik und Ton */
+/* Handy quer: Leiste neben das Feld statt darunter */
+@media(orientation:landscape) and (max-height:479px) and (min-width:560px){
+main{grid-template:auto minmax(0,1fr)/minmax(0,1fr) clamp(262px,38vw,330px)}
+header{grid-column:1/3;padding:2px 10px}
+#leiste,#leiste.mitheld{height:auto;min-height:0;grid-template-rows:56px minmax(0,1fr) 46px;gap:6px;padding:7px 8px;border-top:0;border-left:2px solid var(--rand)}
+#leiste.mitheld #held{grid-template-columns:56px minmax(0,1fr)}#hbild canvas{width:52px;height:52px}
+#leiste.mitheld #auswahl{grid-auto-rows:minmax(0,1fr)}.bau,#leiste.mitheld .bau{grid-template:auto auto/auto;justify-items:center;align-content:center;gap:1px}.bau canvas,#leiste.mitheld .bau canvas{width:34px;height:34px;grid-row:auto}.bau em{display:flex;gap:4px;font-size:14px}
+#leiste.turm #turm{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:auto minmax(44px,1fr) minmax(44px,1fr);gap:6px}#leiste.turm #turm p,#leiste.turm #turm #tausbau{grid-column:1/3}#leiste.turm #turm #tausbau{grid-row:2}
+}
+
+/* Kerben, runde Ecken und Gestenleiste am Handy */
+main{padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#fenster{padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left))}
+/* Pause, Sprung zur Warnung, Tastenkürzel */
+#buehne.pause::after{box-shadow:inset 0 0 0 4px var(--gold),inset 0 0 60px #000a}
+#warnung.springt.an{pointer-events:auto;cursor:pointer}#warnung.springt::after{content:' Zeigen ›';font-size:.75em;color:#fff}
+#kp{white-space:pre-line}
+@media(hover:hover) and (pointer:fine){.bau,#turm button,#los{position:relative}
+.bau::after,#tausbau::after,#tverkauf::after,#tziel::after,#los::after{position:absolute;right:5px;top:3px;font:700 12px/1 Barlow,sans-serif;color:#fbf1d8b0}
+.bau::after{content:attr(data-taste)}#tausbau::after{content:'U'}#tverkauf::after{content:'X'}#tziel::after{content:'Z'}#los::after{content:'N'}}
+
+/* Entscheidungen: Meisterweg, Heldenbau, Turmbuch */
+#wahl{position:fixed;inset:0;display:none;place-items:center;padding:max(8px,env(safe-area-inset-top)) max(8px,env(safe-area-inset-right)) max(8px,env(safe-area-inset-bottom)) max(8px,env(safe-area-inset-left));background:#0a0d0a99;z-index:4}#wahl.an{display:grid}
+#wahl>div{width:min(100%,760px);max-height:100%;overflow:auto;overscroll-behavior:contain;touch-action:pan-y;padding:12px 12px 0;border-radius:8px;background:var(--stein);border:2px solid var(--rand);box-shadow:inset 0 0 0 4px #0006,0 14px 40px #000c}
+#wt{font-size:clamp(21px,5.6vw,30px);text-align:center;margin:0 0 4px}#wp{margin:0 0 10px;text-align:center;font-size:15px}
+#wzu{position:sticky;bottom:0;display:block;width:calc(100% + 24px);margin:10px -12px 0;border-radius:0;border-width:1px 0 0;font-weight:700}
+#wkarten.zwei{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.wkarte{display:grid;grid-template-rows:auto auto 1fr auto;gap:6px;padding:8px;border-radius:7px;background:#0005;border:1px solid #a87a4266;font-size:14px;line-height:1.35}
+.wkarte canvas{width:min(100%,190px);height:auto;margin:-4px auto -6px;touch-action:auto}.wkarte h2{display:flex;align-items:center;gap:7px;margin:0;font:700 18px/1.1 Cinzel,'Times New Roman',serif;color:var(--gold)}.wkarte h2 .z{margin:0;flex:none}.wkarte h2 small{display:block;font:600 13px/1.2 Barlow,sans-serif;color:#e8dcc0}
+.wkarte p{margin:0 0 6px}.wkarte .rat{color:#ffe9a8;font-weight:600}.wkarte .bund b{color:#9dffb0}.wkarte .schwach b{color:#ffb09a}
+.wkarte ul,#wwerte ul{list-style:none;margin:0;padding:0;font-size:13.5px}.wkarte li,#wwerte li{display:flex;justify-content:space-between;gap:6px;padding:2px 0;border-top:1px solid #ffffff1a}.wkarte li b{text-align:right;white-space:nowrap}.wkarte .neu b{color:var(--gold)}
+.wkarte>button{width:100%;font-weight:700;font-size:16px;line-height:1.25;background:linear-gradient(#ffffff33,#0000 45%,#0000004d),linear-gradient(#3f8a3a,#1f4d20)}.wkarte>button:disabled{background:var(--knopf);font-size:14px}.wkarte .holz,#btext .holz{display:inline-flex;align-items:center;gap:2px}.wkarte button .z{width:17px;height:17px}
+#wkarten.buch nav{display:grid;grid-template-columns:repeat(auto-fit,minmax(76px,1fr));gap:4px;margin-bottom:8px}#wkarten.buch nav button{padding:4px 2px;font-weight:600;font-size:14px}#wkarten.buch .an{border-color:var(--gold);background:var(--gewaehlt)}
+#wkarten.buch section{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}#wkarten.buch section button{padding:2px}#wkarten.buch canvas{width:min(100%,120px);height:auto;margin:auto;pointer-events:none}#wkarten.buch h2{display:flex;align-items:center;gap:6px;margin:8px 0 4px;font:700 16px/1.2 Cinzel,serif;color:var(--gold)}#wkarten.buch h2 .z{margin:0}
+#wwerte{margin-top:8px;padding:8px 10px;background:#0005;border-radius:6px;font-size:14px}#wwerte>b{color:var(--gold);font-size:17px}#wwerte p{margin:3px 0 6px}
+#wkarten.liste p{margin:0 0 8px;padding:8px 10px;background:#0005;border-radius:6px;font-size:15px;line-height:1.4}#wkarten.liste b{color:var(--gold)}
+@media(max-width:480px){.wkarte{padding:7px 6px;font-size:13.5px}.wkarte h2{font-size:16px;gap:5px}.wkarte canvas{width:min(100%,130px)}.wkarte li{flex-wrap:wrap;gap:0 6px}.wkarte li b{white-space:normal}}
+@media(max-height:479px){.wkarte{grid-template:auto 1fr auto/92px minmax(0,1fr);gap:4px 8px}.wkarte canvas{width:92px;grid-row:1/3}.wkarte>button{grid-column:1/3}}
+#hbau small{color:var(--gold)}
+#tinfo small{font-size:12.5px;opacity:.9}#leiste.turm #tinfo{overflow:auto;max-height:100%}
+.warnz{display:inline-flex;align-items:center;gap:3px;margin-left:8px;padding:0 6px;border-radius:9px;background:#0007;font:600 13px/18px Barlow,sans-serif;vertical-align:1px}.warnz .z{width:14px;height:14px;margin:0}
+.vbauten{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:3px 10px;margin-top:5px;color:#ffe9a8}
+.preis .z,.wkarte>button .preis .z{display:inline-block;width:15px;height:15px;margin:0 6px 0 3px;vertical-align:-2px}
+#wkarten:not(:has(.wkarte:nth-child(3))) .wkarte>button{position:sticky;bottom:52px;z-index:1}#wzu{z-index:2;min-height:44px}
+@media(max-height:479px){.wkarte h2 small{display:inline;margin-left:6px}#wt{font-size:20px}}
+.passt{color:#a9d8b0}.passt b{color:#8ee6a0}
+/* Zwei Finger gehören dem Spielfeld. Sonst vergrößert der Browser die ganze Seite und Knöpfe rutschen aus dem Bild. */
+html,body{touch-action:pan-x pan-y;overscroll-behavior:none}
+/* Die Warnung selbst lässt Tipps zum Feld durch, nur „Zeigen“ ist ein Knopf. */
+#warnung.springt.an{pointer-events:none;cursor:auto}#warnung.springt::after{content:none}#warnung button{display:block;margin:6px auto 0;min-height:44px;font:600 15px/1 Barlow,sans-serif;pointer-events:auto}
+
+/* Bauleiste mit zwei Seiten, fünf Fähigkeiten */
+#auswahl{grid-template-columns:repeat(6,minmax(0,1fr));grid-template-rows:repeat(2,minmax(0,1fr))}
+#bmehr{grid-column:6;grid-row:2}#bmehr b,#hbau b,#bkombi b{display:block;font-size:12px;line-height:1.1;text-align:center}#bmehr,#hbau,#bkombi{position:relative;grid-template:auto auto/auto;align-content:center;justify-content:center;justify-items:center;gap:0}#bmehr .z,#hbau .z,#bkombi .z{width:24px;height:24px}#bmehr.zurueck .z{transform:scaleX(-1)}
+#hbau small{position:absolute;right:3px;top:1px;font:700 12px/14px Barlow,sans-serif}#hbau.neu .z{filter:grayscale(1);opacity:.5}#hbau.lern{border-color:#fff3b0;box-shadow:inset 0 0 8px var(--gold)}
+#hbau b{letter-spacing:-.2px}
+#tausbau.lockt{border-color:#fff3b0;box-shadow:inset 0 0 10px var(--gold)}
+@media(max-width:819px){#leiste.mitheld #held{grid-template-columns:52px minmax(0,1fr);gap:3px 5px}#hbild canvas{width:50px;height:50px}#faehig{gap:4px}}
+@media(min-width:820px) and (min-height:480px){#auswahl,#leiste.mitheld #auswahl{grid-template-columns:repeat(2,minmax(0,1fr));grid-template-rows:none}#bmehr{grid-column:auto;grid-row:auto}#bmehr,#hbau,#bkombi,#leiste.mitheld #bmehr,#leiste.mitheld #hbau,#leiste.mitheld #bkombi{grid-template:auto/auto minmax(0,1fr);justify-items:start;align-items:center;gap:8px;padding:2px 12px}#bmehr b,#hbau b,#bkombi b{font-size:15px;align-self:center}#hbau small{right:8px;top:auto;bottom:4px;font-size:14px}#slots{grid-template-columns:repeat(9,minmax(0,1fr))!important;gap:3px}#slots .z{width:70%;height:70%}#slots .ding{border-width:1px}#slots em,#slots u,#slots s{display:none}}
+/* Teile: Aufwertung, Sockel, Schloss, Fluch */
+.ding{position:relative}.ding em{position:absolute;right:1px;top:-2px;font:700 13px/15px Barlow,sans-serif;color:#fff;text-shadow:0 0 3px #000,0 0 3px #000}.ding u{position:absolute;left:2px;bottom:2px;display:flex;gap:2px;text-decoration:none}.ding u i{width:8px;height:8px;border-radius:50%;border:1px solid #fff9;background:#000a}
+.ding s{position:absolute;left:1px;top:1px}.ding s .z{width:13px;height:13px;margin:0}.ding .zwei{position:absolute;inset:0;margin:auto;width:9px;height:9px;translate:7px 6px;border-radius:50%;background:var(--z);box-shadow:0 0 5px var(--z),0 0 0 1px #000a}.verflucht{box-shadow:inset 0 0 9px 1px #ff2a4a}
+.ding.leer{color:#8d8270;align-content:center}.ding.leer small{font:600 11px/1 Barlow,sans-serif}.ding.leer .z{width:20px;height:20px;opacity:.7}
+.umg{color:#9dffb0}.fluch{color:#ff8a9a}#finhalt i{font-style:normal;opacity:.8}
+/* Neun Plätze rund um den Helden */
+.anzug{display:grid;grid-template-columns:minmax(0,196px) minmax(0,1fr);gap:12px;align-items:start}
+.puppe{display:grid;grid-template:repeat(4,56px)/repeat(3,minmax(0,1fr));gap:5px;grid-template-areas:"kopf held waffe" "ruestung held kugel1" "haende held kugel2" "fuesse s2 s1"}
+.puppe canvas{grid-area:held;align-self:center;justify-self:center;width:100%;max-width:74px;height:auto;filter:drop-shadow(0 4px 8px #000)}
+.puppe .fach{aspect-ratio:auto;height:56px}.p0{grid-area:waffe}.p1{grid-area:kopf}.p2{grid-area:ruestung}.p3{grid-area:haende}.p4{grid-area:fuesse}.p5{grid-area:s1}.p6{grid-area:s2}.p7{grid-area:kugel1}.p8{grid-area:kugel2}
+.rechts{display:grid;gap:6px}.rechts button{font-weight:600;font-size:14px;padding:4px}.doppel{display:grid;grid-template-columns:1fr 1fr;gap:4px}.gruen{border-color:#fff3b0;background:linear-gradient(#ffffff33,#0000 45%,#0000004d),linear-gradient(#3f8a3a,#1f4d20)}.doppel .an,.baenke .an{border-color:var(--gold);background:var(--gewaehlt)}
+.kurz,.sets,.diff{list-style:none;margin:0;padding:0;font-size:13.5px}.kurz li,.diff li{display:flex;justify-content:space-between;gap:8px}.sets li{border-left:3px solid var(--s);padding-left:6px;margin-top:4px;line-height:1.25}.sets b{display:block;color:var(--s)}.sets span,.satz span{display:block;opacity:.55}.sets .gilt,.satz .gilt{opacity:1}
+.satz b{color:var(--s)}.satz{display:inline-block;opacity:1!important}
+.lagerkopf{display:grid;grid-template-columns:minmax(0,1fr) auto auto;gap:6px;align-items:center;margin:8px 0 6px}.lagerkopf h2{margin:0!important;font-size:16px!important}
+select{font:600 14px/1.2 Barlow,sans-serif;color:inherit;min-height:44px;max-width:112px;padding:4px 6px;border:1px solid var(--rand);border-radius:5px;background:#252d36}
+.nichts{grid-column:1/-1;margin:6px 0;font-size:14px}.fach.getragen .ding{outline:2px solid #ffd24a88;outline-offset:-1px}
+.info.fest{position:sticky;bottom:-14px;z-index:1;min-height:0;margin:8px -12px 0;padding:8px 12px;border-radius:0;border-top:1px solid var(--rand);background:#1a2026f7;font-size:14px;line-height:1.35}.info.fest .zeile{margin:6px 0 0;gap:6px;justify-content:flex-start}.info.fest .zeile button{flex:1 1 auto;font-size:14px;font-weight:600;padding:4px 7px}.info.fest .ding{float:left;margin-right:8px}
+[data-s=schmiede] .info.fest{position:static;margin:4px 0;border:0;border-radius:6px;background:#0005}
+.vgl{margin-top:5px;font-size:13.5px}.vgl small{opacity:.8}.diff{display:flex;flex-wrap:wrap;gap:2px 12px}.diff b{margin-left:4px}.gut b{color:#7dff8a}.schlecht b{color:#ff8a78}.eintrag .vgl{grid-column:1/-1;margin:-4px 0 0 56px}
+.baenke{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin-bottom:8px}.baenke button{padding:4px 1px;font-weight:600;font-size:14px}
+.fehlt{display:block;color:#ffc89a}.eintrag .diff{font-size:13px}.eintrag button .z,.info button .z{display:inline-block;width:17px;height:17px;margin:0 0 0 2px;vertical-align:-3px}.eintrag button .gold,.eintrag button .spl{display:block;white-space:nowrap}.info button .spl{margin-left:6px}.spl{color:#bfe6ff;font-weight:700}.tat button{font-size:15px;min-width:62px}
+.meister{margin:0 0 10px;padding:8px 10px;border:1px solid var(--gold);border-radius:6px;background:#0005}.eintrag.zwei{grid-template-columns:minmax(0,1fr) auto}
+#fkopf #fsplitter{display:flex;align-items:center;gap:4px;color:#bfe6ff;flex:none}
+#fenster>div{position:relative}#fmeldung{position:absolute;left:50%;top:54px;transform:translateX(-50%);width:max-content;max-width:92%;padding:7px 14px;border-radius:5px;border:1px solid var(--gold);background:#11151af5;font-weight:600;text-align:center;opacity:0;pointer-events:none;transition:opacity .2s;z-index:2}#fmeldung.an{opacity:1}
+#wkarten.zwei>.breit{grid-column:1/-1;min-height:44px}#wkarten small{font-weight:400}.ahnenwahl{display:flex;align-items:center;gap:8px;font-weight:700}#wkarten .ahnenwahl select{flex:1;width:100%;max-width:none;min-width:0;min-height:44px;padding:4px 8px;font:600 16px Barlow,sans-serif;color:inherit;background:var(--stein);border:1px solid var(--gold);border-radius:6px}.ahnenwahl option{color:#fff;background:#2b2a26}.wkarte .gabe b{color:var(--gold)}.wkarte summary{line-height:44px;cursor:pointer;color:var(--gold);font-weight:700}
+#wkarten.eins{display:grid;max-width:380px;margin:auto}#wkarten.buch section.eins{grid-template-columns:minmax(0,200px);justify-content:center}#wkarten.buch section.mehr{margin-top:5px}.kombitext{margin:4px 0 8px;font-size:14px}#wkarten.buch nav+h2{margin-top:0}
+@media(max-width:380px){.anzug{gap:8px;grid-template-columns:minmax(0,176px) minmax(0,1fr)}.baenke button{font-size:12.5px}select{max-width:98px;font-size:13px}.eintrag .vgl{margin-left:0}}
+@media(orientation:landscape) and (max-height:479px) and (min-width:560px){#auswahl,#leiste.mitheld #auswahl{grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(3,minmax(0,1fr))}#bmehr{grid-column:4;grid-row:3}}
+@media(max-width:430px){header{gap:5px;padding:5px 4px}header button{min-width:44px;padding:4px}#hbau b,#bmehr b,#bkombi b{font-size:11px;letter-spacing:-.4px}}
+@media(max-width:400px){.bau canvas{width:29px;height:29px}.bau em{font-size:13.5px}.bau u{font-size:11.5px}.bau u .z{width:10px;height:10px;margin:0}.bau{gap:0 1px;padding:0}.baenke button{font-size:12px;letter-spacing:-.2px}}
+@media(max-width:400px){header{gap:4px}header b{font-size:14px;letter-spacing:-.3px}header b svg{width:14px;height:14px}}
+#warnung button{animation:wfrei .6s step-end}@keyframes wfrei{from{pointer-events:none}to{pointer-events:auto}}
+@media(min-width:900px){.bau b{letter-spacing:-.4px}}
+
+/* Gemalte Bilder: sie bringen Licht und Schatten selbst mit */
+.z{width:30px;height:30px;filter:none;background:center/contain no-repeat}
+header b .z{width:23px;height:23px;margin:-3px 0}#fkopf>.z,#fkopf b .z{width:24px;height:24px;flex:none}
+#faehig .z{width:min(100%,44px);height:min(100%,44px)}#faehig span{display:grid;height:100%;place-items:center}
+.ding .z{width:86%;height:86%}.ding s .z{width:16px;height:16px}.ding.leer .z{width:26px;height:26px;opacity:.4;filter:grayscale(1)}.zut .ding .z{width:86%;height:86%}
+.ding{background:radial-gradient(circle at 34% 26%,color-mix(in srgb,var(--s,#333) 62%,#2a2420),color-mix(in srgb,var(--s,#333) 16%,#0b0908) 78%);box-shadow:inset 0 0 0 1px #0009,inset 0 2px 3px #ffffff2e,inset 0 -4px 7px #0009}.verflucht{box-shadow:inset 0 0 9px 1px #ff2a4a}.ding.leer{background:#12100d;box-shadow:inset 0 2px 6px #000}
+.warnz .z{width:19px;height:19px}#bmehr .z,#hbau .z,#bkombi .z{width:30px;height:30px}.holz .z,button .holz .z{width:19px;height:19px}.preis .z,.wkarte>button .preis .z{width:18px;height:18px}.bau u .z{width:15px;height:15px}.eintrag button .z,.info button .z{width:20px;height:20px}.wkarte h2 .z{width:36px;height:36px}
+/* Pause und Tempo sitzen beim Daumen, oben bleibt nur das Menü */
+#steuer{display:grid;grid-template-columns:50px 50px minmax(0,1fr);gap:6px}#steuer>*{height:100%}#leiste.baut #steuer{display:none}#tempo{font-size:18px;padding:0}#pause svg{width:26px;height:26px}
+/* Zustände auf einen Blick: gesperrt grau mit Stufe, zu teuer dunkel mit rotem Preis, bereit hell, gewählt mit Haken */
+.bau.arm{opacity:1;background:linear-gradient(#0000,#0006),linear-gradient(#2a3037,#191e24);border-color:#6b5236}.bau.arm canvas{filter:grayscale(.75) brightness(.62)}.bau.arm em{color:#ff9d88}
+.bau.an{position:relative}.bau.an::before{content:'✓';position:absolute;left:2px;top:1px;width:17px;height:17px;border-radius:50%;background:var(--gold);color:#2a1d00;font:700 13px/17px Barlow,sans-serif;text-shadow:none;text-align:center;z-index:1}
+#faehig .neu .z{opacity:.5}#faehig .bereit{border-color:#ffe08a;background:linear-gradient(#ffffff3d,#0000 50%,#00000040),linear-gradient(#5c6b7a,#2c3642)}#faehig .leer .z{opacity:.45;filter:grayscale(.5)}#faehig .dauer{border-style:dashed}
+#faehig small{right:2px;bottom:0;padding:0 2px;border-radius:3px;background:#000b;font-size:12px}#faehig small:empty{display:none}#faehig .lern small{background:none}#faehig .laedt small{inset:0;display:grid;place-items:center;background:none;font-size:20px;text-shadow:0 0 4px #000,0 0 4px #000}#faehig .leer small{left:0;right:0;text-align:center;color:#a8d0ff}
+#hbau.neu .z{filter:none;opacity:.75}
+/* Lebensbalken groß genug zum Lesen */
+#balken{grid-template-rows:14px 3px}#balken span{font-size:12px;line-height:12px}@media(max-width:819px){#leiste.mitheld #held{grid-template-rows:18px minmax(0,1fr)}}
+.ding.leer small,#hbau b,#bmehr b,#bkombi b,.bau u{font-size:12px!important}
+/* Erklärung beim langen Drücken */
+#erklaerung{position:fixed;left:8px;top:8px;width:max-content;max-width:min(330px,calc(100% - 16px));padding:9px 13px 10px;border-radius:7px;border:1px solid var(--gold);background:#14181df5;box-shadow:0 8px 26px #000c;font-size:15px;line-height:1.35;pointer-events:none;visibility:hidden;z-index:9}#erklaerung.an{visibility:visible}
+#erklaerung>b{display:block;font-size:17px;color:var(--gold)}#erklaerung small{display:block;margin-top:3px;font-size:13px;color:#d8cdb4}#erklaerung .fehlt{color:#ff9d88}#erklaerung i{font-style:normal;opacity:.8}
+@media(max-width:819px){#leiste.mitheld{height:252px;grid-template-rows:66px minmax(0,1fr) 52px}}
+@media(max-height:600px) and (max-width:819px){#leiste.mitheld{height:236px;grid-template-rows:64px minmax(0,1fr) 46px}}
+@media(orientation:landscape) and (max-height:479px) and (min-width:560px){#leiste,#leiste.mitheld{height:auto;grid-template-rows:62px minmax(0,1fr) 46px}}
+@media(max-width:400px){header b .z{width:20px;height:20px}header b{font-size:15px}.bau u .z{width:13px;height:13px}}
+/* Held in Not */
+#balken.not .lp{box-shadow:0 0 0 2px #ff5a3a,0 0 10px #ff3a1a}#balken.not #blp{background:linear-gradient(#ff9a7a,#c22a12)}
+/* Wagnis, Segen, Bestmarke */
+#wagnis{display:flex;align-items:center;gap:7px;padding:3px 10px 3px 6px;font-weight:700;font-size:15px;line-height:1.15;text-align:left;background:linear-gradient(#ffffff26,#0000 45%,#00000059),#252d36e8}#wagnis .z{width:36px;height:36px;margin:0;flex:none}#wagnis small{display:block;font-size:13px;font-weight:600;color:var(--gold)}#wagnis.an{border-color:#fff3b0;background:linear-gradient(#ffffff33,#0000 45%,#0000004d),linear-gradient(#a04a1a,#5c2208)}
+#karte #kknoepfe .mitbild{display:flex;align-items:center;gap:12px;text-align:left;padding:8px 12px;background:var(--knopf);font-size:18px}.mitbild .z{width:48px;height:48px;margin:0;flex:none}.mitbild small{display:block;font-size:14.5px;font-weight:500}
+.best{display:block;margin-top:4px;color:var(--gold)}
+#faehig .lern small{line-height:14px}#los{overflow:hidden}
+@media(max-width:819px){#los small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}}
+@media(max-width:400px){#los{font-size:16px;padding:2px 3px}#los .warnz{margin-left:3px;padding:0 4px;font-size:12px}#los .warnz .z{width:16px;height:16px}}
+@media(min-width:820px) and (min-height:480px){#leiste.mitheld #held{grid-template:18px 44px 48px/66px minmax(0,1fr);gap:4px 6px}#leiste.mitheld #slots{grid-column:2;grid-row:2;align-content:center}#leiste.mitheld #faehig{grid-column:1/3;grid-row:3;gap:5px}#steuer{grid-template-columns:52px 52px minmax(0,1fr)}#los{font-size:16px;padding:2px 4px}#los .warnz{margin-left:4px}#los small{font-size:13px;line-height:1.15;display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}#los::after{content:none}}
+/* Handy quer: Fähigkeiten auch hier groß genug für den Daumen */
+@media(orientation:landscape) and (max-height:479px) and (min-width:560px){main{grid-template-columns:minmax(0,1fr) clamp(300px,45vw,390px)}#leiste,#leiste.mitheld{grid-template-rows:68px minmax(0,1fr) 46px;gap:5px;padding:5px 7px}#leiste.mitheld #held{grid-template:16px minmax(0,1fr)/46px minmax(0,1fr);gap:3px 4px}#hbild canvas{width:44px;height:44px}#faehig{gap:3px}#steuer{grid-template-columns:46px 46px minmax(0,1fr)}#los{font-size:15px;padding:0 4px}#los small{font-size:12.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#los .warnz{margin-left:3px;padding:0 4px;font-size:12px}}
+/* Mana, Sockel, mehrere zerlegen */
+#balken .knapp{box-shadow:0 0 0 1px #6ab0ff,0 0 7px #3a86ff}#faehig .leer small{color:#a8d4ff}#faehig .leer small::before{content:'';display:inline-block;width:7px;height:7px;margin-right:3px;border-radius:50% 0 50% 50%;background:#5aaaff;transform:rotate(-45deg);vertical-align:1px}
+.werk{margin:0 0 8px;justify-content:flex-start}.werk:empty{display:none}.werk button{flex:1 1 auto;font-size:14.5px;font-weight:600}
+.fach.weg{outline:3px solid #8fd8ff}.fach.weg .ding{filter:brightness(.7)}.fach.weg::after{content:'✓';position:absolute;inset:0;display:grid;place-items:center;font:700 26px/1 Barlow,sans-serif;color:#cdefff;text-shadow:0 0 5px #000,0 0 3px #000}.fach{position:relative}
+.sockelreihe{display:flex;flex-wrap:wrap;gap:6px;margin:7px 0}.sockel{flex:1 1 124px;min-width:0;display:flex;align-items:center;gap:7px;padding:3px 7px 3px 4px;text-align:left;line-height:1.15}.sockel .ding,.runenwahl .ding{flex:none;width:34px;height:34px}.sockel .ding.leer{font:700 20px/1 Barlow,sans-serif;color:#d8c9a8}.sockel small,.runenwahl small{display:block;font-size:12.5px;font-weight:500}.sockel.an{border-color:#fff3b0;box-shadow:inset 0 0 8px var(--gold)}
+.runenwahl{display:grid;grid-template-columns:1fr 1fr;gap:6px;max-height:min(230px,34vh);overflow:auto}.runenwahl button{display:flex;align-items:center;gap:8px;padding:4px 7px 4px 4px;text-align:left;font-size:14.5px;line-height:1.15}.runenwahl .raus{grid-column:1/-1;justify-content:center;min-height:44px}.runenwahl p{grid-column:1/-1;margin:4px 0}
+.taten{display:grid;gap:5px}.taten button{font-size:14.5px;font-weight:600;padding:4px 8px;white-space:nowrap}.eintrag .taten .spl{display:inline}.fund{display:flex;flex-wrap:wrap;align-items:center;gap:8px}.fund select{max-width:none}
+.eintrag.rune{align-items:center}
+.spl .z{display:inline-block;width:18px;height:18px;margin:0 0 0 2px;vertical-align:-3px}.info small{font-size:12.5px}.runenwahl .ding,.sockel .ding{width:38px;height:38px}.runenwahl b{display:block;font-size:14px}
+.eintrag.rune{grid-template-columns:auto minmax(0,1fr)}.rune .taten{grid-column:1/-1;display:flex;flex-wrap:wrap;justify-content:flex-end}.rune .taten:empty{display:none}
+
+/* Leistungsanzeige */
+#messung { white-space: pre-line; line-height: 1.35; position: absolute; left: 8px; top: 62px; z-index: 0; padding: 3px 8px; border-radius: 6px; background: #10141ccc; color: #e8edf5; font-size: 12.5px; font-variant-numeric: tabular-nums; pointer-events: none; }
+#messung[hidden], #messung:empty { display: none; }
+/* Relikte, Rezeptgruppen und Angebot */
+.rplaetze{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:8px 0 12px}.rplatz{display:grid;justify-items:center;gap:4px;padding:8px 4px;min-height:96px}.rplatz.an{outline:3px solid var(--gold)}.rplatz small{font-size:13px;line-height:1.15}
+.ding.relikt{border-radius:50%}.rezept.gilt{background:#ffd24a24}.knapp-rezept{display:flex;align-items:center;gap:8px;padding:5px 0;border-top:1px solid #ffffff1f;font-size:14px}.knapp-rezept .ding{width:32px;height:32px;flex:none}.knapp-rezept .z{width:20px;height:20px}.knapp-rezept small{font-size:13px;opacity:.8}
+/* Edelsteine und Meisterkraft */
+.stein{position:relative;display:inline-grid;place-items:center;width:44px;height:44px;font-style:normal}.stein .z{width:36px;height:36px}.stein u{position:absolute;bottom:-3px;left:0;right:0;text-align:center;font:700 15px/10px Barlow,sans-serif;letter-spacing:1px;text-decoration:none;color:#fff3b0;text-shadow:0 1px 2px #000}
+.stein.leer{width:26px;height:26px;border:2px dashed #ffffff66;border-radius:6px;transform:rotate(45deg) scale(.72)}#tstein .fach{display:flex;justify-content:center;align-items:center;gap:3px;min-height:26px}#tstein .fach .stein{width:26px;height:26px}#tstein .fach .stein .z{width:25px;height:25px}#tstein .fach .stein u{font-size:11px;bottom:-5px}
+#turm.mitstein{grid-template-columns:minmax(0,1.25fr) repeat(4,minmax(0,.92fr))}#tinfo .kraft{color:#ffe9a0;opacity:1}
+#wkarten .faecher{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:8px}#wkarten .faecher button{display:grid;justify-items:center;align-content:center;gap:6px;min-height:92px;font-weight:600}#wkarten .faecher .an{outline:3px solid var(--gold)}#wkarten .faecher small{font-size:14px}#wkarten .faecher button:only-child{grid-column:1/3}
+#wkarten.steine>button{width:100%;min-height:48px;margin-bottom:8px}#wkarten.steine .taten button{min-height:46px}#wkarten.steine h2{margin:8px 0 4px}
+@media(max-width:819px){#turm.mitstein{gap:4px}#turm.mitstein button{font-size:12.5px;padding:3px 1px}#turm.mitstein #tinfo{font-size:13px}}
+@media(min-width:820px) and (min-height:480px){#turm.mitstein{grid-template-columns:minmax(0,1fr)}}
+@media(orientation:landscape) and (max-height:479px) and (min-width:560px){#leiste.turm #turm.mitstein{grid-template-columns:repeat(3,minmax(0,1fr))}#leiste.turm #turm.mitstein p,#leiste.turm #turm.mitstein #tausbau{grid-column:1/4}}
+#turm button small{font-size:12.5px}#tstein .fach .stein u{font-size:12.5px}#turm.mitstein button{overflow:hidden}
+@media(max-width:380px){#turm.mitstein button{font-size:12px;letter-spacing:-.2px}}
+#tstein{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:4px}#tstein[hidden]{display:none}#tstein br{display:none}
+@media(max-width:819px){#turm.mitstein #tinfo b{font-size:14px;line-height:1.1;overflow-wrap:anywhere;hyphens:auto}}
+
+#zweiter{position:relative;order:-1}#zweiter[hidden]{display:none}#zweiter.bild{width:56px;height:56px;padding:0;overflow:visible;background:#252d36dd}#zweiter.bild canvas{width:52px;height:52px;display:block;margin:auto}#zweiter canvas[hidden]{display:none}
+#zweiter.bild span{position:absolute;right:-3px;top:-4px;min-width:20px;padding:0 4px;border-radius:9px;background:#0c0a08;border:1px solid var(--rand);font:700 13px/17px Barlow,sans-serif;text-align:center}#zweiter i{display:none}#zweiter.bild i{display:block;position:absolute;left:3px;right:3px;bottom:2px;height:5px;background:#0c0a08;border-radius:2px;overflow:hidden}#zweiter i u{display:block;height:100%;background:linear-gradient(#8dff6a,#2f9a22)}
+#zweiter.tot canvas{filter:grayscale(1) brightness(.6)}#zweiter.punkt{border-color:#fff3b0;box-shadow:0 0 10px var(--gold)}
+#zweiter.angebot{padding:3px 10px 3px 6px;background:linear-gradient(#ffffff33,#0000 45%,#0000004d),linear-gradient(#a06a14,#5c3a08)}#zweiter.angebot span{display:flex;align-items:center;gap:6px;text-align:left;font-size:15px;line-height:1.15}#zweiter.angebot .z{width:32px;height:32px;margin:0;flex:none}#zweiter.angebot small{display:block;font-size:13px;font-weight:600;color:#ffe9a0}
+.heldenwahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;margin-bottom:8px}.heldenwahl button{min-height:46px;font-weight:700;line-height:1.15}.heldenwahl small{display:block;font-size:13px;font-weight:600;opacity:.9}.heldenwahl .an{border-color:var(--gold);background:var(--gewaehlt)}
+@media(max-width:819px){#los:has(.warnz+.warnz) small{display:none}}
+@media(max-width:430px){#los:has(.warnz){font-size:15px;line-height:1.1;padding:2px 3px}#los:has(.warnz) small{font-size:12.5px;line-height:1.1}#los .warnz{line-height:16px;padding:0 4px;margin-left:4px;font-size:12px}#los .warnz .z{width:15px;height:15px}}
+#wkarten:has(>:nth-child(5)) .wkarte>button{position:static}
+#mtext{display:block;width:100%;height:92px;margin:0 0 14px;padding:8px;border:1px solid var(--rand);border-radius:6px;background:#0008;color:var(--schrift);font:500 16px/1.3 ui-monospace,monospace;resize:none;user-select:text;-webkit-user-select:text;overflow-wrap:anywhere}#vmit{display:block;width:100%;margin:14px 0 4px;font-size:15px}
+
+/* ---------- Obere Leiste: alle Vorräte, auch neben der Handykamera ---------- */
+:root{--kopf:44px;--loch:0px}
+main{grid-template-rows:var(--kopf) minmax(0,1fr) auto;padding-top:0}
+header{height:var(--kopf);padding-top:0;padding-bottom:0;box-sizing:border-box}
+header b{cursor:pointer;border-radius:5px}header b:focus-visible{outline:2px solid var(--gold)}
+header>i{flex:1}
+@media(max-width:819px) and (orientation:portrait){
+/* Zeigt Android seine Leisten (unten ist dann Rand), rücken die Symbole unter die Uhrzeit. */
+:root{--kopf:max(46px,calc(env(safe-area-inset-top) + 3px),min(calc(env(safe-area-inset-top)/2 + 55px),calc(env(safe-area-inset-top) * 9),calc(env(safe-area-inset-bottom) * 9)));--loch:min(54px,calc(env(safe-area-inset-top) * 9))}
+header{display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) var(--loch) repeat(4,minmax(0,1fr));gap:0;padding:0 8px;align-items:end}
+header b{flex-direction:column;justify-content:flex-end;gap:0;height:43px;padding-bottom:3px;box-sizing:border-box;font-size:15px;letter-spacing:-.2px}
+header b .z{width:23px;height:23px;margin:0 0 -1px}
+header button{min-width:0;width:100%;height:42px;min-height:0;padding:0;margin-bottom:1px;justify-self:end;max-width:46px}
+}
+@media(min-width:820px){main{grid-template-rows:var(--kopf) minmax(0,1fr)}}
+@media(orientation:landscape) and (max-height:479px){:root{--kopf:38px}main{grid-template-rows:var(--kopf) minmax(0,1fr);padding-left:0}header{gap:9px;padding-left:max(10px,env(safe-area-inset-left))}header button{min-height:0;height:34px}#oben{left:max(6px,env(safe-area-inset-left))}#trupp,#uebersicht{margin-left:env(safe-area-inset-left)}}
+
+/* ---------- Heldenfenster: beginnt unter der Leiste und nutzt die ganze Höhe ---------- */
+#fenster{top:var(--kopf);padding:0}#fenster>div{grid-template-rows:auto minmax(0,1fr);height:min(100%,820px)}
+@media(max-width:819px){#fenster>div{width:100%;max-width:none;height:100%;border-width:0;border-radius:0;box-sizing:border-box;padding-bottom:env(safe-area-inset-bottom)}}
+#wahl{top:var(--kopf);padding-top:8px}
+#freiter{grid-template-columns:repeat(6,minmax(0,1fr)) 40px;gap:3px;padding:5px}
+#freiter button{display:grid;justify-items:center;align-content:center;gap:0;min-height:50px;padding:2px 0;font-size:13px;line-height:1.1;letter-spacing:-.1px}#freiter .z{width:26px;height:26px;margin:0}#freiter #fzu{font-size:18px}
+@media(max-width:380px){#freiter button{font-size:12px;letter-spacing:-.3px}}
+.heldenwahl button{display:flex;align-items:center;justify-content:center;gap:8px;padding:2px 6px;text-align:left}.heldenwahl canvas{width:44px;height:44px;flex:none}
+.filter{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px;margin:0 0 7px}.filter button{display:grid;place-items:center;padding:0;min-width:0;min-height:42px}.filter .z{width:27px;height:27px;margin:0}.filter .an{border-color:var(--gold);background:var(--gewaehlt)}
+.lagerkopf{grid-template-columns:minmax(0,1fr) auto}
+.besser{position:absolute;right:1px;top:1px;width:0;height:0;border:8px solid transparent;border-top:0;border-bottom:11px solid #5aff6a;filter:drop-shadow(0 0 2px #000) drop-shadow(0 0 1px #000)}.besser.fremd{border-bottom-color:#6ab8ff}
+.zweier{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}.zweier .splitter{display:inline-flex;align-items:center;gap:2px;color:#bfe6ff}.zweier .z{width:20px;height:20px;margin:0}
+.steinarten{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:5px;margin-bottom:8px}.steinarten button{display:grid;place-items:center;min-height:50px;padding:0}.steinarten .an{outline:3px solid var(--gold)}
+.steinturm{display:flex;align-items:center;gap:8px;width:100%;min-height:46px;margin-bottom:5px;text-align:left;font-weight:600}.steinturm span:first-child{flex:1}
+
+/* ---------- Heldenbilder und Befehle am Feldrand ---------- */
+#trupp{position:absolute;left:6px;bottom:6px;display:flex;gap:5px;align-items:flex-end;z-index:2}#trupp[hidden],#trupp [hidden]{display:none}
+#trupp>button{position:relative;width:56px;height:56px;min-height:0;padding:0;overflow:visible;background:#252d36dd;font-size:13px;font-weight:700}
+#trupp canvas{width:50px;height:50px;display:block;margin:auto}
+#trupp0 span,#trupp1 span{position:absolute;right:-3px;top:-5px;min-width:20px;padding:0 4px;border-radius:9px;background:#0c0a08;border:1px solid var(--rand);font:700 13px/17px Barlow,sans-serif;text-align:center}
+#trupp0 i,#trupp1 i{position:absolute;left:3px;right:3px;bottom:2px;height:6px;background:#0c0a08;border-radius:2px;overflow:hidden}#trupp u{display:block;height:100%;background:linear-gradient(#7aff7a,#2a9a3a)}
+#trupp>button.an{border:3px solid #ffe27a;background:#4a3a10ee;box-shadow:0 0 12px #ffd24a99}#trupp0:not(.an) canvas,#trupp1:not(.an) canvas{opacity:.75}
+#trupp .tot canvas{filter:grayscale(1) brightness(.6)}#trupp .punkt span{background:#7a5a00;border-color:#fff3b0}
+#trupp #befehl{display:grid;justify-items:center;align-content:center;gap:0;width:66px;font-size:12.5px;line-height:1.1}#befehl .z{width:30px;height:30px;margin:0}#befehl b{font-weight:700}#trupp.waehlt #befehl{border-color:#ff9a7a}
+#befehle{position:absolute;left:0;bottom:62px;display:grid;gap:5px;width:min(300px,calc(100vw - 14px));padding:6px;background:#11151af2;border:1px solid var(--rand);border-radius:7px}#befehle button{display:flex;align-items:center;gap:9px;padding:5px 9px;text-align:left}#befehle .z{width:34px;height:34px;margin:0;flex:none}#befehle small{display:block;font-size:13.5px;font-weight:500;line-height:1.2}
+#buehne:has(#trupp:not([hidden])) #uebersicht{bottom:calc(var(--fuss) + 64px)}
+
+/* ---------- Fähigkeiten von Gegenständen am rechten Feldrand ---------- */
+#kraefte{position:absolute;right:6px;bottom:calc(var(--fuss) + var(--reihe));display:flex;flex-wrap:wrap-reverse;flex-direction:column;align-content:flex-end;gap:5px;max-height:calc(100% - 130px);z-index:2;pointer-events:none}
+#kraefte button{position:relative;width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;overflow:hidden;border-color:var(--s);background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--s) 40%,#1a1612),#100d0aee);pointer-events:auto}
+#kraefte .z{width:38px;height:38px;margin:0}#kraefte i{position:absolute;left:0;right:0;bottom:0;height:0;background:#05070acc}#kraefte .laedt .z{filter:brightness(.7)}
+#kraefte .legende{border-width:2px;box-shadow:0 0 0 1px #1a1008,0 0 9px color-mix(in srgb,var(--s) 55%,transparent)}#kraefte .zielt{outline:3px solid #fff;outline-offset:1px}#kraefte .wirkt{box-shadow:0 0 0 2px var(--s),0 0 14px var(--s)}
+#kraefte small{position:absolute;inset:0;display:grid;place-items:center;font:700 19px/1 Barlow,sans-serif;text-shadow:0 0 4px #000,0 0 3px #000}
+.kraftzeile{color:#ffe6a0}
+/* Fremde Fähigkeiten: runde Knöpfe links neben den Kräften der Gegenstände */
+#fremde{position:absolute;right:64px;bottom:calc(var(--fuss) + var(--reihe));display:flex;flex-direction:column-reverse;gap:5px;z-index:2;pointer-events:none}#fremde button{position:relative;width:52px;height:52px;min-height:0;padding:0;display:grid;place-items:center;overflow:hidden;border-radius:50%;border:2px solid #c8a8ff;background:radial-gradient(circle at 50% 35%,color-mix(in srgb,var(--s) 40%,#1a1612),#100d0aee);pointer-events:auto}
+#kraefte:empty+#fremde{right:6px}#fremde .z{width:34px;height:34px;margin:0}#fremde i{position:absolute;left:0;right:0;bottom:0;height:0;background:#05070acc}#fremde .laedt .z,#fremde .leer .z{filter:brightness(.6)}#fremde small{position:absolute;inset:0;display:grid;place-items:center;font:700 17px/1 Barlow,sans-serif;text-shadow:0 0 4px #000,0 0 3px #000}
+#wkarten.drei{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}@media(max-width:599px){#wkarten.drei{grid-template-columns:1fr}#wkarten.drei .wkarte{display:grid;grid-template-columns:84px 1fr;column-gap:10px;align-items:center}#wkarten.drei .wkarte canvas{width:84px;height:84px;grid-row:1/3}#wkarten.drei .wkarte h2{margin:0}#wkarten.drei .wkarte>button{grid-column:1/3}}
+.eintrag.gelernt>p{grid-column:2/-1}
+
+/* ---------- Heldenzeilen, Filter und eingeklappte Texte ---------- */
+.werkteil{padding:7px 0 8px;border-top:1px solid #ffffff24}.werkteil.ziel{border-left:3px solid var(--gold);padding-left:7px}
+.klappe{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:9px;align-items:center;width:100%;min-height:50px;padding:0;text-align:left;background:none;border:0;box-shadow:none;font-weight:600}.klappe small{display:block;font-size:13px;font-weight:500;line-height:1.25;opacity:.85}.klappe u{color:#ffc89a;text-decoration:none}.klappe .zut{gap:4px}.klappe .zut .ding{width:34px;height:34px}
+.warenkopf{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center}.warenkopf>button:last-child{min-width:58px;font-size:17px}
+.mehrtext{margin:4px 0 6px;font-size:14px;line-height:1.35}.werkpreis{margin:4px 0;font-size:14px}.werkpreis .z{display:inline-block;width:17px;height:17px;vertical-align:-3px;margin:0 0 0 2px}p.fehlt{margin:4px 0;font-size:13.5px;line-height:1.35}.hilftwem{margin:4px 0;font-size:14px}.ja{color:#7dff8a}
+.fuerwen{display:grid;gap:5px;margin:5px 0}.fuer{display:grid;grid-template-columns:auto minmax(0,1fr);gap:9px;align-items:center;width:100%;min-height:50px;padding:3px 9px 3px 4px;text-align:left;font-size:15px;line-height:1.2;border-left:5px solid #8d8a80}.fuer .kopf{width:42px;height:42px}.fuer em{font-style:normal;font-weight:700;color:#cfcabd}.fuer small{display:block;font-size:13px;font-weight:500;line-height:1.3;opacity:.95}
+.fuer.besser{position:static;width:100%;height:auto;filter:none;border:1px solid var(--rand);border-left:5px solid #5adc66}.fuer.besser em{color:#7dff8a}.fuer.schlechter{border-left-color:#e0604e}.fuer.schlechter em{color:#ff8a78}.fuer.anders{border-left-color:#6ab8ff}.fuer.anders em{color:#9ad0ff}.fuer:disabled{opacity:.72}
+.hilft{display:flex;gap:4px;margin:0 0 8px}.hilft button{flex:1 1 0;min-width:0;padding:3px 2px;font-size:13.5px;font-weight:600;line-height:1.15;overflow-wrap:anywhere}.hilft small{display:block;font-size:13px;opacity:.85}.hilft .an,.zeile.klein .an{border-color:var(--gold);background:var(--gewaehlt)}
+.buchsuche{width:100%;min-height:44px;margin:0 0 8px;padding:6px 12px;border:1px solid var(--rand);border-radius:8px;background:#0f1418;color:inherit;font:500 16px/1.2 Barlow,sans-serif}.buchwahl{display:grid;grid-template-columns:repeat(auto-fit,minmax(135px,1fr));gap:6px;margin:0 0 8px}.buchwahl select{min-width:0;max-width:none;width:100%;margin:0;min-height:42px;font-size:14px}.buchwahl .an{border-color:var(--gold)}
+.klappe .zut em{font-style:normal;font-size:12.5px;font-weight:600;color:#ffc89a;white-space:nowrap}.klappe .zut em.ja{color:#7dff8a}.klappe .zut{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;max-width:92px}.klappe .zut em{flex-basis:100%;text-align:right}.warenkopf>.stern:last-child{min-width:44px;min-height:44px;padding:4px}.stern .z{width:26px;height:26px;margin:0 auto;display:block}
+.werkteil h3{margin:8px 0 4px;font-size:14px;font-weight:700;color:#cdbf9f}.verweise{display:grid;grid-template-columns:repeat(auto-fill,minmax(165px,1fr));gap:5px}.verweis{display:grid;grid-template-columns:auto minmax(0,1fr);gap:7px;align-items:center;min-height:46px;padding:3px 7px 3px 4px;text-align:left;font-size:14px;font-weight:600;line-height:1.2}.verweis .ding{width:36px;height:36px}.verweis small{display:block;font-size:12.5px;font-weight:500;opacity:.85}
+.wege{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:5px;margin:4px 0}.wege button{padding:5px 8px;text-align:left;font-size:13.5px;font-weight:500;line-height:1.25}.wege small{display:block;font-size:13px}.wege .an{border-color:var(--gold);background:var(--gewaehlt)}.kosten{margin:7px 0;font-size:14px;line-height:1.35}.kosten .z,.wege .z{display:inline-block;width:15px;height:15px;vertical-align:-2px;margin:0 0 0 2px}
+.vorschau{margin:6px 0;padding:6px 10px;border-left:3px solid #c8a060;background:#0000002e;font-size:13.5px;line-height:1.35}.vorschau ul{margin:3px 0 0;padding-left:18px}.vorschau .warnt{color:#ffb08a}.vorschau .gut{color:#a8f0a0}
+.zeile.klein{margin:4px 0 0;justify-content:flex-start;gap:6px}.zeile.klein button{font-size:14px;font-weight:600;padding:4px 10px}
+.info.fest .fuerwen{clear:both}
+#finhalt{overflow-x:hidden}#freiter .ziel{border-color:#fff3b0}.vonrechts{animation:vonrechts .16s ease-out}.vonlinks{animation:vonlinks .16s ease-out}@keyframes vonrechts{from{transform:translateX(46px);opacity:.4}}@keyframes vonlinks{from{transform:translateX(-46px);opacity:.4}}.ruhig .blatt{animation:none}
+.werkpreis{display:flex;align-items:center;justify-content:space-between;gap:8px}.werkpreis button{font-size:14px;font-weight:600;padding:4px 10px;flex:none}
+.heldenwahl .kopf{width:44px;height:44px;flex:none}
+#vorschlag{position:absolute;left:6px;right:6px;bottom:70px;display:grid;gap:5px;justify-content:center;grid-template-columns:minmax(0,400px);z-index:3;pointer-events:none}#vorschlag[hidden],#vorschlag.leise{display:none}#vorschlag>div{display:grid;grid-template-columns:minmax(0,1fr) 44px;gap:3px;pointer-events:auto;touch-action:none}#vorschlag .tun{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;min-height:48px;padding:2px 8px 2px 4px;text-align:left;background:#1c2a1ef2;border-color:#7ac06a}#vorschlag .kopf{width:40px;height:40px}#vorschlag b{display:block;font-size:15px;line-height:1.2}#vorschlag small{display:block;font-size:13.5px;line-height:1.25}#vorschlag .fort{background:#1a2026f2;font-size:16px}
+.paar{margin:4px 0 8px;padding:6px 10px;border:1px solid var(--rand);border-radius:6px;background:#0005}.paar h2{margin:0 0 4px!important}.paar>div{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px;align-items:center;margin-top:5px}.paar p{margin:0;font-size:14px;line-height:1.35}.paar button{font-size:15px;font-weight:600}
+/* Handy-Spiel als kleines schwebendes Bild: nur Feld, Leben und Welle. Tippen kann man dort nicht. */
+body.schwebt{--kopf:26px}body.schwebt main{display:grid;grid-template:26px minmax(0,1fr)/minmax(0,1fr);padding:0}body.schwebt footer,body.schwebt #oben,body.schwebt #vorschlag,body.schwebt #messung,body.schwebt #hinweis,body.schwebt #funde{display:none!important}
+body.schwebt header{grid-area:1/1;padding:2px 8px;gap:14px;min-height:0;height:26px;justify-content:center}body.schwebt header>:not([data-w=leben]):not([data-w=welle]){display:none!important}body.schwebt header b{font-size:16px}body.schwebt #buehne{grid-area:2/1}
+/* Rangliste und verbundene Geräte */
+#rang .letztes{padding:9px 11px;border:1px solid var(--rand);border-radius:6px;background:#0008}#rang .garten{display:grid;grid-template-columns:1fr 1fr;gap:8px}#rang .garten button{min-height:46px;font-weight:700}#rang .garten .an{border-color:var(--gold);background:var(--gewaehlt)}#rang select{width:100%;max-width:none;min-width:0;min-height:44px;font-size:15px}
+.rzeile>button{width:100%;display:grid;grid-template-columns:30px auto minmax(0,1fr);gap:9px;align-items:center;min-height:70px;padding:6px 10px;text-align:left}.rzeile b{font-size:18px}.rzeile .rnr{color:var(--gold);text-align:center}.rzeile small{display:block;font-size:14px;line-height:1.3;font-weight:500}.rzeile i{font-style:normal;font-size:14px;font-weight:600}.rzeile .sieg{color:#9dff8a}.rzeile .verloren{color:#ffab9a}.rzeile .laeuft{color:#ffe08a}.rkopf{display:flex}.rkopf .kopf{width:48px;height:48px}.rkopf .kopf+.kopf{margin-left:-16px}
+.reinzeln{padding:8px 12px 10px;border:1px solid var(--rand);border-top:0;border-radius:0 0 6px 6px;background:#0008}.reinzeln ul{margin:2px 0 8px;padding-left:20px;font-size:15px;line-height:1.4}
+#mtext.zugang{height:auto;display:grid;gap:10px;font:500 15px/1.3 Barlow,sans-serif;background:none;border:0;padding:0}.zugang label{display:grid;gap:4px;text-align:left}.zugang input{min-height:46px;padding:0 10px;border:1px solid var(--rand);border-radius:6px;background:#0008;color:var(--schrift);font:500 16px/1.3 ui-monospace,monospace;user-select:text;-webkit-user-select:text;min-width:0;box-sizing:border-box;width:100%}#habgleich{margin:0;text-align:center;font-size:14.5px}
+/* Vorschläge liegen unter jedem Fenster */
+#vorschlag{z-index:1}#buehne:has(#karte.an) #vorschlag,body:has(#fenster.an,#wahl.an,#regler.an,#haupt.an,#rang.an,#plaetze.an,#start.an,#spielmenue.an) #vorschlag{display:none}
+/* Fünf Felder am gewählten Turm, wenn mehrere gleiche stehen */
+#turm.mitgleich{grid-template-columns:minmax(0,1.15fr) repeat(4,minmax(0,1fr))}#turm.mitgleich.mitstein{grid-template-columns:minmax(0,1.1fr) repeat(5,minmax(0,.95fr))}
+@media(max-width:819px){#turm.mitgleich{gap:4px}#turm.mitgleich button{font-size:13px;padding:3px 1px;overflow:hidden}#turm.mitgleich #tinfo{font-size:13px}#turm.mitgleich #tinfo b{font-size:15px;line-height:1.1}#turm.mitgleich.mitstein button{font-size:12px}}
+@media(min-width:820px) and (min-height:480px){#turm.mitgleich,#turm.mitgleich.mitstein{grid-template-columns:minmax(0,1fr)}}
+@media(orientation:landscape) and (max-height:479px) and (min-width:560px){#leiste.turm #turm.mitgleich{grid-template-columns:repeat(3,minmax(0,1fr))}#leiste.turm #turm.mitgleich p,#leiste.turm #turm.mitgleich #tausbau{grid-column:1/4}}
+/* Halber Handy-Bildschirm und kleines Fenster: weniger Leiste, mehr Feld */
+@media(max-height:520px) and (max-width:559px){
+:root{--kopf:40px}header b{height:38px;font-size:14px}header b .z{width:19px;height:19px}header button{height:36px}
+#leiste,#leiste.mitheld{height:178px;grid-template-rows:44px minmax(0,1fr) 40px;gap:4px;padding:4px 6px}#leiste.mitheld #held{grid-template-rows:12px minmax(0,1fr)}#leiste.mitheld #held{grid-template-columns:44px minmax(0,1fr)}#hbild canvas{width:42px;height:42px}#faehig button{min-height:0}
+#balken span{font-size:11px;line-height:10px}#auswahl{gap:3px!important}.bau{min-height:0;padding:1px 2px}.bau canvas{width:26px;height:26px}#hbau b,#bmehr b,#bkombi b{line-height:1}#los,#pause,#tempo{min-height:0}#los small{display:none}
+#uebersicht{display:none}#trupp #befehle,#trupp button{transform-origin:left bottom}#trupp{gap:3px;transform:scale(.8);transform-origin:left bottom}#vorschlag{bottom:54px}#vorschlag>div:nth-child(n+2){display:none}#warnung{font-size:15px}
+}
+body.schwebt #buehne>:not(#feld){display:none!important}body.schwebt header{display:flex!important;gap:26px!important;padding:0!important;height:26px}body.schwebt header b{flex-direction:row!important;height:24px!important;gap:4px!important;padding:0!important}body.schwebt header b .z{width:17px;height:17px;margin:0}
+/* 1.7.0: Spielstil und Vergleich beider Helden */
+.stilwahl{display:grid;gap:5px;margin:0 0 10px}.stilwahl small{font-size:13px;line-height:1.35;opacity:.85}.doppel.drei{grid-template-columns:repeat(3,minmax(0,1fr))}.doppel.drei button{min-height:44px;font-size:14px}
+.gegenueber{list-style:none;margin:0 0 10px;padding:0}.gegenueber li{display:grid;grid-template-columns:1fr auto 1fr;gap:8px;align-items:center;padding:6px 0;border-top:1px solid #ffffff1f;font-size:14px}.gegenueber span{opacity:.8;font-size:13px;text-align:center}.gegenueber b:last-child{text-align:right}.gegenueber .vorn{color:#7dff8a}
+.paar{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:0 0 10px}.paar p{margin:0}.tracht{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}.tracht .ding{width:100%;height:auto;aspect-ratio:1;max-width:54px}.hilfe{width:100%;min-height:52px;text-align:left;display:grid;gap:2px;padding:7px 9px}.hilfe b{font-size:14px;line-height:1.2}.hilfe small{font-size:13px;opacity:.85}
+
+/* 1.7.1: Funde als kleine Karten. Banner, Hinweis und Funde stehen untereinander, --oben ist die Unterkante des Banners. */
+#buehne{--oben:var(--zeilen,58px);--unten:0px;--fuss:6px;--reihe:0px}#buehne:has(#hinweis.an){--unten:var(--hinweis,42px)}#buehne:has(#warnung.an){--oben:calc(var(--zeilen,58px) + var(--warnung,48px))}
+#funde{position:absolute;left:max(6px,env(safe-area-inset-left));top:calc(var(--oben) + var(--unten));display:grid;gap:5px;justify-items:start;max-width:min(330px,calc(100% - 70px));z-index:1;pointer-events:none}
+#funde>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;padding:5px 10px 5px 5px;border-radius:7px;border:1px solid var(--rand);background:#11151ae6;box-shadow:0 3px 10px #0008;animation:fundda .22s ease-out}#funde>.geht{opacity:0;transition:opacity .18s}
+#funde .ding,#funde .stein{width:42px;height:42px;margin:0;flex:none}#funde p{margin:0;font-size:15px;font-weight:600;line-height:1.2}#funde .menge{color:#fff}#funde p>span,#funde small{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:4;overflow:hidden;font-size:13.5px;font-weight:500;line-height:1.25}#funde small{color:#cfe8c4}
+@keyframes fundda{from{opacity:0;transform:translateX(-14px)}}body.ruhig #funde>div{animation:none}@media(prefers-reduced-motion:reduce){#funde>div{animation:none}}
+
+/* 1.7.2: „Zurück“ liegt auf dem Handy unten beim Daumen, quer unten rechts. Die Fenster machen dafür Platz, ihre eigenen Zurück-Knöpfe entfallen dort. */
+#daumen{display:none}
+@media(pointer:coarse){
+body:has(#fenster.an,#wahl.an,#regler.an,#plaetze.an,#rang.an,#karte.an.mitzurueck){--daumen:calc(66px + env(safe-area-inset-bottom))}
+body:has(#fenster.an,#wahl.an,#regler.an,#plaetze.an,#rang.an,#karte.an.mitzurueck) #daumen{position:fixed;inset:auto 0 0;z-index:6;display:flex;align-items:center;justify-content:center;gap:6px;height:var(--daumen);padding:0 0 env(safe-area-inset-bottom);border-radius:0;border-width:2px 0 0;font-size:20px;font-weight:700;background:linear-gradient(#ffffff2e,#0000 45%,#0000004d),#2c3742}
+#daumen svg{width:28px;height:28px;margin:0;flex:none}#daumen span{flex:none}#fenster,#wahl,#regler,#plaetze,#rang,#karte{bottom:var(--daumen,0px)}
+#pzu,#gzu,#wzu,#ezu,#karte #kknoepfe .rueck{display:none}#wahl>div{padding-bottom:12px}
+#wkarten:not(:has(.wkarte:nth-child(3))) .wkarte>button{bottom:0}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){
+body:has(#fenster.an,#wahl.an,#regler.an,#plaetze.an,#rang.an,#karte.an.mitzurueck){--daumen:0px;--daumenrechts:calc(92px + env(safe-area-inset-right))}
+#fenster,#wahl,#regler,#plaetze,#rang,#karte{padding-right:calc(var(--daumenrechts,0px) + 8px)}
+body:has(#fenster.an,#wahl.an,#regler.an,#plaetze.an,#rang.an,#karte.an.mitzurueck) #daumen{inset:auto max(6px,env(safe-area-inset-right)) max(6px,env(safe-area-inset-bottom)) auto;flex-direction:column;gap:0;width:80px;height:132px;padding:0;border-width:2px;border-radius:12px;font-size:16px}
+}
+body.schwebt #daumen{display:none!important}
+
+/* 1.7.3: Schwebender Knopf zwischen Karte und Tasche, frei verschiebbar. #schwebe ist die Fläche, in der er sich bewegen darf. */
+#schwebe{display:none}
+@media(pointer:coarse){
+#schwebe{display:block;position:fixed;inset:calc(var(--kopf) + 6px) max(6px,env(safe-area-inset-right)) calc(74px + env(safe-area-inset-bottom)) max(6px,env(safe-area-inset-left));z-index:4;pointer-events:none}
+#griff{position:absolute;left:calc((100% - var(--gb))*var(--wx,1));top:calc((100% - var(--gh))*var(--wy,.33));width:var(--gb);display:grid;justify-items:center;pointer-events:none}#wechsel{position:relative;display:grid;place-content:center;justify-items:center;gap:0;width:var(--wg);height:var(--wg);min-height:0;padding:0;border-radius:50%;border:2px solid var(--gold);background:radial-gradient(circle at 50% 30%,#3f4d5bee,#161c22ee);box-shadow:0 4px 12px #000b;pointer-events:auto;touch-action:none}
+#wechsel .z{width:30px;height:30px;margin:0}#wechsel span{font-size:11.5px;font-weight:700;line-height:1.05}#griff.zieht{scale:1.08}#griff.zieht button{border-color:#fff;box-shadow:0 8px 22px #000d}
+#finhalt{padding-bottom:78px}
+body:has(#wahl.an,#regler.an,#haupt.an,#rang.an,#plaetze.an,#start.an,#spielmenue.an,#karte.an) #schwebe,body.schwebt #schwebe{display:none}
+}
+@media(pointer:coarse) and (orientation:landscape) and (max-height:520px){#schwebe{bottom:max(6px,env(safe-area-inset-bottom))}#griff{left:calc((100% - var(--gb))*var(--wx,.5));top:calc((100% - var(--gh))*var(--wy,.45))}body:has(#fenster.an) #griff{left:calc((100% - var(--gb))*var(--wx,.985));top:calc((100% - var(--gh))*var(--wy,.4))}}
+#wechsel>*{pointer-events:none}
+
+/* 1.13.1: Abstände. Der klebende Knopf unten bekommt einen dunklen Grund, damit kein Text darunter hervorschaut. Lange Namen brechen um. */
+#wkarten:not(:has(.wkarte:nth-child(3))) .wkarte>button::before{content:'';position:absolute;inset:-18px -9px 100%;background:linear-gradient(#12171b00,#12171b 80%);pointer-events:none}
+#wkarten:not(:has(.wkarte:nth-child(3))) .wkarte>button::after{content:'';position:absolute;inset:100% -9px -14px;background:#12171b;pointer-events:none}
+.wkarte{min-width:0}.wkarte h2 span{min-width:0;overflow-wrap:break-word}
+#wkarten.buch nav{grid-template-columns:repeat(auto-fit,minmax(96px,1fr))}#wkarten.buch nav button{font-size:13.5px}
+.holz{white-space:nowrap}
+@media(max-width:450px) and (orientation:portrait){#wkarten.zwei .wkarte h2{font-size:14.5px;hyphens:auto}}
+@media(max-width:400px) and (orientation:portrait){header b{font-size:12.5px}#wkarten.zwei .wkarte h2{font-size:14px;gap:3px;hyphens:auto}#wkarten.zwei .wkarte h2 .z{width:22px;height:22px}#freiter button{font-size:11.5px}}
+#wkarten .wkarte>button:disabled{opacity:1;color:#a9a397;background:#2a3036}
+#wkarten.buch .paar{display:block;margin:4px 0 8px}.kombitext .holz{display:inline-flex;align-items:center;gap:2px}
+@media(pointer:coarse){#finhalt .info.fest{bottom:-78px}[data-s=schmiede] .info.fest{bottom:auto}#regler{top:var(--kopf);padding-top:8px}}
+@media(max-width:400px) and (orientation:portrait){#turm button{font-size:13px;letter-spacing:-.2px}}
+@media(max-height:479px){#wkarten.drei .wkarte{grid-template-columns:56px minmax(0,1fr)}#wkarten.drei .wkarte canvas{width:56px}#wkarten.drei .wkarte h2 .z{width:24px;height:24px}#wkarten.drei .wkarte h2 small{display:block;margin:0}}
+
+/* 1.16.0: Beute kommt von allein. Fundkarten mit Knopf, Zahl am Taschenknopf, Schnelltasche und die neu geordnete Tasche. */
+#funde>.mitknopf{grid-template-columns:auto minmax(0,1fr) auto;pointer-events:auto;border-color:var(--gold)}#funde button{min-width:48px;min-height:48px;padding:4px 10px;font-size:14px;font-weight:700}
+#funde>.mitknopf p>span{-webkit-line-clamp:1}#funde>.mitknopf small{-webkit-line-clamp:2}
+#wechsel[data-neu]::after,#hbild[data-neu]::before{content:attr(data-neu);position:absolute;top:-7px;right:-7px;min-width:25px;height:25px;padding:0 5px;box-sizing:border-box;display:grid;place-items:center;border-radius:13px;border:2px solid #11151a;background:#3fae45;color:#fff;font:700 14px/1 system-ui,sans-serif;pointer-events:none;z-index:1}
+#hbild{position:relative}@media(pointer:coarse){#hbild[data-neu]::before{display:none}}
+#schnell{position:absolute;left:0;right:0;bottom:0;z-index:4;padding:6px max(6px,env(safe-area-inset-right)) 6px max(6px,env(safe-area-inset-left));background:#141a20f2;border-top:2px solid var(--rand);box-shadow:0 -6px 20px #0009}#schnell[hidden]{display:none}
+.skopf{display:flex;align-items:center;gap:5px}.skopf b{flex:1 1 0;min-width:0;font-size:14px;line-height:1.15;color:var(--gold)}.skopf button{flex:none;min-width:48px;min-height:48px;padding:3px 9px;font-size:14px;font-weight:700}
+.steile{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;margin-top:5px}.steile button{display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;gap:5px;min-width:0;min-height:52px;padding:3px;text-align:left}.steile .ding{width:42px;height:42px;margin:0}.steile .kopf{width:20px;height:20px;border-radius:50%;display:block}.steile span{min-width:0}.steile small{display:block;font-size:12px;line-height:1.1;font-weight:600;overflow:hidden}.steile small b{display:block;font-size:14px;color:#a6f0a0;white-space:nowrap}
+#buehne:has(#schnell:not([hidden])) #vorschlag,#buehne:has(#schnell:not([hidden])) #trupp{display:none}
+
+.tat3,.reiter{display:flex;gap:4px}.tat3 button,.reiter button{flex:1 1 auto;min-width:0;min-height:48px;padding:3px 6px;font-size:14px;font-weight:700;line-height:1.1}
+.reiter{margin:5px 0 6px}.reiter button{background:#0004;border-color:#ffffff2e;box-shadow:none}.reiter .an{border-color:var(--gold);color:var(--gold);background:#3a3122}.reiter small{font-size:13px;font-weight:600;opacity:.85}
+.werkzeug{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:5px;margin-top:5px;padding:6px;background:#0004;border-radius:6px}.werkzeug button{min-height:48px;font-size:14px;font-weight:600;padding:3px 6px}.werkzeug label{display:grid;gap:2px;font-size:12.5px}.werkzeug select{width:100%;max-width:none;min-height:48px;font-size:15px}.werkzeug .breit{grid-column:1/3}
+.fach{position:relative}.frisch{position:absolute;left:3px;top:3px;width:12px;height:12px;border-radius:50%;background:#ffd24a;border:2px solid #11151a;opacity:1!important;pointer-events:none}
+.tzeile{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:5px;margin-bottom:5px}.tzeile>button{min-height:56px;padding:3px 6px}.tzeile>button:first-child{position:relative;display:grid;grid-template-columns:auto minmax(0,1fr);gap:8px;align-items:center;text-align:left;font-weight:600;font-size:15px;background:#0004;border-color:#ffffff22;box-shadow:none}.tzeile.an>button:first-child{border-color:var(--gold)}.tzeile .ding{width:46px;height:46px;margin:0}.tzeile small{display:block;font-size:13px;line-height:1.2;font-weight:500}.tzeile .legt{display:grid;place-items:center;align-content:center;gap:1px;min-width:76px;font-size:14px;font-weight:700}.tzeile .kopf{width:24px;height:24px;border-radius:50%}
+.tzeile .gut,.info.neu .gut{color:#9df09a}.tzeile .schlecht,.info.neu .schlecht{color:#ffae9a}
+.kistenkopf{margin:8px 0 6px;font-size:14px}.kistenkopf b{color:var(--gold)}
+#finhalt .info.fest.neu{margin-top:6px;padding:6px 12px;font-size:13.5px;line-height:1.25}.info.neu .paar{margin:0;padding:0;border:0;background:none;display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:8px}.info.neu .paar>div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 7px;align-content:start;min-width:0}.info.neu .paar>div+div{border-left:1px solid #ffffff2a;padding-left:8px;opacity:.88}.info.neu .paar .ding{float:none;width:36px;height:36px;margin:0}.info.neu .paar p{margin:0;min-width:0}.info.neu .paar p>span{display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;overflow:hidden}.info.neu .frei{grid-column:1/3;opacity:.7}
+.info.neu.voll{max-height:70vh;overflow:auto}.info.neu.voll .paar p>span{display:block}.info.neu .unter{margin:3px 0 0;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.info.neu.voll .unter{white-space:normal}.info.neu .alles{margin-top:6px}
+.gross{display:flex;gap:5px;margin-top:4px}.gross button{flex:1 1 0;min-width:0;min-height:50px;display:flex;align-items:center;justify-content:center;gap:7px;padding:3px 8px;font-size:15px;font-weight:700;line-height:1.15}.gross small{display:block;font-size:12px;font-weight:600}.gross .gut,.gross .schlecht{color:inherit!important}.gross .kopf{width:32px;height:32px;border-radius:50%}
+.gross [data-klein]{flex:0 0 auto;min-width:48px;padding:3px 7px;font-size:13px;font-weight:600;display:block}.gross [data-klein] .spl{margin:0}.gross .eck{display:grid;place-items:center;width:48px}.gross .eck .z{width:24px;height:24px;margin:0}.gross .eck.an{border-color:var(--gold)}
+.tzeile>button:only-child{grid-column:1/3}body:has(#fenster.an) #wechsel::after{display:none}
+@media(pointer:coarse) and (orientation:portrait){.knopffrei .tat3{padding-right:64px}}
+@media(orientation:landscape) and (max-height:520px){.steile{grid-template-columns:repeat(8,minmax(0,1fr))}.steile button{grid-template-columns:minmax(0,1fr);justify-items:center;text-align:center;min-height:48px;padding:2px}.steile .ding{width:34px;height:34px}.steile .kopf{display:none}.steile small{max-height:1.1em}#schnell{padding-top:3px;padding-bottom:3px}.steile{margin-top:3px}.skopf button{min-height:44px}}
+#buehne:has(#funde>.mitknopf) #vorschlag>div:nth-child(n+2){display:none}
+@media(orientation:landscape) and (max-height:520px){#buehne:has(#funde>.mitknopf) #vorschlag{display:none}
+#fenster>div:has(#finhalt[data-s=tasche]){width:min(100%,800px)}#finhalt[data-s=tasche]{padding:6px 10px}#finhalt[data-s=tasche] .heldenwahl{margin-bottom:5px}[data-s=tasche] .blatt{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 10px;align-items:start;min-height:calc(100% - 55px)}[data-s=tasche] .blatt>*{grid-column:2;min-width:0}[data-s=tasche] .blatt>.tkopf{grid-column:1;grid-row:1/30}[data-s=tasche] .reiter{margin-top:0}
+#finhalt[data-s=tasche] .info.fest{grid-column:1;grid-row:1/30;align-self:end;bottom:-6px;margin:0 0 -6px -10px;padding-left:10px;max-height:calc(100dvh - var(--kopf) - 70px);overflow:auto}[data-s=tasche] .faecher{grid-template-columns:repeat(5,minmax(0,1fr))}.info.neu .gross{flex-wrap:wrap}}
+body:has(#fenster.an .info.voll) #griff,#buehne:has(#schnell:not([hidden]))~* #griff,body:has(#schnell:not([hidden])) #griff{display:none}
+.tkopf,.info.neu{container-type:inline-size}@container (max-width:365px){.info.neu .gross .kopf{display:none}.gross button{padding:3px 4px}.gross [data-klein]{padding:3px 5px}.tat3 button{font-size:13px;padding:3px 2px}}
+@media(max-width:400px){.steile{gap:4px}.steile button{gap:3px;padding:2px;position:relative}.steile .ding{width:36px;height:36px}.steile .kopf{position:absolute;left:1px;bottom:1px;width:17px;height:17px}.steile small{font-size:11px}.steile small b{font-size:12px}}
+/* 1.16.1: Auf niedrigen Bildschirmen eine Reihe zum Wischen, damit das Feld frei bleibt. */
+@media(orientation:portrait) and (max-height:760px){#schnell{padding-top:4px;padding-bottom:4px}.steile{display:flex;overflow-x:auto;overscroll-behavior:contain;touch-action:pan-x;scrollbar-width:none;margin-top:4px}.steile button{flex:0 0 calc((100% - 12px)/3.6);min-height:48px;touch-action:pan-x}}
+#vorschlag .achtung .tun{border-color:#ffb45a;background:#33230ff2}#vorschlag .achtung .z{width:32px;height:32px;margin:0 4px}
+/* 1.17.1: Die Tasche sieht wieder aus wie vor 1.16.0, nur aufgeräumter: der Held in der Mitte, neun Plätze ringsum, Werte daneben. */
+[data-s=tasche] .anzug{grid-template-columns:minmax(0,1.32fr) minmax(0,1fr);gap:12px;align-items:stretch}
+[data-s=tasche] .puppe{--p:58px;grid-template-rows:repeat(4,var(--p));grid-template-columns:var(--p) minmax(0,1fr) var(--p);gap:5px 6px;padding:7px;align-content:space-between;justify-items:center;border:1px solid #c9a25a55;border-radius:8px;background:radial-gradient(ellipse 46% 52% at 50% 40%,#5c6a7a99,#0000),linear-gradient(#0003,#0006);box-shadow:inset 0 1px 0 #ffffff1a,inset 0 0 22px #0008}
+[data-s=tasche] .puppe canvas{width:auto;max-width:calc(100% + 36px);margin:0 -18px;height:100%;max-height:calc(3*var(--p) + 10px);object-fit:contain;pointer-events:none}
+[data-s=tasche] .puppe .fach{width:var(--p);height:var(--p)}
+[data-s=tasche] .ding.leer{border-color:#6b5d47;background:linear-gradient(#0005,#0002);box-shadow:inset 0 2px 5px #0008}
+[data-s=tasche] .puppe .ding.leer{color:#cdbf9f;display:grid;justify-items:center;align-content:center;gap:2px}[data-s=tasche] .puppe .ding.leer .z{width:26px;height:26px;opacity:.6}
+[data-s=tasche] .faecher .ding.leer{border-color:#ffffff1c;background:#0003;box-shadow:inset 0 1px 4px #0006}
+.anzug .rechts{align-content:start;grid-template-rows:auto auto 1fr auto}.anzug .rechts button{min-height:48px;min-width:0;line-height:1.15}.anzug .kurz{align-self:center;display:grid;gap:3px;font-size:14px}.anzug .kurz li{border-bottom:1px solid #ffffff17;padding-bottom:2px}
+.anzug .rechts .satzkurz{display:grid;gap:2px;align-content:center;text-align:left;padding:3px 8px;background:#0003;border-color:#ffffff22;box-shadow:none}.satzkurz span{border-left:3px solid var(--s);padding-left:6px;color:var(--s);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.tkopf>.sets{margin:6px 0 0}[data-s=tasche] .lagerkopf{display:flex;gap:6px;margin:8px 0 0}[data-s=tasche] .lagerkopf h2{flex:1 1 auto;white-space:nowrap;font-size:17px!important}[data-s=tasche] .lagerkopf button{flex:0 1 auto;padding:3px 11px}
+@media(max-height:900px){[data-s=tasche] .puppe{--p:53px;padding:6px}}
+@media(max-height:700px){[data-s=tasche] .puppe{--p:49px}}
+.anzug .doppel button{white-space:nowrap}@container (max-width:365px){.anzug .doppel button{font-size:12.5px;padding:3px 1px}}
+@media(pointer:coarse) and (orientation:portrait){.knopffrei[class] .lagerkopf.tat3{margin:11px 0 9px}}
+@container (max-width:340px){[data-s=tasche] .puppe[class]{--p:45px;padding:5px}[data-s=tasche] .puppe .ding.leer small{font-size:10.5px!important}[data-s=tasche] .lagerkopf h2{font-size:14px!important}[data-s=tasche] .lagerkopf button{padding:3px 6px;white-space:nowrap}}
+/* 1.18.0: Befehle der Wacht. Am PC oben in der freien Mitte, auf dem Handy in einer eigenen Zeile über Held und Türmen. */
+#wacht{display:flex;align-items:center;justify-content:center;gap:5px;min-width:0}#wacht[hidden]{display:none}
+#wacht button{position:relative;padding:0;min-width:44px;min-height:44px;width:48px;height:100%}
+#wacht em{font-style:normal}
+#wbaum b{display:block;font:700 13px/13px Barlow,sans-serif;text-shadow:0 1px 2px #000,0 0 3px #000}#wbaum span .z,#wbaum .z{width:25px;height:25px}
+#wbaum em{position:absolute;right:-5px;top:-5px;min-width:19px;padding:0 4px;border-radius:10px;background:var(--gold);color:#2a1d00;font:700 14px/19px Barlow,sans-serif;text-shadow:none;box-shadow:0 1px 3px #000}
+#wkraft{position:relative;flex:0 0 58px;height:18px;border:1px solid #6f8fae;border-radius:9px;background:#0b1118;overflow:hidden}#wkraft i{position:absolute;inset:0 auto 0 0;background:linear-gradient(#9ad8ff,#2f78c0);transition:width .25s}#wkraft span{position:absolute;inset:0;font:700 13px/16px Barlow,sans-serif;text-align:center;text-shadow:0 1px 2px #000,0 0 3px #000}
+.wbef{--s:#ffd24a;border-color:var(--s);overflow:hidden}.wbef[hidden]{display:none}.wbef .z{width:30px;height:30px;margin:0 auto 4px}
+.wbef i{position:absolute;left:0;right:0;bottom:0;height:0;background:#0a0d12c9;pointer-events:none}
+.wbef small{position:absolute;inset:0;display:grid;place-items:center;font:700 20px/1 Barlow,sans-serif;text-shadow:0 1px 2px #000,0 0 5px #000;pointer-events:none}
+.wbef em{position:absolute;left:0;right:0;bottom:0;font:700 12px/13px Barlow,sans-serif;text-align:center;background:#0009;color:#cfe8ff;pointer-events:none}
+.wbef.ruhe{border-color:#6b5d47}.wbef.ruhe>span{opacity:.55}
+.wbef.energie,.wbef.ziel,.wbef.benutzt{border-style:dashed}.wbef.energie>span,.wbef.ziel>span,.wbef.benutzt>span,.wbef.abkling>span,.wbef.sperre>span{opacity:.4;filter:grayscale(.7)}.wbef.energie em{color:#ffb09a}.wbef.energie small{font-size:16px;color:#ffc4b0}.wbef.benutzt small{color:#b8e8a8}
+.wbef.aktiv{box-shadow:inset 0 0 0 3px var(--s),0 0 8px var(--s)}.wbef.aktiv>span{opacity:.6}
+.wbef.bereit{box-shadow:inset 0 0 0 1px var(--s),inset 0 -10px 12px -6px color-mix(in srgb,var(--s) 45%,#0000)}
+.wbef.wfrisch{animation:wfrisch .8s ease-out 1}@keyframes wfrisch{0%{filter:brightness(1.9)}100%{filter:none}}.ruhig .wbef.wfrisch{animation:none}
+@media(min-width:820px) and (min-height:480px){:root{--kopf:52px}.wachtoben header>#wacht{flex:0 0 auto;height:46px}.wachtoben header::after{content:none}.wachtoben #wacht{margin:0 auto}.wachtoben header{gap:10px}.wachtoben #wacht+*{margin-left:auto}}
+@media(min-width:820px) and (max-width:1000px) and (min-height:480px){.wachtoben header{gap:7px;padding-left:6px;padding-right:6px}.wachtoben header b{font-size:18px}.wachtoben #wacht button{width:44px}.wachtoben #wkraft{flex-basis:46px}.wachtoben #wacht{gap:3px}}
+/* Handy: Die Befehle haben eine eigene feste Zeile über Held und Türmen. Sie steht auch in der Bauphase, damit die Karte beim Wellenstart nicht springt. */
+body:not(.wachtoben) #wacht{position:relative;gap:5px;align-items:stretch}body:not(.wachtoben) #wacht[hidden]{display:flex;visibility:hidden}
+body:not(.wachtoben) #wacht .wbef{flex:1 1 44px}
+body:not(.wachtoben) #wbaum{flex:0 0 72px;display:flex;align-items:center;justify-content:center;gap:4px;padding-bottom:8px}body:not(.wachtoben) #wbaum b{font-size:18px;line-height:20px}body:not(.wachtoben) #wbaum .z{margin:0}
+body:not(.wachtoben) #wkraft{position:absolute;left:7px;bottom:5px;width:58px;height:7px;border-radius:4px;pointer-events:none}body:not(.wachtoben) #wkraft span{display:none}
+body:not(.wachtoben) #leiste{height:219px;grid-template-rows:46px minmax(0,1fr) 52px}
+body:not(.wachtoben) #leiste.mitheld{height:304px;grid-template-rows:46px 66px minmax(0,1fr) 52px}
+@media(max-height:600px){body:not(.wachtoben) #leiste.mitheld{height:286px;grid-template-rows:44px 64px minmax(0,1fr) 46px}}
+@media(max-height:520px) and (max-width:559px){body:not(.wachtoben) #leiste,body:not(.wachtoben) #leiste.mitheld{height:220px;grid-template-rows:38px 44px minmax(0,1fr) 40px}body:not(.wachtoben) #wacht button{min-height:0}}
+@media(orientation:landscape) and (max-height:479px) and (min-width:560px){body:not(.wachtoben) #leiste,body:not(.wachtoben) #leiste.mitheld{height:auto;grid-template-rows:44px 66px minmax(0,1fr) 44px;gap:4px}}
+/* Handy: Unter jedem Turm steht sein Name. */
+@media(max-width:819px) and (orientation:portrait) and (min-height:521px),(orientation:landscape) and (max-height:479px) and (min-width:560px){
+.bau[id^=bau-],#leiste.mitheld .bau[id^=bau-]{grid-template:minmax(0,1fr) 13px/auto auto;gap:0 3px;justify-content:center;align-content:center;padding:1px}.bau[id^=bau-] b{display:block;grid-area:2/1/3/3;max-width:100%;font-size:12px;line-height:13px;letter-spacing:-.3px;white-space:nowrap;overflow:hidden;justify-self:center}
+.bau[id^=bau-] canvas,#leiste.mitheld .bau[id^=bau-] canvas{width:32px;height:32px}.bau[id^=bau-] em{display:block}
+.bau b[data-k]{font-size:0!important}.bau b[data-k]::after{content:attr(data-k);font-size:12px}
+}
+@media(max-width:400px) and (orientation:portrait){.bau[id^=bau-],#leiste.mitheld .bau[id^=bau-]{gap:0 1px;padding:1px 0}.bau[id^=bau-] canvas,#leiste.mitheld .bau[id^=bau-] canvas{width:28px;height:28px}.bau[id^=bau-] b{letter-spacing:-.5px;margin:0 -1px;max-width:none}}
+@media(orientation:landscape) and (max-height:400px) and (min-width:560px){.bau[id^=bau-] canvas,#leiste.mitheld .bau[id^=bau-] canvas{width:28px;height:28px}}
+/* Talente */
+#freiter{grid-template-columns:repeat(7,minmax(0,1fr)) 40px}#freiter button{position:relative}#freiter em{position:absolute;right:1px;top:-2px;min-width:18px;padding:0 4px;border-radius:9px;background:var(--gold);color:#2a1d00;font:700 13px/18px Barlow,sans-serif;text-shadow:none}#freiter em[hidden]{display:none}
+@media(max-width:430px){#freiter{grid-template-columns:repeat(7,minmax(0,1fr)) 36px;gap:2px;padding:5px 3px}#freiter button{min-width:0;font-size:11px!important;letter-spacing:-.35px!important}}
+body.ohneheld #freiter [data-s]:not([data-s=talente]){display:none}
+#fenster>div:has(#finhalt[data-s=talente]){width:min(100%,800px)}#finhalt[data-s=talente] .heldenwahl{grid-template-columns:repeat(auto-fit,minmax(0,1fr));grid-auto-flow:column;grid-auto-columns:minmax(0,1fr)}
+#finhalt[data-s=talente] .heldenwahl button{position:relative}.heldenwahl em{position:absolute;right:-3px;top:-5px;min-width:20px;padding:0 4px;border-radius:10px;background:var(--gold);color:#2a1d00;font:700 14px/20px Barlow,sans-serif;text-align:center;text-shadow:none}.twappen .z{width:40px;height:40px}
+.talkopf{margin:2px 0 8px;font-size:15px}.tipp.warn{padding:5px 9px;border-left:3px solid #ffb45a;background:#33230f88}
+.tbaum{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.tbaum.eins{grid-template-columns:minmax(0,1fr);max-width:420px;margin:0 auto}
+.tast{padding:6px 8px 9px;border-radius:8px;border:1px solid color-mix(in srgb,var(--s) 45%,#0000);background:linear-gradient(color-mix(in srgb,var(--s) 13%,#0004),#0004)}
+.tast h3,.tabschluss h3{margin:0 0 6px;font:700 17px/1.2 Cinzel,serif;color:var(--s);display:flex;justify-content:space-between;gap:8px}.tast h3 small{font:600 14px/1.3 Barlow,sans-serif;color:var(--schrift);opacity:.8}
+.tr{display:grid;justify-items:center}.tr.zwei{grid-template-columns:1fr 1fr;gap:6px}.tr.drei{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+.tspaet{margin:2px 0 6px;text-align:center;font-size:14px;line-height:1.3;color:#d8caa9}.tspaet b{display:block;font-weight:600;color:#e8d8b0}.tspaet .z{display:inline-block;width:15px;height:15px;margin:0 4px 0 0;vertical-align:-2px}
+.tk{position:relative;width:100%;max-width:190px;min-height:64px;padding:5px 3px;border-color:#6b5d47;background:linear-gradient(#0004,#0002);display:grid;justify-items:center;align-content:start;gap:2px;box-shadow:inset 0 0 0 1px #0006}
+.tk>span{position:relative}.tk .z{width:34px;height:34px;margin:0}.tk b{font-size:14px;line-height:1.1;overflow-wrap:anywhere;hyphens:auto}
+.tk i{position:absolute;right:-13px;bottom:-3px;font:700 17px/18px Barlow,sans-serif;color:#b8ff9a;text-shadow:0 0 3px #000,0 1px 2px #000}.tk i .z{width:17px;height:17px}
+.tk.zu>span>.z,.tk.offen>span>.z{opacity:.45;filter:grayscale(.6)}.tk.zu b,.tk.offen b{opacity:.75}
+.tk.geht{border-color:var(--s);background:var(--knopf);box-shadow:inset 0 0 0 1px var(--s)}
+.tk.hat{border:2px solid var(--s);background:linear-gradient(color-mix(in srgb,var(--s) 38%,#1a2026),color-mix(in srgb,var(--s) 16%,#1a2026))}
+.tk.an{outline:3px solid #fff3b0;outline-offset:1px}.tk em{position:absolute;left:4px;top:3px;width:20px;border-radius:10px;background:#fbf1d8;color:#1a2026;font:700 13px/20px Barlow,sans-serif;text-shadow:none}
+.tlinie{display:block;width:100%;height:16px}.tlinie path{fill:none;stroke:#7d7462;stroke-width:2;vector-effect:non-scaling-stroke;stroke-dasharray:4 4}.tlinie path.auf{stroke:var(--s);stroke-width:4;stroke-dasharray:none}
+.tabschluss{margin-top:2px;padding:0 8px 9px;border-radius:8px;border:1px solid color-mix(in srgb,var(--s) 45%,#0000);background:#0003}.tabschluss .tipp{margin:0 0 6px}
+.tueber{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px;margin-bottom:8px}.tueber button{position:relative;padding:5px 2px;border-color:#6b5d47}.tueber .an{border-color:var(--s);box-shadow:inset 0 -4px 0 var(--s)}.tueber b{display:block;font-size:15px;line-height:1.15}.tueber span{display:flex;gap:3px;justify-content:center;margin-top:4px}.tueber i{width:9px;height:9px;border-radius:50%;border:1px solid var(--s)}.tueber i.voll{background:var(--s)}.tueber em{position:absolute;right:4px;top:4px;width:9px;height:9px;border-radius:50%;background:var(--gold)}
+.tvorschlag,.tentwurf{display:flex;align-items:center;gap:10px;margin:8px 0;padding:7px 10px;border-radius:7px;background:#0004;font-size:14.5px;line-height:1.35}.tvorschlag p{flex:1;margin:0}.tvorschlag button{flex:none;max-width:42%}.tentwurf{display:block;border:1px dashed var(--gold)}.tentwurf p{margin:0 0 6px}
+.tinfo dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:3px 10px;margin:4px 0}.tinfo dt{font-weight:700;color:#cdbf9f}.tinfo dd{margin:0}.tinfo p{margin:3px 0}.info.fest.tinfo .zeile{justify-content:space-between}.info.fest.tinfo .zeile button{flex:0 0 auto;font-size:16px;padding:4px 16px}.tstand{flex:1;font-weight:600}.tstand.nein{color:#ffc48a}.tstand.ja{color:#b8ff9a}
+.info.tinfo{min-height:0}#finhalt[data-s=talente] .blatt{min-height:100%;display:flex;flex-direction:column}#finhalt[data-s=talente] .blatt>.tinfo{margin-top:auto}
+.wachtoben #wbaum b{display:none}.wachtoben #wbaum .z{width:32px;height:32px}.tbaum.eins{width:100%}
+#fenster>div:has(#finhalt[data-s=talente]) #fmeldung{top:112px}
+@media(orientation:landscape) and (max-height:479px){#fenster>div:has(#finhalt[data-s=talente]) #fmeldung{top:4px}}
+
+/* Gegnerbuch, Vorschau der nächsten Welle und Bilder der Gegner */
+.gbild{width:56px;height:56px;object-fit:contain;flex:none;pointer-events:none}.gbild.gross{width:100%;height:auto;max-width:200px;margin:auto}
+.gzeile{display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;align-items:center;margin:0 0 6px}.gzeile p{margin:0;font-size:14px;line-height:1.3}.gzeile i,.geigen{font-style:normal;color:#ffe0a0}
+#erklaerung .gbild{width:44px;height:44px}#erklaerung .gzeile{grid-template-columns:44px minmax(0,1fr);margin:5px 0 0}#funde .gbild{width:48px;height:48px}
+#warnung.mitbild{display:flex;align-items:center;gap:10px;padding-block:4px}#warnung .gbild{width:52px;height:52px}
+#gdetail{display:grid;grid-template-columns:minmax(96px,200px) minmax(0,1fr);gap:10px;padding:8px 10px;border-radius:8px;background:#0005;border:1px solid #a87a4266}#gdetail>div{min-width:0}
+#gdetail h3{margin:0;font:700 19px/1.15 Cinzel,'Times New Roman',serif;color:var(--gold)}#gdetail p{margin:0 0 6px;font-size:14.5px;line-height:1.35}#gdetail .rat{color:#ffe9a8;font-weight:600}#gdetail .gwo{color:#cfd6dc}#gdetail button{width:100%;min-height:46px;font-weight:700}
+#wkarten.gegnerbuch h2{margin:10px 0 5px;font:700 17px/1.1 Cinzel,'Times New Roman',serif;color:var(--gold)}#wkarten.gegnerbuch nav{display:grid;grid-template-columns:repeat(auto-fill,minmax(94px,1fr));gap:5px}
+#wkarten.gegnerbuch nav button{display:grid;justify-items:center;align-content:start;gap:0;min-height:84px;padding:3px 0 5px;font-size:12.5px;letter-spacing:-.2px;line-height:1.1;font-weight:600;overflow-wrap:anywhere}#wkarten.gegnerbuch nav .an{border-color:#fff3b0;outline:2px solid #ffe08a}
+@media(max-width:480px){#gdetail{grid-template-columns:92px minmax(0,1fr);gap:8px;padding:7px}}
+.stilwahl>b{font:700 18px/1.2 Cinzel,serif;color:var(--gold)}
+/* „Karte“ liegt bei offenem Heldenfenster rechts in der Zurück-Leiste, sonst verdeckt es Werte. In der Tasche hat es seinen eigenen Platz, ein selbst verschobener Knopf bleibt, wo er ist. */
+@media(pointer:coarse) and (orientation:portrait){body.knopffrei:has(#fenster.an):not(:has(#freiter [data-s=tasche].an)) #schwebe{z-index:7;bottom:calc(4px + env(safe-area-inset-bottom))}body.knopffrei:has(#fenster.an):not(:has(#freiter [data-s=tasche].an)) #griff{top:calc(100% - 58px)}}
+
+/* 1.24.0: Ausbaupfeile. Reine Anzeige über dem Feld, getippt wird auf das Feld selbst. */
+#pfeile{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.apfeil{--g:30px;display:grid;place-items:center;flex:none;width:var(--g);height:var(--g);border-radius:50%;font-style:normal;background:radial-gradient(circle at 40% 30%,#fff0a8,#ffc62a 55%,#e09a10);border:2.5px solid #1c1206;box-shadow:0 0 0 1.5px #fff6cf,0 3px 7px #000b;color:#1c1206;font-weight:700}
+.apfeil svg{width:66%;height:66%;margin:0;fill:#1c1206}.apfeil.hohl{background:#141a20ee;border-color:#e8edf2;box-shadow:0 0 0 1.5px #0c0f12,0 2px 5px #000a;color:#e8edf2}.apfeil.hohl svg{fill:none;stroke:#f2f5f8;stroke-width:2.4;stroke-linejoin:round}
+.apfeil.gross{--g:38px}#pfeile .apfeil{position:absolute;left:calc(var(--g)/-2);top:calc(var(--g)/-2);will-change:transform}
+#pfeile b{position:absolute;right:-8px;top:-8px;min-width:19px;padding:0 4px;border-radius:9px;background:#1c1206;border:1px solid #fff6cf;color:#fff6cf;font:700 13px/17px Barlow,sans-serif;text-align:center}
+#ausbau{position:absolute;right:6px;bottom:calc(var(--fuss) + var(--reihe));z-index:2;display:flex;align-items:center;gap:8px;min-height:48px;padding:4px 13px 4px 8px;font-weight:700;font-size:17px;border-color:var(--gold);background:linear-gradient(#ffffff30,#0000 45%,#0000004d),linear-gradient(#a06a14,#5c3a08)}#ausbau[hidden]{display:none}#ausbau.leer{background:var(--knopf);border-color:var(--rand)}#ausbau.leer .apfeil{filter:grayscale(1)}
+#buehne:has(#ausbau:not([hidden])) :is(#kraefte,#fremde){bottom:calc(var(--fuss) + var(--reihe) + 54px)}#buehne:has(#karte.an) :is(#ausbau,#pfeile){display:none}body.schwebt :is(#ausbau,#pfeile){display:none!important}
+#stube{display:flex;align-items:center;gap:6px;font-weight:700;background:linear-gradient(#ffffff26,#0000 45%,#00000059),#252d36e8}#stube[hidden]{display:none}#stube .z{width:28px;height:28px;margin:0}
+#wkarten:is(.stube,.aliste,.schritte){display:grid;gap:7px;font-size:15px;line-height:1.35}#wkarten:is(.stube,.aliste,.schritte) h2{margin:0;font:700 16px/1.2 Barlow,sans-serif}
+.handel{display:grid;grid-template-columns:minmax(0,1fr) 46px minmax(0,1fr);gap:6px;align-items:center}.handel>button{font-size:22px;align-self:end;height:50px}.sorte{display:grid;gap:5px;margin-top:4px}.sorte button{display:flex;align-items:center;gap:8px;font-weight:700;font-size:16px;text-align:left}.sorte .z{width:24px;height:24px;margin:0;flex:none}
+#wkarten:is(.stube,.aliste) .an{background:var(--gewaehlt);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}
+.menge{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0}.menge>button{flex:1 1 60px;font-weight:700}.menge output{flex:1.4 1 90px;text-align:center;font:700 29px/1.05 Cinzel,'Times New Roman',serif}.menge output small{display:block;font:600 13px/1.1 Barlow,sans-serif}.menge span{flex:none}
+.konto{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}.konto div{background:#0006;border-radius:6px;padding:7px 6px;text-align:center;font-size:14px}.konto .z{display:inline-block;width:18px;height:18px;margin:0 4px 0 0;vertical-align:-3px}.konto b{display:block;font-size:19px;margin-top:2px}.konto s{display:block;opacity:.75;font-size:14px;font-weight:600}
+.kurs{margin:0;background:#0005;border-radius:6px;padding:8px 10px}.kurs.ziel{border:1px solid var(--gold)}.kurs .menge{margin:6px 0}.kurs>button{width:100%;margin-top:7px;font-weight:700}.kurs.breit{grid-column:1/-1}
+#wkarten .gruen{background:linear-gradient(#ffffff33,#0000 45%,#0000004d),linear-gradient(#2f8a3a,#17501f);font-weight:700;min-height:48px}
+.azeile{display:flex;align-items:center;gap:10px;width:100%;padding:6px 10px;text-align:left}.azeile span{flex:1}.azeile b{display:block;font-size:16px}.azeile small{font-size:14px;font-weight:600;opacity:.92}.azeile.fertig{opacity:.75}
+.schritt{border:1px solid var(--rand);border-radius:7px;background:#0005;padding:9px 10px;display:grid;gap:6px}.schritt.geht{border-color:var(--gold)}#wkarten .schritt h2{color:var(--gold);font-size:17px}.schritt p{margin:0}.schritt ul{list-style:none;margin:0;padding:0}.schritt li{display:flex;justify-content:space-between;gap:8px;padding:2px 0;border-top:1px solid #ffffff1a}.schritt li b{text-align:right}.schritt .kosten{font-weight:700}.schritt .kosten small{font-size:14px;font-weight:600}.schritt .kosten .z{display:inline-block;width:18px;height:18px;margin:0 2px;vertical-align:-3px}
+#trupp2 span,#trupp3 span{position:absolute;right:-3px;top:-5px;min-width:20px;padding:0 4px;border-radius:9px;background:#0c0a08;border:1px solid var(--rand);font:700 13px/17px Barlow,sans-serif;text-align:center}#trupp2 i,#trupp3 i{position:absolute;left:3px;right:3px;bottom:2px;height:6px;background:#0c0a08;border-radius:2px;overflow:hidden}#trupp2:not(.an) canvas,#trupp3:not(.an) canvas{opacity:.75}
+#trupp.drei{gap:3px}#trupp.drei>button{width:50px}#trupp.drei canvas{width:44px;height:44px}#trupp.drei #befehl{width:60px}#trupp.vier>button{width:48px}#trupp.vier canvas{width:42px;height:42px}#trupp.vier #befehl{width:60px}
+.heldenwahl:has(:nth-child(3)){grid-template-columns:repeat(3,minmax(0,1fr))}.heldenwahl:has(>:nth-child(4)){grid-template-columns:repeat(4,minmax(0,1fr))}.heldenwahl:has(:nth-child(3)) button{flex-direction:column;gap:2px;text-align:center}
+@media(orientation:landscape) and (max-height:479px){.handel .sorte{grid-template-columns:1fr}#wkarten.aliste{grid-template-columns:1fr 1fr}#wkarten.aliste>.menge{grid-column:1/-1}}
+#befehle{max-height:max(96px,calc(var(--buehne,60vh) - var(--fuss) - 70px - var(--oben)));overflow-y:auto;overscroll-behavior:contain;touch-action:pan-y}#befehle button{flex:none}
+@media(max-width:360px){#stube span{display:none}#stube{padding:3px 8px}}
+
+.sstufen{list-style:none;margin:6px 0;padding:0}.sstufen li{display:block;padding:3px 0;text-align:left}.sstufen b{color:#8ff0ff;margin-right:6px}.spezialbuch{border-top:1px solid #ffffff22;padding:8px 0}
+/* Veteranenwahl */
+.veteran{margin:10px 0;border:1px solid var(--rand);border-radius:7px;background:#0005;padding:0 10px}.veteran summary{min-height:44px;display:flex;align-items:center;gap:8px;cursor:pointer;color:var(--gold);font:700 18px/1.2 Cinzel,'Times New Roman',serif}.veteran summary::before{content:'▸'}.veteran[open] summary::before{content:'▾'}.veteran small{font:400 13px/1.3 inherit;font-family:inherit;opacity:.85}.veteran summary small,.veteran h3 small{font-family:system-ui,sans-serif;color:#e8e2d0}
+.veteran h3{margin:12px 0 2px;font-size:16px;color:#ffe9a8}.eintrag.vwahl{grid-template-columns:auto minmax(0,1fr);align-items:start}.vwahl>button{grid-column:1/-1;min-height:44px;font-size:15px}.veteran .zeile{margin:4px 0 8px}.veteran .zeile button{min-height:44px}
+.vkarte{grid-column:1/-1;width:100%;max-height:190px;background:#1c2a1a;border-radius:6px}.vkarte rect{fill:#8a8f98}.vweg{fill:none;stroke:#b99a62;stroke-width:.8;stroke-linejoin:round}.vform{fill:#8dff6a66;stroke:#8dff6a99}.vform circle{stroke-width:.08}.vheld{fill:#ffd24a;stroke:#000;stroke-width:.08}
+
+/* ---------- Vorrat der acht Helden (Kohlen, Töne, Tropfen, Sterne, Bolzen, Reserve) im Heldenbild ---------- */
+#hbild{position:relative}#vorrat{position:absolute;left:0;right:0;top:2px;display:flex;justify-content:center;gap:2px;pointer-events:none}#vorrat[hidden]{display:none}#hbild.punkt #vorrat{left:16px}
+#vorrat i{flex:0 1 8px;height:8px;border-radius:50%;border:1px solid #0a0806;background:#1a1612cc}#vorrat i.an{background:var(--v);box-shadow:0 0 5px var(--v)}#vorrat b{padding:0 5px;font:700 11px/14px Barlow,sans-serif;color:var(--v);background:#0c0a08d9;border-radius:6px}
+
+/* Ausblick auf die nächsten Wellen im Endlosspiel */
+#ausblick{display:flex;align-items:center;gap:6px;font-weight:700;background:linear-gradient(#ffffff26,#0000 45%,#00000059),#252d36e8}#ausblick[hidden]{display:none}#ausblick .z{width:28px;height:28px;margin:0}
+#wkarten.ausblick{display:grid;gap:8px;font-size:15px;line-height:1.35}.ausblick p{margin:0}.ausblick .schalter{display:flex;align-items:center;gap:10px;padding:6px 10px;min-height:52px;text-align:left}.ausblick .schalter.an{background:var(--gewaehlt);border-color:var(--gold);box-shadow:inset 0 0 0 1px var(--gold)}.ausblick .schalter .z{width:30px;height:30px;margin:0;flex:none}.ausblick small{display:block;font-size:14px;font-weight:600;opacity:.92}
+.awelle{display:grid;gap:7px;padding:9px 10px;border:1px solid var(--rand);border-radius:7px;background:#0005}.awelle.boss{border-color:#ff8a6a}#wkarten .awelle h2{display:flex;align-items:center;gap:8px;margin:0;font:700 18px/1.15 Barlow,sans-serif;color:var(--gold)}.awelle h2 .z{width:30px;height:30px;margin:0;flex:none}.awelle h2 small{color:#f0eadc;font-size:15px}
+.awelle ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:4px 10px}.awelle li{display:flex;align-items:center;gap:8px}.awelle li .gbild{width:46px;height:46px;flex:none}.awelle li b{display:block}
+.awelle .gesetz{display:flex;align-items:flex-start;gap:7px}.awelle .gesetz .z{width:22px;height:22px;margin:0;flex:none}.awelle .luecke{display:flex;align-items:center;gap:8px;padding:6px 8px;border-left:4px solid #ff9a4a;border-radius:4px;background:#ff9a4a24}.luecke span{flex:1}.luecke button{min-height:44px;padding:4px 12px;font-weight:700}.awelle .rat{opacity:.92}.awelle .rat::before{content:'Hilft: ';font-weight:700}
+.zuletzt{padding:8px 10px;border-radius:6px;background:#ff6a5a26;border-left:4px solid #ff6a5a}
+@media(max-width:430px),(orientation:landscape) and (max-height:479px){#ausblick span,#stube span{display:none}#ausblick,#stube{padding:3px 9px}}
+@media(orientation:landscape) and (min-width:700px){#wkarten.ausblick:has(.awelle:nth-of-type(2)){grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.ausblick>:not(.awelle){grid-column:1/-1}.awelle ul{grid-template-columns:1fr}}
+@media(orientation:landscape) and (max-height:479px){.info.fest.tinfo dl{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr)}}
+
+/* Kleines Bild im Browser am PC: Die Seite selbst zeigt solange nur, wo das Spiel ist. */
+#bildweg{display:none}body.bildweg #buehne>#bildweg{position:absolute;inset:0;z-index:5;display:grid!important;place-content:center;justify-items:center;gap:14px;background:#11151a;font-size:20px;text-align:center}#bildweg p{margin:0}#bildweg button{min-height:48px;padding:0 24px;font-size:18px}body.bildweg #feld{visibility:hidden}
+
+/* ---------- Anzeige im Spiel: Wacht, Held und Bauen als eigene Felder, Zustände auch ohne Farbe ---------- */
+#wacht,#leiste.mitheld #held,#auswahl{border-radius:5px}body:not(.wachtoben) #wacht{background:#6ab8ff30;box-shadow:0 0 0 3px #6ab8ff30}#leiste.mitheld #held{background:#ffd24a24;box-shadow:0 0 0 3px #ffd24a24}#auswahl{background:#0004;box-shadow:0 0 0 3px #0004}
+.bau.arm{position:relative;border-style:dashed}.bau.arm:not(.an)::before{content:'';position:absolute;left:3px;top:3px;width:13px;height:13px;border-radius:50%;background:linear-gradient(#ff9d88,#ff9d88) center/7px 2px no-repeat,#11151a;box-shadow:0 0 0 1px #ff9d88;z-index:1}#turm .arm{border-style:dashed}#btext .mangel{color:#ff9d88;font-weight:700}
+header b{position:relative}header b::before{content:'';position:absolute;inset:calc((100% - 46px)/2) -2px}#wechsel{z-index:1}
+@media(min-width:820px),(orientation:landscape){header b{min-width:40px}}
+@media(max-width:819px) and (orientation:portrait){#vorschlag>div:nth-child(n+3){display:none}}
+header button{position:relative}header button::before{content:'';position:absolute;inset:-3px -2px -5px}
+@media(orientation:landscape) and (max-height:479px){header b::before,header button::before{inset:-6px -2px auto;height:52px}}
+
+/* ---------- Ausblick: Gegner und Türme führen in die Bücher, dazu der Verlauf ---------- */
+.awelle li>button{display:flex;align-items:center;gap:8px;width:100%;padding:2px 6px 2px 2px;text-align:left;background:#0003;border-color:#a87a4266}.awelle .luecke{flex-wrap:wrap}.luecke small{flex:1 0 100%;display:flex!important;flex-wrap:wrap;align-items:center;gap:6px}.luecke small button{font-size:14px;font-weight:600;background:#0004}.passt{padding:6px 8px;border-left:4px solid #6ac46a;border-radius:4px;background:#6ac46a22}.passt::before{content:'✓ ';font-weight:700;color:#9dffb0}
+.verlauf summary{display:flex;align-items:center;min-height:46px;padding:0 10px;border:1px solid var(--rand);border-radius:7px;background:#0005;font-weight:700;cursor:pointer}.verlauf summary::before{content:'▸';margin-right:8px;color:var(--gold)}.verlauf[open] summary::before{content:'▾'}.verlauf ul{list-style:none;margin:6px 0 0;padding:0;display:grid;gap:4px}.verlauf li{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;padding:6px 8px;border-left:4px solid #6ac46a;border-radius:4px;background:#0004}.verlauf li.durch{border-left-color:#ff6a5a}
+
+/* ---------- Ausrüstung planen, Suche in der Tasche ---------- */
+.anzug .rechts{grid-template-rows:auto auto auto 1fr auto}.werkzeug .buchsuche{margin:0}
+.plan{margin:0 0 10px;padding:8px;border:1px solid var(--rand);border-radius:7px;background:#0004}#finhalt .plan h2{display:flex;align-items:center;gap:8px;margin:0 0 5px}.plan h2 .kopf{width:34px;height:34px}.plankopf h2{margin:4px 0!important}.plan .tzeile>button:disabled{opacity:1;color:inherit}.plan .legt{min-width:92px;font-size:13.5px}
+.planwerte{list-style:none;margin:0 0 6px;padding:0;font-size:14.5px}.planwerte li{display:flex;justify-content:space-between;gap:10px;padding:3px 0;border-bottom:1px solid #ffffff17}.planwerte .gut,.setfolge.gut{color:#9df09a}.planwerte .schlecht,.setfolge.schlecht{color:#ffae9a}.setfolge{margin:0 0 5px;font-size:13.5px;font-weight:600;line-height:1.25}
+#finhalt[data-s=tasche]:has(.plankopf){padding-bottom:0}body:has(.plankopf) #griff{display:none}.planfuss{position:sticky;bottom:0;z-index:1;display:grid;grid-template-columns:1fr 1.6fr;gap:8px;margin:0 -4px;padding:8px 4px 10px;background:#1a2026f7}.planfuss button{min-height:50px;font-weight:700}
+#finhalt[data-s=tasche] .blatt:has(.plankopf){display:block;padding-bottom:0}ul.getragen{list-style:none;margin:8px 0 0;padding:0;display:grid;gap:4px}ul.getragen li{display:flex;align-items:center;gap:8px;font-weight:600}ul.getragen .ding{width:40px;height:40px;margin:0}ul.getragen small{display:block;font-weight:500;opacity:.85}
+/* Wer sucht, braucht den Platz für die Treffer, nicht für die übrigen Werkzeuge. */
+.werkzeug:has([data-lagersuche]:not(:placeholder-shown))>:not(.buchsuche){display:none}
+/* Im schwebenden Bild am Handy gibt es keine Pausentaste zu sehen, deshalb sagt das Bild selbst, dass es steht. */
+body.schwebt.steht #buehne::after{content:'Angehalten';position:absolute;inset:0;z-index:4;display:grid;place-content:center;background:#0009;font-size:17px;font-weight:700}
+/* Im Wachtauftrag nicht erlaubte Türme bleiben an ihrem Platz, damit die Leiste und die Tasten gleich bleiben. */
+.bau.zu{opacity:.32;filter:grayscale(1)}#kp{white-space:pre-line}
+
+/* ---------- 1.30.1: Handy hochkant ---------- */
+/* „Schmiede“ ist das längste Wort der Leiste und bekommt etwas mehr Platz, sonst läuft es über den Rand. */
+@media(min-width:431px) and (max-width:819px){body:not(.ohneheld) #freiter{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr) repeat(3,minmax(0,1fr)) 38px}#freiter #fzu{min-width:0}}
+@media(max-width:430px){body:not(.ohneheld) #freiter{grid-template-columns:repeat(3,minmax(0,1fr)) minmax(0,1.2fr) repeat(3,minmax(0,1fr)) 36px}}
+/* Runen: Die Knöpfe stehen neben dem Text und rutschen erst darunter, wenn es zu eng wird. */
+.eintrag.rune{display:flex;flex-wrap:wrap}.rune>.ding{flex:none}.rune>p{flex:1 1 140px;min-width:0}.rune .taten{margin-left:auto}
+/* Meldungen stehen unten, damit sie die Namen der Helden nicht verdecken. Tasche und Talente haben unten eigene Knöpfe. */
+@media(orientation:portrait) and (max-width:819px){#fenster>div:not(:has(#finhalt:is([data-s=tasche],[data-s=talente]))) #fmeldung{top:auto;bottom:10px}}
+/* Bei großer Schrift passt „Forschung“ sonst nicht in seinen Knopf. */
+@media(max-width:430px){.baenke{grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,1.18fr)}}
+/* „Knochentrommler“ bleibt in einer Zeile. */
+#wkarten.gegnerbuch nav button{font-size:12px;letter-spacing:-.35px;overflow-wrap:normal;hyphens:auto}
+/* Zweite Seite der Bauleiste: dreizehn Knöpfe, am Handy sieben in einer Reihe, quer fünf. */
+@media(max-width:819px),(max-height:479px){#auswahl.sieben,#leiste.mitheld #auswahl.sieben{grid-template-columns:repeat(7,minmax(0,1fr))}#auswahl.sieben #bmehr{grid-column:7}.sieben .bau[id^=bau-] em{letter-spacing:-.4px;font-size:13px}}
+@media(max-width:819px) and (orientation:portrait){.sieben .bau[id^=bau-] u .z{width:12px;height:12px;margin:0}}
+@media(min-width:820px) and (min-height:480px){.sieben .bau[id^=bau-] b{font-size:14px;letter-spacing:-.5px}}
+.bau.an u{color:#f0c08a}
+@media(orientation:landscape) and (max-height:479px) and (min-width:560px){#auswahl.sieben,#leiste.mitheld #auswahl.sieben{grid-template-columns:repeat(5,minmax(0,1fr))}#auswahl.sieben #bmehr{grid-column:5}}
+@media(max-width:400px) and (orientation:portrait){.sieben .bau[id^=bau-] canvas,#leiste.mitheld .sieben .bau[id^=bau-] canvas{width:22px;height:22px}.sieben .bau[id^=bau-] em{font-size:12px}.sieben .bau b[data-k]::after,.sieben .bau[id^=bau-] b{font-size:11.5px}}
+/* Wechselnde Fronten: Ankündigung, Schilder an Toren und Zielen */
+#front{flex:1 0 100%;display:grid;gap:5px;justify-items:start;pointer-events:none!important}#front[hidden]{display:none}#front>*,#frontkopf>*{pointer-events:auto}#frontkopf{display:flex;flex-wrap:wrap;gap:5px;align-items:start;max-width:100%;pointer-events:none!important}
+#frontliste{display:flex;flex-wrap:wrap;gap:5px;max-width:100%}#frontliste button{display:flex;align-items:center;gap:5px;min-height:40px;max-width:100%;padding:3px 8px 3px 4px;font-size:clamp(13.5px,3.7vw,15px);letter-spacing:-.1px;line-height:1.15;font-weight:600;text-align:left;background:#11161ce6}#fdeck{background:linear-gradient(#ffffff26,#0000 45%,#00000059),#252d36dd;font-weight:600}#frontliste button[aria-expanded=true],#fdeck[aria-pressed=true]{border-color:var(--gold);box-shadow:0 0 0 1px var(--gold)}
+.tor{display:inline-grid;place-items:center;flex:none;width:25px;height:25px;border-radius:50%;border:2px solid #16101c;background:var(--t);color:#16101c;font:800 16px/1 Barlow,system-ui,sans-serif}
+body:has(#frontinfo:not([hidden])) :is(#griff,#vorschlag){display:none}#frontinfo{width:min(100%,430px);max-height:min(36vh,300px);overflow-y:auto;padding:9px 11px;border-radius:7px;border:1px solid var(--rand);background:#11161cf2;font-size:15px;line-height:1.3}#frontinfo[hidden]{display:none}#frontinfo p{margin:0 0 7px}#frontinfo ul{list-style:none;margin:0 0 7px;padding:0;display:grid;gap:5px}#frontinfo li{display:flex;gap:8px;align-items:center}#frontinfo li img{width:40px;height:40px;flex:none}#frontinfo small{display:block;color:#e6d9b8;font-size:14px}#frontinfo button{min-height:44px;padding:4px 12px;margin:0 6px 0 0;font-size:15px}#frontinfo .fzu{float:right;width:44px;padding:0;margin:-5px -7px 2px 6px}
+.paesse{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:7px}.paesse section{display:grid;gap:5px;align-content:start;padding:7px;border:1px solid var(--rand);border-radius:6px}.paesse .offen{border-color:var(--gold)}#frontinfo .paesse button{margin:0;width:100%}
+#frontneu{margin:0;padding:4px 9px;min-height:32px;border-radius:5px;border:1px solid var(--rand);background:#11161cd9;font-size:14px;font-weight:500;line-height:1.3;text-align:left;max-width:min(100%,430px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}#frontneu[aria-expanded=true]{white-space:normal}.lehrsatz{color:#ffe9a8}#grenz,#fpass,#fausbau{background:linear-gradient(#ffffff26,#0000 45%,#00000059),#252d36dd;font-weight:600}#fausbau{border-color:var(--gold)}#fpass.leise{opacity:.75}
+#tore{position:absolute;inset:0;overflow:hidden;pointer-events:none;z-index:0}#tore[hidden]{display:none}#tore button{position:absolute;left:0;top:0;display:flex;align-items:center;gap:4px;min-height:34px;padding:2px 8px 2px 3px;border-radius:18px;border:2px solid #16101c;background:#11161cde;color:#fff;font-size:15px;font-weight:700;line-height:1;white-space:nowrap;pointer-events:auto;box-shadow:0 2px 6px #0009}#tore button[hidden]{display:none}
+#tore button::after{content:'';position:absolute;inset:-6px}#tore .tschild:not(.an){min-height:0;padding:0;border:0;background:none;box-shadow:none;opacity:.62}#tore .tschild:not(.an) .tor{width:20px;height:20px;font-size:13px;background:#8d8794}#tore .tschild.an{border-color:var(--gold)}#tore small{display:flex;align-items:center;gap:2px;font-size:13px;color:#ffe9a8}#tore svg{width:15px;height:15px}#tore .richtung{display:grid;color:var(--gold)}#tore .zschild{padding:2px 8px;border-color:#ffd86a;color:#ffe9a8;font-size:14px;min-height:26px}#tore .draussen{outline:2px dashed #ffd24a;outline-offset:1px}
+#uebersicht.gross{width:120px;height:152px}
+@media(orientation:landscape) and (max-height:479px){#frontinfo{max-height:44vh}#uebersicht.gross{width:92px;height:116px}#frontneu{max-width:70%}}
+.afront{display:flex;align-items:center;gap:7px;margin:8px 0 4px;font:700 16px/1.2 Barlow,system-ui,sans-serif;color:#ffe9a8}
+
+/* 1.39.1: Keine Schrift unter einer anderen. Hinweise stehen immer oben unter den Knöpfen, dort liegt sonst nichts. --fuss ist die Unterkante für alles am unteren Feldrand,
+   --reihe die Höhe der Heldenknöpfe, wenn drei oder mehr die ganze Breite brauchen. Wer dort etwas Neues hinlegt, rechnet mit beiden. */
+#trupp{bottom:var(--fuss)}#buehne:has(#lehre:not([hidden])){--fuss:var(--lehre,90px)}#buehne:has(#trupp.drei:not([hidden])){--reihe:62px}
+#buehne:has(#trupp:not(.drei,[hidden])) #trupp{max-width:calc(100% - 12px)}
+/* Ist eine Auswahl aufgeklappt, weichen die Knöpfe daneben, solange sie offen ist. */
+#buehne:has(#befehle:not([hidden])) :is(#ausbau,#fremde,#kraefte,#uebersicht,#funde,#hinweis),#buehne:has(#schnell:not([hidden])) :is(#ausbau,#fremde,#kraefte,#uebersicht){display:none}
+/* Kleine Handys: Hinweis und Fund lassen rechts Platz für den Taschenknopf und werden knapper. */
+@media(orientation:portrait) and (max-height:760px){#griff{top:calc((100% - var(--gh))*var(--wy,.13))}#hinweis{left:6px;transform:none;max-width:calc(100% - 82px);padding:5px 10px;font-size:14px;line-height:1.2}#funde{max-width:calc(100% - 82px)}}
+@media(max-height:680px){#funde>div p{line-height:1.15}#funde p>span,#funde small{-webkit-line-clamp:1}#buehne:has(#warnung.an) #funde{visibility:hidden}#buehne:has(#lehre:not([hidden])) :is(#funde,#befehle){display:none}}
+.steile .ding u{gap:1px}.steile .ding u i{width:6px;height:6px}#turm.mitstein #tstein{overflow:visible}
+@media(orientation:landscape) and (max-height:520px){.rechts .doppel{gap:3px}.rechts .doppel button{padding:3px 1px;font-size:clamp(10px,calc(1.75vw/var(--gross,1)),14px);letter-spacing:-.3px}}
+/* Wechselnde Fronten: Die Übersichtskarte weicht, solange oben etwas steht, das bis zu ihr reichen kann. Auf kleinen Bühnen gilt immer nur eine Meldung zugleich. */
+@media(max-height:1000px){body:has(#frontinfo:not([hidden])) #uebersicht,#buehne:has(#warnung.an,#funde>*) #uebersicht{display:none}}
+@media(max-height:900px){#buehne:has(#warnung.an) :is(#frontinfo,#frontneu){display:none}}
+@media(max-height:680px){#buehne:has(#front:not([hidden])) #uebersicht{display:none}}
+@media(max-height:760px){body:has(#frontinfo:not([hidden])) :is(#ausbau,#kraefte,#fremde,#trupp,#hinweis),#buehne:has(#front:not([hidden])):has(#warnung.an) #hinweis{display:none}}
+#pfeile{z-index:0}#tore{z-index:1}#warnung:not(.an){transition:none}
+
+/* Grenzlande: Knopf der Sonderregel und Schilder an A und B */
+#grenz.waehlt{border-color:var(--gold)}#frontinfo [data-tu=seite]{display:inline-flex;align-items:center;gap:6px}#frontinfo [data-tu=seite][aria-pressed=true]{border-color:var(--gold);color:#ffe9a8}#frontinfo small{color:#d8d0c0}
+#tore .sonder .tor,#frontinfo [data-tu=seite] .tor{border-radius:5px;background:#fff2b8!important}#tore .tschild.sonder:not(.an){opacity:.85}#tore .tschild.sonder:not(.an) .tor{background:#b8ae90!important}
+
+/* 1.41.1: Ratschläge (#vorschlag) stehen wie Hinweise oben, direkt unter den Knopfzeilen. Unten bleiben die Knöpfe unter sich. Reihenfolge von oben: Knöpfe, Warnung, Ratschlag (--kante), Hinweis, Funde (--oben). --rat misst wechsel.js. */
+#buehne{--kante:var(--zeilen,58px)}#buehne:has(#warnung.an){--kante:calc(var(--zeilen,58px) + var(--warnung,48px))}#buehne,#buehne:has(#warnung.an){--oben:calc(var(--kante) + var(--rat,0px))}
+#buehne #vorschlag{top:var(--kante);bottom:auto}#vorschlag small b{display:inline;font-size:inherit}#vorschlag small>span{display:inline-block}
+#buehne:has(#befehle:not([hidden])) #vorschlag,body:has(#befehle:not([hidden])) #griff{display:none}
+@media(max-height:860px){#vorschlag>div:nth-child(n+2){display:none}#buehne:has(#warnung.an) #vorschlag{display:none}}
+#trupp.drei #befehl,#trupp.vier #befehl{width:70px}
+/* Der verschiebbare Knopf ist auf dem Feld größer, darunter hängt der Trankknopf. --wg: Durchmesser, --gb und --gh: Breite und Höhe des Paars. Im Fenster bleibt er allein und klein. */
+#schwebe{--wg:72px;--gb:78px;--gh:118px}body:has(#fenster.an) #schwebe{--wg:58px;--gb:58px;--gh:58px}body:has(#fenster.an) #wtrank,#wtrank[hidden]{display:none}
+body:not(:has(#fenster.an)) #wechsel .z{width:38px;height:38px}body:not(:has(#fenster.an)) #wechsel span{font-size:13px}
+#wtrank{position:relative;display:grid;grid-template-columns:24px auto;place-content:center;align-items:center;column-gap:3px;width:78px;height:48px;min-height:0;margin-top:-2px;padding:0 4px;border-radius:14px;border:2px solid #8d8794;background:#161c22f2;box-shadow:0 4px 12px #000b;pointer-events:auto;touch-action:none}
+#wtrank>*{pointer-events:none}#wtrank .z{width:24px;height:24px;margin:0}#wtrank b{font-size:17px;line-height:1;text-align:left}#wtrank small{grid-column:1/3;font-size:12.5px;font-weight:700;line-height:1.1;white-space:nowrap}#wtrank[aria-pressed=true]{border-color:#7ae07a;background:#1c3a20f2}#wtrank[aria-pressed=true] small{color:#a8ffb0}
+/* Flache Bühnen: Das Paar liegt nebeneinander, die Kräfte stehen links neben „Ausbau“ statt darüber. --ab und --kb misst wechsel.js: Breite von „Ausbau“ und der Kräfte. */
+@media(orientation:portrait) and (max-height:860px),(orientation:landscape) and (max-height:520px){
+body:not(:has(#fenster.an)) #schwebe{--wg:58px;--gb:134px;--gh:58px}body:not(:has(#fenster.an)) #griff{grid-template-columns:58px 78px;align-items:center}body:not(:has(#fenster.an)) #wtrank{margin:0 0 0 -2px}body:not(:has(#fenster.an)) #wechsel .z{width:32px;height:32px}
+#buehne#buehne#buehne #kraefte,#buehne#buehne#buehne #fremde{flex-direction:row-reverse;flex-wrap:wrap-reverse;bottom:calc(var(--fuss) + var(--reihe))}#buehne#buehne#buehne #kraefte{right:calc(6px + var(--ab,0px));max-width:calc(100% - 12px - var(--ab,0px))}#buehne#buehne#buehne #fremde{right:calc(6px + var(--ab,0px) + var(--kb,0px));max-width:calc(100% - 12px - var(--ab,0px) - var(--kb,0px))}
+#hinweis,#warnung,#funde{z-index:5}#hinweis{background:#11151a}#funde>div{background:#11151a} /* kurze Meldungen liegen hier oben auf, Tipps gehen durch sie hindurch */
+}
+@media(orientation:portrait) and (max-height:860px){#buehne#buehne:has(#kraefte>*,#fremde>*) #uebersicht{bottom:calc(var(--fuss) + var(--reihe) + 60px)}}@media(orientation:portrait) and (max-height:760px){#buehne#buehne:has(#kraefte>*,#fremde>*) #uebersicht{display:none}}
+@media(orientation:landscape) and (max-height:520px){#buehne:has(#trupp.drei:not([hidden])){--reihe:70px}} /* darunter passt das Paar neben die Heldenknöpfe */
+@media(orientation:portrait) and (max-height:680px),(orientation:landscape) and (max-height:400px){#buehne:has(#front:not([hidden])) #vorschlag{display:none}}
+/* Kombi-Buch: lange Namen passen in den Knopf, die Gruppen stehen dicht untereinander. */
+#wkarten.buch h3{margin:10px 0 4px;font-size:15px}#wkarten.buch h3+nav{grid-template-columns:repeat(auto-fill,minmax(108px,1fr));margin-bottom:0}#wkarten.buch .kombikopf{margin-top:16px;scroll-margin-top:8px}#wkarten.buch .paar>div+h2{margin-top:12px!important}#wkarten.buch .paar>p+h2{margin-top:12px!important}#wkarten.buch .preis{white-space:nowrap}#kalle{grid-column:1/-1;width:100%;min-height:48px}#tinfo b{hyphens:auto}
+
+/* Forschung (1.44.0): vier Zweige, Wahlen nebeneinander */
+#tumzug{grid-column:1/-1;min-height:40px}#tumzug[hidden]{display:none}
+.fzweig{margin:14px 0 0;border-left:4px solid var(--zw,#888);padding-left:10px}.fzweig.f-bau{--zw:#8ad0ff}.fzweig.f-krieg{--zw:#ff8a5a}.fzweig.f-lehre{--zw:#b8f07a}.fzweig.f-stadt{--zw:#ffd24a}
+.fzweig h3{margin:0 0 4px;font-size:18px;color:var(--zw)}.fzweig h3 small{display:inline-block;margin-left:8px;font-size:14px;font-weight:400;color:#fff;opacity:.8}
+.fkarte{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:10px;align-items:center;padding:8px 0;border-top:1px solid #ffffff1f}.fkarte p{margin:0;font-size:14px;line-height:1.35}.fkarte p>span:not(.fstufen){display:block}.fkarte button{font-size:17px;min-width:56px;min-height:44px}
+.fstufen{display:inline-flex;gap:3px;margin-left:8px;vertical-align:1px}.fstufen i{width:9px;height:9px;border-radius:50%;border:1px solid var(--zw);opacity:.7}.fstufen i.an{background:var(--zw);opacity:1}.fkarte p>small{margin-left:8px}
+.fwert{color:#ffe9a8}.fgrund{color:#ffc89a}.fkarte.zu .ding{opacity:.55}
+.fgruppe{margin:6px 0 10px;padding:8px;border:1px solid #ffffff2e;border-radius:8px;background:#0003}.fgruppe h4{margin:0 0 6px;font-size:14.5px;font-weight:600}.fgruppe h4 small{display:block;font-size:13.5px;font-weight:400;color:#ffc89a}
+.fwahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.fwahl.viele{grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr))}
+.fwahl .fkarte{display:flex;flex-direction:column;align-items:stretch;gap:6px;padding:8px;border:1px solid #ffffff24;border-radius:8px;background:#ffffff0a}.fwahl .fkarte>.ding{align-self:center}.fwahl .fkarte p{flex:1}.fwahl .fkarte p>b{display:block;overflow-wrap:anywhere;hyphens:auto}.fwahl .fstufen{margin:3px 0}.fwahl .fkarte.an{border-color:#ffd24a;background:#ffd24a1a}
+.fneu{margin-top:16px;gap:10px}.fneu span{font-size:14px;line-height:1.35}.fneu button{min-height:44px;flex:none}
+/* Am Handy steht „Umziehen“ am Feldrand neben der Leiste, sonst fehlte den Turmwerten der Platz. */
+@media(max-width:819px) and (orientation:portrait){#tumzug{position:absolute;left:50%;bottom:calc(100% + 8px);transform:translateX(-50%);white-space:nowrap;padding:4px 14px;z-index:4}}
+@media(orientation:landscape) and (max-height:479px) and (min-width:560px){#tumzug{position:absolute;right:calc(100% + 8px);bottom:8px;white-space:nowrap;padding:4px 14px;z-index:4}}
+@media(max-width:819px) and (orientation:portrait),(orientation:landscape) and (max-height:479px) and (min-width:560px){#leiste.turm{position:relative}}
+.fwahl.viele>:last-child:nth-child(odd){grid-column:1/-1}
+.teigen{margin:8px 0;padding:8px 11px;border-radius:8px;border:1px solid color-mix(in srgb,var(--s) 55%,#0000);background:color-mix(in srgb,var(--s) 14%,#0005);font-size:14.5px;line-height:1.38}.teigen b{color:var(--s);font-size:16px}.teigen p{margin:3px 0}.teigen small{opacity:.8;font-size:13px}
+
+/* Das Große Horn (1.47.0): Knopf bei der Wacht, drei Karten, Zielleiste und Folgeknopf */
+#wacht #horn{--s:#ffd24a;--v:0deg;flex:0 0 50px;width:50px;display:grid;place-items:center;border-radius:50%;border:0;background:#0b1118;overflow:visible}#horn[hidden]{display:none}
+#horn i{position:absolute;inset:0;margin:auto;width:46px;height:46px;border-radius:50%;background:conic-gradient(var(--s) var(--v),#3b4450 0);-webkit-mask:radial-gradient(circle,#0000 19px,#000 19.5px);mask:radial-gradient(circle,#0000 19px,#000 19.5px)}
+#horn span{display:grid;opacity:.75}#horn span .z{width:26px;height:26px;margin:0 0 9px}#wacht #horn b{display:block;padding:0;position:absolute;left:0;right:0;bottom:3px;font:700 14px/15px Barlow,sans-serif;text-align:center;text-shadow:0 1px 2px #000,0 0 4px #000,0 0 4px #000}
+#horn.voll span,#horn.wirkt span{opacity:1}#horn.voll i{box-shadow:0 0 9px var(--s)}#horn.an{outline:2px solid #fff;outline-offset:1px}#horn.frisch i{animation:hornvoll .7s ease-out 1}@keyframes hornvoll{0%{transform:scale(1.35);opacity:.2}100%{transform:none;opacity:1}}
+.wachtoben #wacht #horn{width:50px;height:46px}body:not(.wachtoben) #wacht #horn{height:100%}
+#machtwahl{position:absolute;left:50%;bottom:6px;transform:translateX(-50%);width:min(760px,calc(100% - 12px));max-height:calc(100% - 12px);overflow:auto;z-index:6;padding:8px;border-radius:8px;border:2px solid var(--gold);background:#11151af2;box-shadow:0 6px 24px #000c}#machtwahl[hidden],#machtziel[hidden],#machtfolge[hidden]{display:none}
+#machtwahl header{all:unset;display:flex;align-items:center;gap:10px;font-size:18px}#machtwahl header b{color:var(--gold);font-size:18px;white-space:nowrap;display:block}#machtwahl header button{margin-left:auto;min-width:44px;min-height:40px}#machtwahl .mher{margin:2px 0 7px;font-size:14px;opacity:.9}
+#machtwahl>div{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#machtwahl .mkarte{display:flex;flex-direction:column;align-items:center;gap:2px;height:auto;min-height:0;padding:8px 6px;border-color:var(--s);text-align:center;white-space:normal}.mkarte .z{width:42px;height:42px;margin:0}.mkarte>b{font-size:17px}.mdann i{font-style:normal}.mkarte small{font-size:13px;opacity:.9}.mkarte p b{font-size:inherit}.mkarte p{margin:3px 0 0;font-size:13.5px;line-height:1.25;font-weight:500;text-align:left}.mkarte em{margin-top:auto;padding-top:5px;font-style:normal;font-weight:700;font-size:14px;color:var(--s)}.mkarte.zu>span{opacity:.55}.mkarte.zu em{color:#ffc4b0}.mkarte kbd{font:700 13px Barlow,sans-serif;padding:0 5px;border:1px solid currentColor;border-radius:4px}
+#machtwahl footer{all:unset;display:flex;align-items:center;gap:8px;margin-top:7px;font-size:13px}#machtwahl footer span{flex:1}#machtwahl footer button{min-height:40px;font-size:13.5px;padding:4px 10px}
+#machtziel{--s:#fff;position:absolute;left:50%;bottom:6px;transform:translateX(-50%);display:flex;align-items:center;gap:6px;width:max-content;max-width:calc(100% - 12px);z-index:6;padding:6px;border-radius:8px;border:2px solid var(--s);background:#11151af2}#machtziel p{display:flex;flex-wrap:wrap;gap:2px 10px;margin:0 4px;font-size:15px;line-height:1.25}#machtziel p span{display:inline-flex;align-items:center;gap:3px}#machtziel p .z{width:19px;height:19px;margin:0}#machtziel button{min-height:50px;font-weight:700;white-space:nowrap}#machtziel .mja{min-width:96px;border-color:var(--s);font-size:17px}#machtziel .mja:disabled{opacity:.45}#machtziel .mja[hidden]{display:none}#machtziel .mnein{color:#ffc4b0}
+#machtfolge{--s:#fff;position:absolute;left:max(6px,env(safe-area-inset-left));bottom:6px;display:flex;align-items:center;gap:9px;min-height:56px;max-width:calc(100% - 12px);padding:5px 16px 5px 8px;border:2px solid var(--s);border-radius:30px;background:#11151af2;z-index:5;text-align:left}#machtfolge .z{width:40px;height:40px;margin:0}#machtfolge b{display:block;font-size:18px;line-height:1.15}#machtfolge small{display:block;font-size:14px;line-height:1.2}#machtfolge.zu{border-style:dashed}#machtfolge.zu span{opacity:.6}
+#buehne:has(#machtfolge:not([hidden])){--fuss:70px}#leiste{position:relative}#leiste>#machtziel{left:0;right:0;bottom:0;transform:none;width:auto;max-width:none;min-height:112px;border-width:2px 0 0;border-radius:0}.wachtoben #buehne>#machtziel{bottom:auto;top:8px}.wachtoben #buehne:has(#machtziel:not([hidden])){--zeilen:84px}#buehne:has(#machtwahl:not([hidden])) :is(#trupp,#kraefte,#fremde,#ausbau,#uebersicht,#machtfolge),#buehne:has(#karte.an) :is(#machtwahl,#machtziel,#machtfolge){display:none}body:has(#machtwahl:not([hidden])) #griff{display:none}body.schwebt :is(#machtwahl,#machtziel,#machtfolge){display:none!important}
+@media(max-width:559px){.mkarte .mdann i{display:none}.mkarte>b{font-size:15px}.mkarte p{font-size:13px;line-height:1.2}#machtwahl .mkarte{padding:6px 4px}#machtziel{width:calc(100% - 12px)}#machtziel p{flex:1;font-size:14px}#machtziel button{padding:4px 8px}#machtziel .mja{min-width:84px;font-size:16px}body:not(.wachtoben) #wbaum{flex-basis:60px}body:not(.wachtoben) #wkraft{width:46px}body:not(.wachtoben) #wacht{gap:4px}}
+@media(max-height:520px) and (min-width:560px){#machtwahl .mher{position:absolute;left:275px;right:70px;top:17px;margin:0}#machtwahl header{margin-bottom:5px}#machtwahl .mkarte{padding:5px 6px}}
+@media(max-height:520px){.mkarte .z{width:28px;height:28px}.mkarte .mdann i{display:none}body:not(.wachtoben) #wacht #horn i{width:38px;height:38px;-webkit-mask:radial-gradient(circle,#0000 15px,#000 15.5px);mask:radial-gradient(circle,#0000 15px,#000 15.5px)}#horn span .z{width:20px;height:20px}}
+.ruhig #horn.frisch i{animation:none}@media(prefers-reduced-motion:reduce){#horn.frisch i{animation:none}}
+body:not(.wachtoben) #machtwahl{position:fixed;left:6px;right:6px;bottom:max(6px,env(safe-area-inset-bottom));transform:none;width:auto;max-height:calc(100dvh - 60px)}#machtziel button{flex-shrink:0}
