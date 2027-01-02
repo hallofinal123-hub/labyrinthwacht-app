@@ -18,7 +18,7 @@ function taumeln(b, x, z, r, stark) {
 export const WUCHTKUNST = {
   /** Der schwere Einschlag. stark 1 bis 3, dazu Merkmale für die Art: fels, blitz, funkelt, rakete, speer, klinge, sturz, ring. */
   wumms({ b, f, x, z, e }) {
-    const n = e.stark ?? 2, r = e.r ?? 1.4; if (n < 2 && !b.darf('wumms1', 0.05)) return; b.wackeln = Math.max(b.wackeln, RUCK[n]); taumeln(b, x, z, r, 0.35 + n * 0.25);
+    const n = Math.min(3, Math.max(1, Math.round(e.stark ?? 2) || 2)), r = e.r ?? 1.4; if (n < 2 && !b.darf('wumms1', 0.05)) return; b.wackeln = Math.max(b.wackeln, RUCK[n]); taumeln(b, x, z, r, 0.35 + n * 0.25);
     const y = e.flug ? 1.15 : 0.35, viel = n / 2; const grell = b.darf('grell', 0.22) ? 1 : 0.4; f.licht.neu(x, y, z, '#ffffff', { l: 0.07 + n * 0.02, r: Math.min(1.7, r * (0.55 + n * 0.12)), a: 0.85 * grell }); f.licht.neu(x, y, z, e.farbe, { l: 0.2 + n * 0.07, r: Math.min(2.6, r * (0.95 + n * 0.2)), a: 0.55 * grell });
     f.ring(x, z, r * 1.08, '#ffffff', 0.22 + n * 0.05); f.ring(x, z, r * 1.25, e.farbe, 0.4 + n * 0.1); if (n > 1) f.ring(x, z, r * 0.6, e.farbe, 0.35); if (n > 2) f.ring(x, z, r * 1.9, e.farbe, 0.8);
     if (!e.flug) { f.staubwolke(x, 0.1, z, e.fels ? '#c0a888' : '#b8a68c', Math.round(7 * n), 0.35 + n * 0.1, 1.4 + n * 0.7); mal(b, x, z, r * 0.9, e.fels ? '#5a4632' : '#3a3036', 1.2 + n * 0.9, 0.55); }

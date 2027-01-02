@@ -66,7 +66,7 @@ const stollenbohrer = {
   kunst(e, art) { if (art === 'reise') this.bebe(e); },
   bebe(e) {
     const l = schaechte(e), { nachgebohrt: a, querschlag: b, hohlraum: c, brotzeit: d, hauptschacht: f } = e.k; if (!l.length) return;
-    for (const s of l) { const mehr = a ? Math.min(a.m, s.tief) * a.a : 0; if (mehr) e.war('nachgebohrt'); s.tief++; for (const g of e.knall(s, 1.1, e.w.a * (1 + mehr), { stark: 1 + Math.min(2, s.tief / 3), nur: boden, bild: { fels: true } })) if (c && gross(g) && !g.weg) { e.war('hohlraum'); e.brich(g, c.n, c.d); e.weh(g, c.a); } }
+    for (const s of l) { const mehr = a ? Math.min(a.m, s.tief) * a.a : 0; if (mehr) e.war('nachgebohrt'); s.tief++; for (const g of e.knall(s, 1.1, e.w.a * (1 + mehr), { stark: 1 + Math.min(2, Math.floor(s.tief / 3)), nur: boden, bild: { fels: true } })) if (c && gross(g) && !g.weg) { e.war('hohlraum'); e.brich(g, c.n, c.d); e.weh(g, c.a); } }
     if (b) for (let i = 0; i < l.length; i++) for (let j = i + 1; j < l.length; j++) if (weit(l[i], l[j]) <= b.r) { e.war('querschlag'); e.bahn(l[i], l[j], 0.55, b.a, { nur: boden }); }
     if (d && e.h.lp < e.h.maxLp) { e.war('brotzeit'); e.heile(e.h, d.a * l.length); } if (f && l.length >= f.n) { const schon = new Set(); for (const s of l) { const t = e.schuetzen(s, 2.5).filter((t) => !schon.has(t)).sort((x, y) => e.s.turmSchaden(y) - e.s.turmSchaden(x))[0]; if (t && e.schuss(t, f.a)) { schon.add(t); e.war('hauptschacht'); } } }
   },

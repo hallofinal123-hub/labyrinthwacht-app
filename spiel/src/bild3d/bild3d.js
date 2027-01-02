@@ -146,6 +146,11 @@ export class Bild3D {
     return true;
   }
   ganzesFeld() { this.sicht = { zoom: 1, x: 0, z: 0 }; this.stelleKamera(); }
+  /** Ein einziger Wert ohne Zahl (NaN) bliebe in der Kamera stehen, und das Feld wäre für immer weg. Darum prüft jedes Bild die Zahlen und fängt notfalls neu an. Liefert true, wenn etwas zu retten war. */
+  retteBlick() {
+    const s = this.sicht, r = this.ruhe, heil = (...z) => z.every(Number.isFinite), wackelt = heil(this.wackeln), blick = heil(s.zoom, s.x, s.z) && s.zoom >= 1, weit = !r || heil(r.x, r.y, r.z, this.mitte); if (wackelt && blick && weit) return false;
+    if (!wackelt) this.wackeln = 0; if (!blick) this.sicht = { zoom: 1, x: 0, z: 0 }; if (!weit && this.masse) this.passeAn(...this.masse); this.stelleKamera(); return true;
+  }
   /** Vergrößerung, bei der eine Kachel gut zu treffen ist. 1 heißt: Schon das ganze Feld ist groß genug. */
   get nahzoom() { const a = this.sicht; this.sicht = { zoom: 1, x: 0, z: 0 }; this.stelleKamera(); const [l] = this.punkt(0, this.h / 2), [r] = this.punkt(1, this.h / 2); this.sicht = a; this.stelleKamera(); const z = KACHEL / Math.max(1, r - l); return z > 1.12 ? Math.min(z, 3.2 * this.groesse) : 1; }
   /** Rückt nah genug heran, damit man Kacheln trifft, und schaut auf `ort` (Kachel) oder den Eingang. */
@@ -746,7 +751,7 @@ export class Bild3D {
     const gl = this.gelaende.glitzer; if (gl.length && Math.random() < dt * 5 * this.art.zierde) { const [gx, gy, gz] = gl[Math.floor(Math.random() * gl.length)]; this.effekte.licht.neu(gx, gy, gz, '#eafcff', { l: 0.5, r: 0.34 }); this.effekte.licht.neu(gx, gy, gz, '#9fe0ff', { l: 0.35, r: 0.14 }); }
     for (const p of this.gelaende.tore) if (Math.random() < dt * 7) { const q = Math.random() - 0.5; this.effekte.licht.neu(p.x + (p.dreh ? 0 : q), Math.random() * 1.2, p.z + (p.dreh ? q : 0), '#b46bff', { v: [0.2 * Math.sin(p.dreh), 0.4, 0.2 * Math.cos(p.dreh)], l: 1, r: 0.12 }); }
     { const f = spiel.feld, fluss = ui.probe?.ok ? ui.probe.fluss : ui.passprobe?.fluss, eine = f.routen?.[ui.route]; this.zeigeWeg(eine ? [f.routenweg(eine, fluss)] : f.routen ? f.wege(fluss) : [f.weg(fluss)], zeit, ui.probe?.ok || !!eine || !!ui.passprobe); if (f.routen) (this.wegmarken ??= new Wegmarken(this.szene)).zeige(ui.marken, this.b, this.h); else this.wegmarken?.zeige(null); } this.zeigeAuswahl(spiel, ui); this.effekte.bewege(dt);
-    this.wackeln = Math.max(0, this.wackeln - dt * 2); const w = this.ruhig ? 0 : this.wackeln * 0.35; this.stelleKamera((Math.random() - 0.5) * w, (Math.random() - 0.5) * w); this.effekte.licht.mass.value = this.effekte.staub.mass.value = this.gelaende.mass.value = this.grundmass;
+    this.retteBlick(); this.wackeln = Math.min(1, Math.max(0, this.wackeln - dt * 2)); const w = this.ruhig ? 0 : this.wackeln * 0.35; this.stelleKamera((Math.random() - 0.5) * w, (Math.random() - 0.5) * w); this.effekte.licht.mass.value = this.effekte.staub.mass.value = this.gelaende.mass.value = this.grundmass;
     // Schatten kosten so viel wie das halbe Bild. `jedes` zählt in Sechzigstelsekunden, damit sie bei 30 Bildern je Sekunde nicht öfter als nötig neu kommen.
     const dran = this.fest || (this.schattenUhr -= echt * 60) <= 0.5; if (this.art.schatten && (this.stelleSchatten(dran) || dran)) { this.r.shadowMap.needsUpdate = true; this.schattenUhr = this.art.jedes; }
     this.sammler.fern = this.modelle.grob && this.sicht.zoom < 1.5; this.sammler.sparsam = this.modelle.grob; this.gelaende.stelleFern(this.sammler.fern); this.hebe(1); this.szene.updateMatrixWorld(); this.hebe(-1); this.hebeHervor(spiel, zeit); this.sammler.sammle([this.tuerme.values(), this.gegner.values(), [...this.gegner.values()].flatMap((g) => g.frosch ?? []), this.geister.values(), this.leichen.map((l) => l.g), this.schuesse.values(), this.heldModelle.values()]); this.neuGebaut = false;
