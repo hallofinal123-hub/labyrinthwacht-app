@@ -1,13 +1,18 @@
-// Packt ein Heldenmodell aus und rechnet seine Senkrechten. Ohne three.js, damit es auch im Arbeiter neben dem Spiel läuft.
+// Packt Helden, Gegner, Türme und Landschaften aus und rechnet die Senkrechten der Helden. Ohne three.js, damit es auch im Arbeiter neben dem Spiel läuft.
 import { roh } from '../roh.js';
+import { liesNetz } from './netzcode.js';
 
-const entpacke = async (b) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
+export const entpacke = async (b) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
 /** Macht aus gepackten Unterschieden wieder Zahlen, `spalten` Reihen hintereinander. Jede Zahl steckt in drei Bytes, erst alle niedrigen. */
 export function entfalte(b, spalten) {
   const n = b.length / 3, lang = n / spalten, aus = new Int32Array(n);
   for (let s = 0, i = 0; s < spalten; s++) for (let k = 0, wert = 0; k < lang; k++, i++) { const q = b[i] | b[i + n] << 8 | b[i + 2 * n] << 16; wert += (q >>> 1) ^ -(q & 1); aus[i] = wert; }
   return aus;
 }
+
+const HELD = [0, 0, 0, 0, 0];
+/** Werte und Ecken einer Fassung, aus dem Zug-Format (`netz`) oder aus den älteren Unterschieden (`werte` und `ecken`), wie sie die Werkzeuge aus Blender schreiben. */
+export const liesFassung = async (q) => q.netz ? liesNetz(await entpacke(roh(q.netz)), q.stuecke.map((x) => x[1] / 3), HELD) : { werte: entfalte(await entpacke(roh(q.werte)), 5), ecken: entfalte(await entpacke(roh(q.ecken)), 1), punkte: q.punkte };
 
 /** Je Punkt die gemittelte Senkrechte aller Flächen, die sich dort treffen, gewichtet nach ihrem Winkel. */
 function senkrechte(ort, ecken) {
@@ -33,11 +38,35 @@ export function formfelder({ stuecke, punkte }, werte, ecken, mass) {
   return aus;
 }
 
-const bild = (b64) => createImageBitmap(new Blob([roh(b64)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+const bild = (b64, mehr) => createImageBitmap(new Blob([roh(b64)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...mehr });
 /** Aus dem Text einer Datei daten/modelle/<held>.json alles, was danach nur noch zur Grafikkarte muss. */
 export async function rechneModell(text) {
-  const d = JSON.parse(text), fassung = async (q) => formfelder(q, entfalte(await entpacke(roh(q.werte)), 5), entfalte(await entpacke(roh(q.ecken)), 1), d.mass);
+  const d = JSON.parse(text), fassung = async (q) => { const f = await liesFassung(q); return formfelder({ stuecke: q.stuecke, punkte: f.punkte }, f.werte, f.ecken, d.mass); };
   const [voll, grob, farbe, normal, glanz] = await Promise.all([fassung(d.voll), fassung(d.grob), bild(d.farbe), d.normal ? bild(d.normal) : null, d.glanz ? bild(d.glanz) : null]); return { voll, grob, farbe, normal, glanz, orte: d.orte, gelenke: d.gelenke };
 }
-/** Was davon ohne Kopie zurückgehen kann. */
-export const tragbar = (x) => [...[x.voll, x.grob].flatMap((f) => Object.values(f).flatMap((g) => [g.position.buffer, g.normal.buffer, g.uv.buffer])), ...[x.farbe, x.normal, x.glanz].filter(Boolean)];
+
+/** Spalten der Türme und Landschaften: Ort, Senkrechte, Bildlage, Farbe. Senkrechte und Farbe setzen kein Dreieck fort, da ist die Mitte der Nachbarn der bessere Tipp. */
+export const SPALTEN = [0, 0, 0, 2, 2, 2, 0, 0, 2, 2, 2];
+const dreiecke = (d) => Object.values(d.formen).map((x) => x[1]);
+/** Die 16 Werkstoffe und alle Turmformen hintereinander, aus daten/tuerme3d.json. */
+async function rechneTuerme(text) { const d = JSON.parse(text), [farbe, haut, b] = await Promise.all([bild(d.bild), bild(d.haut), entpacke(roh(d.netz))]); return { verzeichnis: d.formen, netz: liesNetz(b, dreiecke(d), SPALTEN), farbe, haut }; }
+async function rechneGegner(text, klein) {
+  const d = JSON.parse(text); d.bild = await bild(d.bild, klein ? { resizeWidth: d.breit / 2, resizeHeight: d.hoch / 2, resizeQuality: 'high' } : {});
+  for (const f of Object.values(d.figuren)) for (const w of ['voll', 'grob']) f[w] = { stuecke: f[w].stuecke, ...await liesFassung(f[w]) }; return d;
+}
+/** Formen einer Landschaft als fertige Felder für die Grafikkarte. */
+export function landfelder(verzeichnis, netz) {
+  const aus = {}; let p = 0, e = 0;
+  for (const [name, [punkte, zahl]] of Object.entries(verzeichnis)) {
+    const f = aus[name] = {}; let spalte = 0; for (const [feld, Art, k, teiler] of [['position', Float32Array, 3, 8000], ['normal', Int8Array, 3, 1], ['uv', Uint16Array, 2, 1], ['color', Uint8Array, 3, 1]]) { const w = f[feld] = new Art(punkte * k); for (let c = 0; c < k; c++, spalte++) for (let i = 0, o = spalte * netz.punkte + p; i < punkte; i++) w[i * k + c] = netz.werte[o + i] / teiler; }
+    const ecken = f.ecken = new Uint16Array(zahl * 3); for (let i = 0; i < zahl * 3; i++) ecken[i] = netz.ecken[e++] - p; p += punkte;
+  }
+  return aus;
+}
+async function rechneLand(text) {
+  const d = JSON.parse(text), arten = ['gras', 'erde', 'fels', 'pflaster'], [b, bogen, ...boden] = await Promise.all([entpacke(roh(d.netz)), bild(d.bogen), ...arten.map((n) => bild(d.boden[n]))]);
+  return { formen: landfelder(d.formen, liesNetz(b, dreiecke(d), SPALTEN)), bogen, boden: Object.fromEntries(arten.map((n, i) => [n, boden[i]])), leucht: d.leucht, mittel: d.mittel };
+}
+export const AUSPACKER = { modell: rechneModell, tuerme: rechneTuerme, gegner: rechneGegner, land: rechneLand };
+/** Alles, was davon ohne Kopie zurückgehen kann. */
+export function tragbar(x, da = new Set()) { if (ArrayBuffer.isView(x)) da.add(x.buffer); else if (typeof ImageBitmap !== 'undefined' && x instanceof ImageBitmap) da.add(x); else if (x && typeof x === 'object') for (const q of Object.values(x)) tragbar(q, da); return [...da]; }

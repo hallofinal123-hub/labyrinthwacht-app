@@ -75,7 +75,7 @@ export class Bild {
     if (art === 'bau') this.staub(x, y + 16, '#eaf7fb', 8);
     if (art === 'ausbau') this.staub(x, y, '#ffd24a', 12);
     if (art === 'verkauf') this.staub(x, y, '#9fb6bf', 10);
-    if (art === 'tot') { this.staub(x, y, '#f1fbff', 8); this.funken.hole({ text: `+${e.daten.gold}`, ring: 0, x, y, l: 0.8, m: 0.8 }); }
+    if (art === 'tot') { this.staub(x, y, '#f1fbff', 8); this.funken.hole({ text: `+${e.gold}`, ring: 0, x, y, l: 0.8, m: 0.8 }); }
     if (art === 'einschlag') { this.funken.hole({ ring: e.r * K, text: null, farbe: '#ffb45c', x, y, l: 0.3, m: 0.3 }); this.staub(x, y, '#5b4636', 6); }
     if (art === 'ziel') this.funken.hole({ ring: 0.5 * K, text: null, farbe: '#5aff6a', x, y, l: 0.45, m: 0.45 });
     if (art === 'leck') this.wackeln = 0.5;

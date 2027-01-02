@@ -2,21 +2,15 @@
 import * as T from '../../lib/three.min.js';
 import { mitGlanz } from './spiegelung.js';
 import { malFelder } from './texturen.js';
-import { roh } from '../roh.js';
-
-const entpacke = async (b) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
-const bild = (b64) => createImageBitmap(new Blob([roh(b64)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' });
+import { SPALTEN } from './formrechnen.js';
+import { lade } from './modellwerk.js';
 
 /** Farben je Punkt stehen als Wurzel in einem Byte, bis zum 2,6-Fachen. */
 export const HOECHST = 2.6;
-/** Packt die Formen aus. Je Punkt x, y, z, Senkrechte, Bildlage und Farbe, danach drei Ecken je Dreieck. Spalten hintereinander, Unterschiede statt Werte, erst alle niedrigen Bytes. */
-export function entpackeFormen(verzeichnis, b) {
-  let ab = 0; const aus = {};
-  const nimm = (n, breit) => { const w = new Int32Array(n); let wert = 0; for (let i = 0; i < n; i++) { const q = breit ? b[ab + i] | b[ab + n + i] << 8 : b[ab + i]; wert += (q >>> 1) ^ -(q & 1); w[i] = wert; } ab += n * (breit ? 2 : 1); return w; };
-  for (const [name, [punkte, dreiecke]] of Object.entries(verzeichnis)) {
-    const spalten = [1, 1, 1, 0, 0, 0, 1, 1, 0, 0, 0].map((breit) => nimm(punkte, breit)), e = nimm(dreiecke * 3, 1);
-    aus[name] = { spalten, ecken: e };
-  }
+/** Je Form ihr Stück aus den ausgepackten Spalten. Ihre Ecken zählen danach ab null. */
+export function netzformen(verzeichnis, { werte, ecken, punkte: alle }) {
+  const aus = {}; let p = 0, e = 0;
+  for (const [name, [punkte, dreiecke]] of Object.entries(verzeichnis)) { const l = ecken.subarray(e, e += dreiecke * 3); for (let i = 0; i < l.length; i++) l[i] -= p; aus[name] = { spalten: SPALTEN.map((_, s) => werte.subarray(s * alle + p, s * alle + p + punkte)), ecken: l }; p += punkte; }
   return aus;
 }
 /** Macht aus den gepackten Spalten eine Form ohne Eckenliste, wie der Baukasten sie baut. */
@@ -31,8 +25,7 @@ export function form({ spalten: s, ecken }) {
 export class Turmmodelle {
   static async lade() {
     try {
-      const a = await fetch(new URL('../../daten/tuerme3d.json', import.meta.url)); if (!a.ok) throw new Error(a.status);
-      const d = await a.json(), [farbe, haut, werte] = await Promise.all([bild(d.bild), bild(d.haut), entpacke(roh(d.werte))]); return new Turmmodelle(entpackeFormen(d.formen, werte), farbe, haut);
+      const d = await lade('tuerme', 'tuerme3d.json', { eilig: true }); return new Turmmodelle(netzformen(d.verzeichnis, d.netz), d.farbe, d.haut);
     } catch (e) { console.warn('Neue Türme fehlen, die alten springen ein', e); return null; }
   }
   constructor(formen, farbe, haut) { this.formen = formen; this.farbe = farbe; this.haut = haut; }

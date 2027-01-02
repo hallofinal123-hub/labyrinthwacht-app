@@ -3,13 +3,10 @@
 import * as T from '../../lib/three.min.js';
 import { mitGlanz } from './spiegelung.js';
 import { roh } from '../roh.js';
-import { Nebenwerk, neuerArbeiter } from '../nebenwerk.js';
-import { formfelder, rechneModell } from './formrechnen.js';
+import { lade } from './modellwerk.js';
+import { formfelder } from './formrechnen.js';
 export { entfalte } from './formrechnen.js';
 
-/** Rechnet in einem eigenen Arbeiter, damit beim Blättern durch die Helden nichts stockt. Darf keiner laufen, rechnet das Spiel selbst. */
-let werk = null;
-const rechne = (text) => (werk ??= new Nebenwerk(() => (typeof createImageBitmap === 'undefined' ? null : neuerArbeiter('modell', new URL('../modellarbeiter.js', import.meta.url))), (_, [q]) => rechneModell(q))).rechne('modell', [text], true);
 /** Eine Fassung (voll oder grob) als Formen je bewegliches Teil. */
 const alsFormen = (felder) => Object.fromEntries(Object.entries(felder).map(([name, f]) => { const g = new T.BufferGeometry(); for (const [k, w] of [['position', 3], ['normal', 3], ['uv', 2]]) g.setAttribute(k, new T.BufferAttribute(f[k], w)); return [name, g]; }));
 export const formen = (...a) => alsFormen(formfelder(...a));
@@ -37,7 +34,7 @@ export class Feinmodelle {
     return l;
   }
   async baue(art) {
-    const id = art.slice(5), a = await fetch(new URL(`../../daten/modelle/${id}.json`, import.meta.url)); if (!a.ok) throw new Error(a.status); const d = await rechne(await a.text()), voll = alsFormen(d.voll), grob = alsFormen(d.grob), map = textur(d.farbe, true), normalMap = d.normal && textur(d.normal, false), glanz = d.glanz && textur(d.glanz, false);
+    const id = art.slice(5), d = await lade('modell', `modelle/${id}.json`, { eilig: true }), voll = alsFormen(d.voll), grob = alsFormen(d.grob), map = textur(d.farbe, true), normalMap = d.normal && textur(d.normal, false), glanz = d.glanz && textur(d.glanz, false);
     const werte = { heldenglanz: { value: glanz } }, spiegle = (m) => (glanz ? mitGlanz(m, 'texture2D(heldenglanz, vMapUv).r', 'uniform sampler2D heldenglanz;', werte) : m); // glanz: ein kleines Bild, hell, wo Metall oder Kristall sitzt
     const neu = (o, ...rand) => mitGlut(spiegle(this.randlicht(new T.MeshLambertMaterial({ map, ...(normalMap ? { normalMap } : {}), ...o }), ...rand))), stoff = neu({ emissive: '#1a1712' }, '1.05, 1.05, 1.15', '2.1'), blitz = neu({ emissive: '#ff9a7a', emissiveIntensity: 0.65 });
     this.stoffe.push(stoff, blitz); this.beiStoff?.([stoff, blitz]); return { ...this.liste[id], voll, grob, orte: { ...d.orte, ...d.gelenke }, stoff, blitz };

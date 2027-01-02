@@ -20,7 +20,8 @@ class Buendel {
     const k = this.form(form); this.nah[this.n] = k; this.schatten[this.n] = schatten === form ? k : this.form(schatten); if (this.n >= this.plaetze) { if (this.plaetze >= this.b.maxInstanceCount) this.b.setInstanceCount(this.b.maxInstanceCount * 2); this.b.addInstance(k); this.plaetze++; }
     this.b.setGeometryIdAt(this.n, k); this.b.setMatrixAt(this.n, m.matrixWorld); if (farbe) this.b.setColorAt(this.n, farbe); this.b.setVisibleAt(this.n++, true);
   }
-  fertig() { for (let i = this.n; i < this.war; i++) this.b.setVisibleAt(i, false); this.war = this.n; this.b.visible = this.n > 0; this.n = 0; }
+  /** `alles`: Ist das ganze Feld zu sehen, lohnt die Prüfung nicht, welches Teil außerhalb liegt. */
+  fertig(alles = false) { this.b.perObjectFrustumCulled = !alles; for (let i = this.n; i < this.war; i++) this.b.setVisibleAt(i, false); this.war = this.n; this.b.visible = this.n > 0; this.n = 0; }
   raeumeAb() { this.b.removeFromParent(); this.b.dispose(); }
 }
 
@@ -51,7 +52,7 @@ function umrissstoff(dick, o) {
 }
 
 export class Sammler {
-  constructor(szene, stoffe) { this.szene = szene; this.stoffe = new Set(stoffe); this.buendel = new Map(); this.fern = this.sparsam = false; this.grobe = new Map(); this.schatten = new Map(); this.raender = new Map(); this.hautraender = new Set(); this.hautformen = new Map(); this.rand = umrissstoff(0.017, {}); this.schein = umrissstoff(0.032, { toneMapped: false });
+  constructor(szene, stoffe) { this.szene = szene; this.stoffe = new Set(stoffe); this.buendel = new Map(); this.fern = this.sparsam = this.alles = false; this.grobe = new Map(); this.schatten = new Map(); this.raender = new Map(); this.hautraender = new Set(); this.hautformen = new Map(); this.rand = umrissstoff(0.017, {}); this.schein = umrissstoff(0.032, { toneMapped: false });
     this.farbe = new T.Color(); this.ton = new T.Color(); this.umreisse = (m) => { if (m.isMesh && this.stoffe.has(m.material) && !m.material.transparent && !m.leuchtet) { if (m.isSkinnedMesh) { this.hautrand(m); return; } const q = this.randform(m.geometry); this.bei(this.rand).setze(m, q, q, this.farbe); } }; this.nimm = (m) => { if (m.isMesh) this.lege(m); }; }
   /** Figuren mit Knochen biegen sich und passen deshalb in kein Bündel. Sie malen sich selbst, von Weitem in der gröberen Form. */
   haut(m) { m.layers.mask = 1; const g = m.voll ??= m.geometry; m.geometry = this.fern ? this.gleich(g) : g; }
@@ -76,7 +77,7 @@ export class Sammler {
   /** Farbiger Rand um ein einzelnes Teil statt des dunklen, `hell` von 0 bis 1. */
   leuchte(m, farbe, hell) { if (this.fern) return; const q = this.randform(m.geometry); this.bei(this.schein).setze(m, q, q, this.farbe.set('#241610').lerp(this.ton.set(farbe), hell)); }
   /** Sammelt alle sichtbaren Teile der Gruppen ein. Ihre Lage muss schon berechnet sein. */
-  sammle(listen) { for (const l of listen) for (const g of l) g?.traverseVisible(this.nimm); for (const b of this.buendel.values()) b.fertig(); for (const k of this.hautraender) { k.visible = !!k.an; k.an = false; if (!k.visible) { k.parent.castShadow = true; this.hautraender.delete(k); } } }
+  sammle(listen) { for (const l of listen) for (const g of l) g?.traverseVisible(this.nimm); for (const b of this.buendel.values()) b.fertig(this.alles); for (const k of this.hautraender) { k.visible = !!k.an; k.an = false; if (!k.visible) { k.parent.castShadow = true; this.hautraender.delete(k); } } }
   /** Nach einem Wechsel der Feinheit: alte Formen vergessen. */
   leere() { for (const b of this.buendel.values()) b.raeumeAb(); this.buendel.clear(); this.grobe.clear(); this.schatten.clear(); this.raender.clear(); this.hautformen.clear(); }
 }

@@ -13,7 +13,7 @@ import { Wechselstube } from './wechselstube.js';
 import { Endlos } from './endlos.js';
 import { feldFuer } from './frontfeld.js';
 import { Fronten } from './fronten.js';
-import { FURT, trifftHin } from './gelaendewirkung.js';
+import { FURT, RUNTER, trifftHin } from './gelaendewirkung.js';
 import { Pool } from './pool.js';
 import { heilanteil, turmsieg, schlichtTrifft, windschuss } from './kuenste8.js';
 import { schaden, ZIELWAHL } from './regeln.js';
@@ -296,7 +296,7 @@ export class Spiel {
     const v = this.daten.wellen, beute = elite ? 'elite_creep' : quelle ?? d.beute, [von, bis] = this.daten.gegenstaende.funde.sources[beute].goldDropRange, lp = fest ?? (elite ? v.anfuehrer.lp : 1) * (this.grad.lp ?? 1) * (this.daten.karte.lp ?? 1) * zaeh * d.lp * v.wachstum ** (Math.min(welle, v.spaetAb) - 1) * v.wachstumSpaet ** Math.max(0, Math.min(welle, v.wellen.length) - v.spaetAb) * this.daten.endlos.wachstum ** Math.max(0, welle - v.wellen.length) * (gesetz?.lp ?? 1) * (this.helden.length > 1 ? 1 + this.daten.helden.zweiter.zaeher : 1);
     return this.gegner.hole({ nr: ++this.nummer, nach: {}, naht: 0, werk: null, tor, art, daten: d, x: sx + 0.5, y: sy + 0.5, kachel: k, zielKachel: k, etappe: bahn ? bahn.von + (luft ? bahn.punkte.findIndex(([a, b]) => a === sx && b === sy) + 1 : 0) : 0, rolle: -1, rolleAn: false, gruppe, lp, maxLp: lp, wert: d.wert,
       welle, elite, eile: gesetz?.tempo ?? 1, kalt: gesetz?.kalt ?? 1, quelle: beute, traege: 0, giftStapel: 0, stapelBis: 0, bann: 0, bannRest: 0, bannDauer: 1, bannBis: -1,
-      bremse: 1, bremszeit: 0, bruch: 0, bruchzeit: 0, betaeubt: 0, gift: 0, giftzeit: 0, giftTurm: null, giftHeld: null, brand: 0, malBis: 0, mal: 0, wundBis: 0, wund: 0, fluchBis: 0, fluch: 0, stummBis: 0, erbe: null, rueck: 0, rueckTempo: 0, zugSperre: 0, hakenBis: 0, hakenMal: 0, sogBis: 0, gezogenBis: 0, bruchAb: 0, funkeAb: 0, erste: null, haltBis: 0, wachen: null, schlagpause: 0, hieb: 0, geburt: this.zeit, sichtBis: -1, liegt: 0, stand: false, schutzBis: 0, treffer: 0, nebelBis: 0, froschBis: 0, fadenBis: 0, landetBis: 0, torMal: 0, tanzBis: 0, k: {}, platten: d.kann?.platten ?? 0, marsch: 0, marschBis: 0, harzBis: 0, huelle: 0, huelleBis: 0, von: null, sturmBis: 0, sturm: 1, kraftUhr: undefined, brut: 0, rasend: 0, gl: null,
+      bremse: 1, bremszeit: 0, bruch: 0, bruchzeit: 0, betaeubt: 0, gift: 0, giftzeit: 0, giftTurm: null, giftHeld: null, brand: 0, malBis: 0, mal: 0, wundBis: 0, wund: 0, fluchBis: 0, fluch: 0, stummBis: 0, erbe: null, rueck: 0, rueckTempo: 0, zugSperre: 0, zugMal: 0, hakenBis: 0, hakenMal: 0, sogBis: 0, gezogenBis: 0, bruchAb: 0, funkeAb: 0, erste: null, haltBis: 0, wachen: null, schlagpause: 0, hieb: 0, geburt: this.zeit, sichtBis: -1, liegt: 0, stand: false, schutzBis: 0, treffer: 0, nebelBis: 0, froschBis: 0, fadenBis: 0, landetBis: 0, torMal: 0, tanzBis: 0, k: {}, platten: d.kann?.platten ?? 0, marsch: 0, marschBis: 0, harzBis: 0, huelle: 0, huelleBis: 0, von: null, sturmBis: 0, sturm: 1, kraftUhr: undefined, brut: 0, rasend: 0, gl: null,
       gold: Math.round((von + (bis - von) * this.zufall()) * this.daten.gegenstaende.massstab.gold * (gesetz?.gold ?? 1) * (1 + this.daten.wellen.beuteWachstum * (welle - 1)) * this.endlos.goldmal(welle)),
       kraft: (d.schlag ?? 0) * v.schlagWachstum ** (Math.min(welle, v.schlagSpaetAb) - 1) * v.schlagWachstumSpaet ** Math.max(0, welle - v.schlagSpaetAb), winkel: Math.PI / 2, rest: bahn ? this.feld.routenlaenge(bahn) : this.feld.laenge(), phase: (this.zeit * 7) % 6, spur: [] });
   }
@@ -358,8 +358,8 @@ export class Spiel {
     } else g.rest = f.rest(g.etappe, g.zielKachel) + Math.hypot(g.zielKachel % f.b + 0.5 - g.x, Math.floor(g.zielKachel / f.b) + 0.5 - g.y);
   }
 
-  /** Schiebt einen Läufer auf seinem eigenen Weg zurück. Bosse nur ein Feld, Flieger gar nicht. */
-  schiebe(g, felder, tempo) { if (g.daten.flug || g.weg || g.liegt > 0 || g.spur.length < 2) return false; if (g.daten.leben) { if (g.zugSperre > this.zeit) return false; felder = Math.min(1, felder); g.zugSperre = this.zeit + 6; } g.rueck = Math.max(g.rueck, felder); g.rueckTempo = tempo; g.umkehr = false; return true; }
+  /** Schiebt einen Läufer auf seinem eigenen Weg zurück. Bosse nur ein Feld, Flieger gar nicht. Nach acht Malen wächst die Pause für Bosse, sonst kommt ein stark gebremster nie an und die Welle endet nicht. */
+  schiebe(g, felder, tempo) { if (g.daten.flug || g.weg || g.liegt > 0 || g.spur.length < 2) return false; if (g.daten.leben) { if (g.zugSperre > this.zeit) return false; felder = Math.min(1, felder); g.zugSperre = this.zeit + 6 * Math.max(1, ++g.zugMal - 7); } g.rueck = Math.max(g.rueck, felder); g.rueckTempo = tempo; g.umkehr = false; return true; }
   /** Zug am Haken. Die Pause wächst mit jedem Zug, sonst hält die Harpune einen gebremsten Läufer für immer fest. Bosse haben ihre eigene Sperre. */
   hake(g, felder, von) { if (g.hakenBis > this.zeit || !this.schiebe(g, felder, 6)) return; g.gezogenBis = this.zeit + this.daten.wellen.forschung.amboss.nachzug; g.hakenBis = this.zeit + 5 * (g.daten.leben ? 1 : ++g.hakenMal); this.melde('haken', { von, x: g.x, y: g.y, nr: g.nr, ziel: g }); }
   laufeZurueck(g, dt) {
@@ -373,9 +373,10 @@ export class Spiel {
   /** Erreicht der Turm diesen Gegner von hier? Höhe und Felsrücken zählen nur für direkte Schüsse auf Bodenziele, siehe gelaendewirkung.js. */
   trifftBei(t, g, r = this.reichweite(t), zugabe = 0) { return trifftHin(this.feld, t.daten, t, g.x, g.y, r, g.daten.flug, zugabe); }
   waehleZiel(t) {
-    const lock = t.lockung && gelockt(this, t); if (lock) return lock; const r = this.reichweite(t), wert = ZIELWAHL[t.ziel].wert;
+    const lock = t.lockung && gelockt(this, t); if (lock) return lock; const r = this.reichweite(t), wert = ZIELWAHL[t.ziel].wert, weitest = (r * RUNTER) ** 2 + 1e-6; // weiter trifft auch von der Anhöhe keiner
     let bester = null, hoch = -Infinity;
     for (const g of this.gegner.aktiv) {
+      const fx = g.x - t.x, fy = g.y - t.y; if (fx * fx + fy * fy > weitest) continue;
       if (!this.zielbar(g) || (!trifftArt(t.daten, g) && !(g.landetBis > this.zeit && !t.daten.nurluft)) || (g.daten.immun && t.daten.typ === 'magie' && !t.edel.durch) || (t.daten.zieht && g.daten.leben && g.zugSperre > this.zeit)) continue;
       const a = abstand(g, t);
       if (!this.trifftBei(t, g, r)) continue;
@@ -386,9 +387,16 @@ export class Spiel {
     return bester;
   }
 
+  /** Wohin ein Turm schaut, der noch lädt. Das ist nur fürs Auge, deshalb sucht er höchstens alle 0,2 Sekunden neu. Vor jedem Schuss wählt er frisch. */
+  blickziel(t) {
+    let b = t.blick; if (b?.g && !b.g.weg && b.g.nr === b.nr && b.bis > this.zeit) return b.g; if (b && !b.g && b.bis > this.zeit) return null;
+    const g = this.waehleZiel(t); if (!b) t.blick = b = {}; b.g = g; b.nr = g?.nr; b.bis = this.zeit + 0.2; return g;
+  }
+
   feuere(t, dt) {
     t.warte -= dt; t.rueck = Math.max(0, t.rueck - dt * 6); const d = t.daten;
     if (t.lahmBis > this.zeit) { t.fokus = t.rest = null; return; } if (d.wachen) { this.wache(t, dt); if (!d.mitwachen) return; }
+    if (t.warte > 0 && !d.strahl && !d.held && !t.lockung) { if (t.wind && windschuss(this, t)) return; const z = this.blickziel(t); if (z) t.winkel = Math.atan2(z.y - t.y, z.x - t.x); return; }
     // Der Strahl bleibt auf seinem Ziel, solange er es erreicht. Alle anderen wählen vor jedem Schuss neu.
     const halt = d.strahl && t.fokus && !t.fokus.weg && t.fokus.nr === t.fokusNr && this.zielbar(t.fokus) && this.trifftBei(t, t.fokus, this.reichweite(t), 0.2), g = halt ? t.fokus : this.waehleZiel(t);
     if (t.wind && windschuss(this, t)) return;

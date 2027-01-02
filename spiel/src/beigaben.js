@@ -42,7 +42,7 @@ export const ZAUBER = {
   entrueckt(h, e) { h.schutzBis = Math.max(h.schutzBis, h.spiel.zeit + e.dauer); },
   sternregen(h, e) { const l = nahe(h, e.weite); for (let i = 0; i < e.zahl && l.length; i++) wirfStern(h, l[Math.floor(h.spiel.zufall() * l.length)], e.schaden, i); },
 };
-export const wirfStern = (h, g, menge, i = 0) => h.spiel.spaeter.push({ held: h, um: h.spiel.zeit + 0.3 + i * 0.15, ziel: g, nr: g.nr, x: g.x, y: g.y, r: 0.5, menge, bild: 'sternfall', held: h });
+export const wirfStern = (h, g, menge, i = 0) => h.spiel.spaeter.push({ held: h, um: h.spiel.zeit + 0.3 + i * 0.15, ziel: g, nr: g.nr, x: g.x, y: g.y, r: 0.5, menge, bild: 'sternfall' });
 
 /** Alle paar Sekunden, solange Gegner da sind. Liefert false, wenn gerade kein Ziel da war: dann bleibt die Wirkung bereit. */
 export const TAKT = {
@@ -51,7 +51,7 @@ export const TAKT = {
   schildhaut(h, e) { if (h.deckung?.punkte >= e.wert) return false; h.deckung = { punkte: e.wert, bis: h.spiel.zeit + 99 }; },
   falkenstoss(h, e) { const l = nahe(h, e.weite); if (!l.length) return false; const g = l.reduce((a, b) => (b.lp > a.lp ? b : a)); h.spiel.melde('falkenstoss', { x: g.x, y: g.y, von: h }); h.kette.abgeleitet(g, h.schaden * e.anteil, 'held'); },
   dornenfeld(h, e) { if (h.ruhe < e.steht) return false; const l = h.kette.umkreis(h.x, h.y, e.weite).filter((g) => !g.daten.flug); if (!l.length) return false; for (const g of l) { h.spiel.melde('ranke', { x: g.x, y: g.y }); h.kette.abgeleitet(g, e.schaden); } },
-  komet(h, e) { const g = dichteste(h, e.weite, e.radius); if (!g) return false; h.spiel.spaeter.push({ held: h, um: h.spiel.zeit + 0.5, ziel: g, nr: g.nr, x: g.x, y: g.y, r: e.radius, menge: e.schaden, held: h }); },
+  komet(h, e) { const g = dichteste(h, e.weite, e.radius); if (!g) return false; h.spiel.spaeter.push({ held: h, um: h.spiel.zeit + 0.5, ziel: g, nr: g.nr, x: g.x, y: g.y, r: e.radius, menge: e.schaden }); },
 };
 
 /** Wenn der Held einen Schlag einsteckt. */

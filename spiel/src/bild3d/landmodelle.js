@@ -1,12 +1,11 @@
 // In Blender gebaute Landschaften: Bodenbilder, Bilderbogen und Formen einer Karte aus daten/land/<gelaende>.json.
 // Geladen wird eine Landschaft erst, wenn ihre Karte gespielt wird. Fehlt die Datei, bleibt alles aus dem Baukasten.
 import * as T from '../../lib/three.min.js';
-import { roh } from '../roh.js';
+import { lade } from './modellwerk.js';
 
 const LAND = new Set(['wald', 'frost', 'duene', 'glut', 'moor', 'klamm', 'herbst', 'sterne', 'kueste']);
-const entpacke = async (b) => new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer();
-async function bild(b64, kachelt) {
-  const t = new T.Texture(await createImageBitmap(new Blob([roh(b64)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none' }));
+function textur(bild, kachelt) {
+  const t = new T.Texture(bild);
   t.flipY = false; t.colorSpace = T.SRGBColorSpace; t.anisotropy = 8; if (kachelt) t.wrapS = t.wrapT = T.RepeatWrapping; t.needsUpdate = true; return t;
 }
 /** Blätter behalten ihre Senkrechte von beiden Seiten, sonst würde jedes zweite schwarz. Farben je Punkt reichen bis zum Doppelten. */
@@ -30,17 +29,12 @@ export class Landmodelle {
     return l;
   }
   async baue(art) {
-    const a = await fetch(new URL(`../../daten/land/${art}.json`, import.meta.url)); if (!a.ok) throw new Error(a.status); const d = await a.json(), werte = await entpacke(roh(d.werte)), formen = {}; let ab = 0;
-    const nimm = (Art, n) => { const l = n * Art.BYTES_PER_ELEMENT, q = new Art(werte.slice(ab, ab + l)); ab += l; return q; };
-    for (const [name, [punkte, dreiecke]] of Object.entries(d.formen)) {
-      const g = new T.BufferGeometry();
-      for (const [feld, Art, k, teiler] of [['position', Int16Array, 3, 8000], ['normal', Int8Array, 3, 0], ['uv', Uint16Array, 2, 0], ['color', Uint8Array, 3, 0]]) {
-        const s = nimm(Art, punkte * k), w = teiler ? new Float32Array(s.length) : new Art(s.length); for (let i = 0; i < punkte; i++) for (let c = 0; c < k; c++) w[i * k + c] = teiler ? s[c * punkte + i] / teiler : s[c * punkte + i];
-        g.setAttribute(feld, new T.BufferAttribute(w, k, !teiler));
-      }
-      g.setIndex(new T.BufferAttribute(nimm(Uint16Array, dreiecke * 3), 1)); if (name.endsWith('~')) formen[name.slice(0, -1)].fern = g; else formen[name] = g;
+    const d = await lade('land', `land/${art}.json`, { eilig: true }), formen = {};
+    for (const [name, f] of Object.entries(d.formen)) {
+      const g = new T.BufferGeometry(); for (const [feld, k] of [['position', 3], ['normal', 3], ['uv', 2], ['color', 3]]) g.setAttribute(feld, new T.BufferAttribute(f[feld], k, feld !== 'position'));
+      g.setIndex(new T.BufferAttribute(f.ecken, 1)); if (name.endsWith('~')) formen[name.slice(0, -1)].fern = g; else formen[name] = g;
     }
-    const [bogen, gras, erde, fels, pflaster] = await Promise.all([bild(d.bogen), ...['gras', 'erde', 'fels', 'pflaster'].map((n) => bild(d.boden[n], true))]);
+    const bogen = textur(d.bogen), { gras, erde, fels, pflaster } = Object.fromEntries(Object.entries(d.boden).map(([n, b]) => [n, textur(b, true)]));
     const neu = (wind) => blattlicht(this.randlicht(new T.MeshLambertMaterial({ map: bogen, vertexColors: true, side: T.DoubleSide, alphaTest: 0.5, alphaToCoverage: true }), undefined, undefined, wind), d.leucht ?? []);
     return { formen, mittel: d.mittel ?? 0.135, stoff: neu(), wiegt: neu(this.wind), boden: { gras, erde, fels, pflaster } };
   }

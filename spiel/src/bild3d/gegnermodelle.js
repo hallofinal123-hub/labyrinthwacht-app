@@ -2,10 +2,8 @@
 // Fehlt die Datei oder eine Figur, springt das Modell aus dem Baukasten ein. Gebaut mit werkzeuge/gegner.
 import * as T from '../../lib/three.min.js';
 import { mitGlanz, glanzbild, BLANK } from './spiegelung.js';
-import { entfalte } from './feinmodelle.js';
-import { roh } from '../roh.js';
+import { lade } from './modellwerk.js';
 
-const entpacke = async (b) => new Uint8Array(await new Response(new Blob([b]).stream().pipeThrough(new DecompressionStream('deflate'))).arrayBuffer());
 /** Ab diesem Winkel zwischen zwei Flächen bleibt die Kante hart (Kosinus). */
 const HART = Math.cos(0.87);
 
@@ -44,10 +42,7 @@ function mitGlut(m) {
 export class Gegnermodelle {
   static async lade(klein, datei = 'gegner.json') {
     try {
-      const a = await fetch(new URL(`../../daten/modelle/${datei}`, import.meta.url)); if (!a.ok) throw new Error(a.status); const d = await a.json();
-      const bild = await createImageBitmap(new Blob([roh(d.bild)], { type: 'image/webp' }), { premultiplyAlpha: 'none', colorSpaceConversion: 'none', ...(klein ? { resizeWidth: d.breit / 2, resizeHeight: d.hoch / 2, resizeQuality: 'high' } : {}) });
-      for (const f of Object.values(d.figuren)) for (const w of ['voll', 'grob']) { const [werte, ecken] = await Promise.all([entpacke(roh(f[w].werte)), entpacke(roh(f[w].ecken))]); f[w] = { stuecke: f[w].stuecke, punkte: f[w].punkte, werte: entfalte(werte, 5), ecken: entfalte(ecken, 1) }; }
-      return new Gegnermodelle(d, bild);
+      const d = await lade('gegner', `modelle/${datei}`, { teile: [klein] }); return new Gegnermodelle(d, d.bild);
     } catch (e) { console.warn(`${datei} fehlt`, e); return null; }
   }
   constructor(d, bild) { this.d = d; this.bild = bild; this.lager = new Map(); }
