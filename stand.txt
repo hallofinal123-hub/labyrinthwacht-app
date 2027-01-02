@@ -1,7 +1,7 @@
-fassung=202701012235
+fassung=202701012258
 huelle=1
-paket=paket-202701012235.bin
-groesse=28243779
-sha256=a70013d4fa491d50a6c8d6b9648f6272ab07f789fdaa74c2f517f0dc73800125
-was=Neuer Start mit Teaser und neues Startmenü. Die Pfeile in der Heldenauswahl zählen jeden Tipp, das Spiel lädt schneller und die Menüs laufen flüssiger.
-unterschrift=MEUCICQndZuI1nz/H3XeirEdVDA46QKqIdUpH9PwtBF2HJnsAiEAi+rhn8O6siWIFV/JPceeciPolA1StIHzB6arF7Zal1c=
+paket=paket-202701012258.bin
+groesse=28244032
+sha256=13ea3a59a824b7b2812f1abb8c8c024feb2224185064493a66cce6a491c4b083
+was=Das Spielfeld verschwindet nicht mehr, wenn Doros Schächte beben.
+unterschrift=MEYCIQDtfbqm/oXWL5QnG+DuxPPOQ5LkKQy2YSaarLEjlQzGvQIhANuQUpq9dEuYSCEWcrgtbkMK8BtH3aniXaPi0WsisQ1Y
