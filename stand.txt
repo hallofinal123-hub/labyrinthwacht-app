@@ -1,7 +1,7 @@
-fassung=202701012258
+fassung=202701020040
 huelle=1
-paket=paket-202701012258.bin
-groesse=28244032
-sha256=13ea3a59a824b7b2812f1abb8c8c024feb2224185064493a66cce6a491c4b083
-was=Das Spielfeld verschwindet nicht mehr, wenn Doros Schächte beben.
-unterschrift=MEYCIQDtfbqm/oXWL5QnG+DuxPPOQ5LkKQy2YSaarLEjlQzGvQIhANuQUpq9dEuYSCEWcrgtbkMK8BtH3aniXaPi0WsisQ1Y
+paket=paket-202701020040.bin
+groesse=21692985
+sha256=cee733a8b381b76f6aa6bfaec0c63b9e5d0dd361e62ad7cdfae5941d07a87df5
+was=Kleineres Update, flüssigere späte Kämpfe
+unterschrift=MEYCIQDf57ZBEqLyyzPdpEsVl4q1xpl3csbIZEwE4st4OoGXXwIhAKHAkv1UYaX7GqrjDalARS4dUM+vwfRK64Ef15eLjmTD
